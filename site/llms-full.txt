@@ -35,7 +35,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Rollcall: https://rollcall.apps.wayne.edu/llms.txt
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-11-19): CREED 0.1.14, PROCTOR 0.18.0, Preflight 0.13.0, SESAME 0.11.0, HELMET 1.5.1, Squire 0.12.2, Pinstripe 0.4.0, ADVISOR 0.4.1, Parity 0.2.0, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-11-29): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.13.0, SESAME 0.11.0, HELMET 1.5.1, Squire 0.12.2, Pinstripe 0.4.0, ADVISOR 0.4.1, Parity 0.2.0, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
@@ -604,7 +604,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### PROCTOR
    The grader
    Checks an app against CREED from the command line and gives the deploy gate its go or no-go. 0.15 warns when an app has migrations its pipeline never runs against MySQL 5.6.
-   Release 0.18.0
+   Release 1.0.0
    Inspection: In use
    [Site of PROCTOR](https://proctor.apps.wayne.edu/) [Docs for PROCTOR](https://proctor.apps.wayne.edu/docs/)
 4. Joint 03
@@ -639,7 +639,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Sourdough
    The starter
    Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.
-   Release 0.6.1
+   Release 1.1.0
    Inspection: In use
    [Site of Sourdough](https://sourdough.apps.wayne.edu/) [Docs for Sourdough](https://sourdough.apps.wayne.edu/docs/)
 9. Joint 08
@@ -781,7 +781,7 @@ $
 
 #### [PROCTOR](https://proctor.apps.wayne.edu/)
 
-0.18.0 Strictness | Kind
+1.0.0 Strictness | Kind
 
 In WELD it's `composer proctor`. In CI, warnings pass and failures block.
 
@@ -929,7 +929,7 @@ $
 
 #### [Sourdough](https://sourdough.apps.wayne.edu/)
 
-0.6.1 Rise | Daily
+1.1.0 Rise | Daily
 
 `sourdough new` makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run `sourdough adopt` on an app it did not make so `sourdough feed` keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.
 
@@ -1071,6 +1071,8 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: PROCTOR is `^1.0` in WELD's dev dependencies and its `deploy/` layer (was `^0.18`, which does not allow 1.0), so an app started from WELD gets PROCTOR 1.0.0, the first stable release, with its 53 checks including the new `deprecations` check.
+- Site: the cast labels name PROCTOR 1.0.0 and Sourdough 1.1.0, their latest tags (they said 0.18.0 and 0.6.1); Sourdough 1.1.0 runs every shape's pipeline branch-only with auto-cancel and pins Preflight 0.13.0. Content only.
 - Security: symfony/routing, symfony/http-client, symfony/http-kernel and symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133757, CVE-2026-133758, CVE-2026-134792, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, SBOM, the front-end build, the Ziggy check, the no-dev install); the full tier (PHP matrix and advisory PHP, browser a11y on the app and the pages, portability, the regen gate) runs nightly, on tags and on manual runs. Portability now runs on the nightly schedule too. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
 - Changed: PROCTOR is `^0.18` in WELD's dev dependencies and its `deploy/` layer (was `^0.17`, which does not allow 0.18), so an app started from WELD gets 0.18.0's update notice, fake-driver check and app-env warning (D-133).
