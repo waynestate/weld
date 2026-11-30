@@ -42,6 +42,7 @@
 <p>Notable changes to WELD, newest first.</p>
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
+<li>Changed: CI pins Preflight 0.13.1 (was 0.13.0): the nine component tags in <code>.gitlab-ci.yml</code>, the reusable workflow's release commit in <code>.github/workflows/ci.yml</code>, the image in the local a11y scripts (playwright v1.65.1-noble) and <code>tools/a11y</code> (playwright 1.65.1, @axe-core/playwright 4.14.1; axe-core stays 4.14.1). Site: the cast labels name Preflight 0.13.1 and the fine print says the releases were checked on November 30, 2026 (was November 29).</li>
 <li>Changed: PROCTOR is <code>^1.0</code> in WELD's dev dependencies and its <code>deploy/</code> layer (was <code>^0.18</code>, which does not allow 1.0), so an app started from WELD gets PROCTOR 1.0.0, the first stable release, with its 53 checks including the new <code>deprecations</code> check.</li>
 <li>Site: the cast labels name PROCTOR 1.0.0 and Sourdough 1.1.0, their latest tags (they said 0.18.0 and 0.6.1); Sourdough 1.1.0 runs every shape's pipeline branch-only with auto-cancel and pins Preflight 0.13.0. Content only.</li>
 <li>Site: the weld log stamps PROCTOR 1.0.0 and Sourdough 1.1.0 Stable (they said In use), as its own legend asks of a release at 1.0 or later, and its fine print says the releases were checked on November 29, 2026 (was November 22). Content only.</li>

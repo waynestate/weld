@@ -224,7 +224,7 @@ it('never touches the pins-them-at sentence or the README pinning note', functio
         $html = (string) file_get_contents($dir.'/index.html');
         $readme = (string) file_get_contents($dir.'/README.md');
 
-        expect($html)->toContain("WELD's pipeline pins them at 0.13.0 for the tests on PHP 8.3, 8.4 and 8.5");
+        expect($html)->toContain("WELD's pipeline pins them at 0.13.1 for the tests on PHP 8.3, 8.4 and 8.5");
         expect($readme)->toContain('These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.');
     } finally {
         castVerRemoveDir($dir);
@@ -351,7 +351,7 @@ it('moves the fine-print checked date to --today when a stamp changes, and leave
         [$code, $output] = castVerRun($quiet, ['--today', '2026-12-01'], castVerRoot().'/tests/fixtures/cast-tags-current.json');
         expect($code)->toBe(0, $output);
         expect(castVerFinePrintDate((string) file_get_contents($quiet.'/index.html')))
-            ->toBe('November 29, 2026', 'the fine print moved although nothing changed');
+            ->toBe('November 30, 2026', 'the fine print moved although nothing changed');
     } finally {
         castVerRemoveDir($dir);
         castVerRemoveDir($quiet);
@@ -369,7 +369,7 @@ it('lists a stale stamp and the stale fine-print date from --check', function ()
         expect($output)->toContain('PROCTOR: shown Stable, tag 0.17.1 (weld log)');
         expect($output)->toContain('Sourdough: shown Stable, tag 0.4.3 (weld log)');
         expect($output)->toContain('stale fine-print date');
-        expect($output)->toContain('checked on November 29, 2026, today December 1, 2026');
+        expect($output)->toContain('checked on November 30, 2026, today December 1, 2026');
         // --check writes nothing.
         expect(md5_file($dir.'/index.html'))->toBe(md5_file(castVerRoot().'/site/index.html'));
         expect(md5_file($dir.'/README.md'))->toBe(md5_file(castVerRoot().'/README.md'));
