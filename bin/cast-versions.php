@@ -12,6 +12,13 @@ declare(strict_types=1);
  * the tags. WELD's own row is not one of them: it carries data-docs-version,
  * which the docs builder keeps current.
  *
+ * Each weld log row also carries an inspection stamp (joint__stamp): the
+ * legend says Stable means released at 1.0 or later, so a row whose release
+ * is 1.0.0 or later must read Stable, and a row below 1.0 that reads Stable
+ * goes back to In use (In use and Pilot are a human judgement and stay).
+ * The fine print under the log names the day the releases were checked; a
+ * run that changes any label or stamp moves it to --today.
+ *
  * Usage:
  *   php bin/cast-versions.php [--tags <file>] [--site <file>] [--readme <file>] [--today <YYYY-MM-DD>] [--check]
  *
@@ -23,21 +30,23 @@ declare(strict_types=1);
  * on that.
  *
  * --check writes nothing and exits 1 listing each stale label (part, shown,
- * tag). It is deliberately not part of `composer ci`: it fails on every new
- * tag until someone runs the rewrite, so it is a release step, not a gate.
+ * tag), each stale stamp and a stale fine-print date. It is deliberately not
+ * part of `composer ci`: it fails on every new tag until someone runs the
+ * rewrite, so it is a release step, not a gate.
  *
  * --today <YYYY-MM-DD> is the date a rewrite stamps in the README's
- * "(checked ...)" line; the default is today in America/Detroit. A value
- * that is not a real calendar date in that exact shape is a usage error.
- * --check never reports or rewrites the date, and a run that changes no
- * label leaves the date alone too.
+ * "(checked ...)" line and, in the site's fine print, in its "checked on ..."
+ * clause; the default is today in America/Detroit. A value that is not a real
+ * calendar date in that exact shape is a usage error. --check never reports
+ * or rewrites the README date, and a run that changes no label or stamp
+ * leaves both dates alone too.
  *
  * The "pins them at" sentence on the Preflight card is never touched: it
  * names the release WELD pins, not the latest tag.
  *
- * Exit codes: 0 current or rewritten, 1 stale labels (--check), 2 usage
- * error. Plain PHP 8.3, no Composer packages, so it runs on Windows, macOS
- * and Linux the same way.
+ * Exit codes: 0 current or rewritten, 1 stale labels or stamps (--check),
+ * 2 usage error. Plain PHP 8.3, no Composer packages, so it runs on Windows,
+ * macOS and Linux the same way.
  */
 
 /** Part name as written on the page, to the repository under enterprise-apps/. */
@@ -64,6 +73,11 @@ const CAST_REMOTE_BASE = 'git@git.wayne.edu:enterprise-apps/';
 const CAST_GIT_SPACING_SECONDS = 60;
 
 const CAST_GIT_TIMEOUT_SECONDS = 30;
+
+/** The stamps the tool itself writes; In use and Pilot are a human judgement. */
+const CAST_STAMP_IN_USE = '<p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>';
+
+const CAST_STAMP_STABLE = '<p class="joint__stamp joint__stamp--stable"><span class="wsu-sr-only">Inspection: </span>Stable</p>';
 
 $usage = "Usage: php bin/cast-versions.php [--tags <file>] [--site <file>] [--readme <file>] [--today <YYYY-MM-DD>] [--check]\n"
     ."       php bin/cast-versions.php --help\n";
@@ -178,20 +192,37 @@ if ($tagsFile !== null) {
 }
 
 if ($check) {
-    $stale = castVersionsStale($siteHtml, $readmeText, $tags);
-    if ($stale !== []) {
+    [$staleLabels, $staleStamps, $staleDate] = castVersionsStale($siteHtml, $readmeText, $tags, $today);
+    if ($staleLabels === [] && $staleStamps === [] && $staleDate === null) {
+        fwrite(STDOUT, 'cast-versions: every label and stamp matches its latest tag.'."\n");
+        exit(0);
+    }
+    if ($staleLabels !== []) {
         fwrite(STDERR, 'cast-versions: stale labels (run without --check to rewrite them):'."\n");
-        foreach ($stale as [$part, $shown, $tag, $where]) {
+        foreach ($staleLabels as [$part, $shown, $tag, $where]) {
             fwrite(STDERR, "  $part: shown $shown, tag $tag ($where)\n");
         }
-        exit(1);
     }
-    fwrite(STDOUT, 'cast-versions: every label matches its latest tag.'."\n");
-    exit(0);
+    if ($staleStamps !== []) {
+        fwrite(STDERR, 'cast-versions: stale stamps (run without --check to rewrite them):'."\n");
+        foreach ($staleStamps as [$part, $shown, $tag, $where]) {
+            fwrite(STDERR, "  $part: shown $shown, tag $tag ($where)\n");
+        }
+    }
+    if ($staleDate !== null) {
+        fwrite(STDERR, 'cast-versions: stale fine-print date (run without --check to rewrite it):'."\n");
+        fwrite(STDERR, "  checked on $staleDate, today ".castVersionsLongDate($today)."\n");
+    }
+    exit(1);
 }
 
 [$newSite, $siteChanges] = castVersionsRewriteSite($siteHtml, $tags);
 [$newReadme, $readmeChanges] = castVersionsRewriteReadme($readmeText, $tags, $today);
+
+$changes = array_merge($siteChanges, $readmeChanges);
+if ($changes !== []) {
+    $newSite = castVersionsRewriteFinePrint($newSite, $today);
+}
 
 if ($newSite !== $siteHtml) {
     file_put_contents($sitePath, $newSite);
@@ -200,23 +231,25 @@ if ($newReadme !== $readmeText) {
     file_put_contents($readmePath, $newReadme);
 }
 
-$changes = array_merge($siteChanges, $readmeChanges);
 if ($changes === []) {
-    fwrite(STDOUT, 'cast-versions: nothing to update; every label already matches its latest tag.'."\n");
+    fwrite(STDOUT, 'cast-versions: nothing to update; every label and stamp already matches its latest tag.'."\n");
     exit(0);
 }
 
 $byPart = [];
+$parts = [];
 foreach ($changes as $change) {
-    $key = $change['part'];
+    $key = $change['part'].'|'.$change['kind'];
+    $byPart[$key]['part'] = $change['part'];
     $byPart[$key]['from'] = $change['from'];
     $byPart[$key]['to'] = $change['to'];
     $byPart[$key]['where'][] = $change['where'];
+    $parts[$change['part']] = true;
 }
-foreach ($byPart as $part => $change) {
-    fwrite(STDOUT, "$part: {$change['from']} -> {$change['to']} (".implode(', ', $change['where']).")\n");
+foreach ($byPart as $change) {
+    fwrite(STDOUT, "{$change['part']}: {$change['from']} -> {$change['to']} (".implode(', ', $change['where']).")\n");
 }
-fwrite(STDOUT, 'cast-versions: rewrote '.count($byPart).' part(s).'."\n");
+fwrite(STDOUT, 'cast-versions: rewrote '.count($parts).' part(s).'."\n");
 exit(0);
 
 function castVersionsIsVersion(string $value): bool
@@ -327,8 +360,10 @@ function castVersionsLatest(array $tags): ?string
 
 /**
  * Rewrite the joint__rel value of each part's weld log row and the chip--version
- * value of its cast card, matched by the name in joint__name / cast-card__link.
- * Returns [new html, changes]; a change is ['part', 'from', 'to', 'where'].
+ * value of its cast card, matched by the name in joint__name / cast-card__link,
+ * and set each row's stamp from the version it shows: Stable at 1.0 or later,
+ * a row below 1.0 that reads Stable back to In use. Returns [new html,
+ * changes]; a change is ['part', 'from', 'to', 'kind', 'where'].
  */
 function castVersionsRewriteSite(string $html, array $tags): array
 {
@@ -339,17 +374,34 @@ function castVersionsRewriteSite(string $html, array $tags): array
             return $m[0];
         }
         $part = trim($name[1]);
-        if (preg_match('#<p class="joint__rel"><span class="wsu-sr-only">Release </span>([^<]+)</p>#', $m[0], $old) !== 1 || $old[1] === $tags[$part]) {
-            return $m[0];
+        $row = $m[0];
+        if (preg_match('#<p class="joint__rel"><span class="wsu-sr-only">Release </span>([^<]+)</p>#', $row, $old) !== 1) {
+            return $row;
         }
-        $changes[] = ['part' => $part, 'from' => $old[1], 'to' => $tags[$part], 'where' => 'weld log'];
 
-        return (string) preg_replace_callback(
-            '#(<p class="joint__rel"><span class="wsu-sr-only">Release </span>)[^<]+(</p>)#',
-            static fn (array $mm): string => $mm[1].$tags[$part].$mm[2],
-            $m[0],
-            1
-        );
+        if ($old[1] !== $tags[$part]) {
+            $changes[] = ['part' => $part, 'from' => $old[1], 'to' => $tags[$part], 'kind' => 'label', 'where' => 'weld log'];
+
+            $row = (string) preg_replace_callback(
+                '#(<p class="joint__rel"><span class="wsu-sr-only">Release </span>)[^<]+(</p>)#',
+                static fn (array $mm): string => $mm[1].$tags[$part].$mm[2],
+                $row,
+                1
+            );
+        }
+
+        if (preg_match('#<p class="joint__stamp[^"]*"><span class="wsu-sr-only">Inspection: </span>([^<]+)</p>#', $row, $stamp) === 1) {
+            $expected = version_compare($tags[$part], '1.0.0', '>=') ? CAST_STAMP_STABLE : null;
+            if ($expected !== null && $stamp[0] !== $expected) {
+                $changes[] = ['part' => $part, 'from' => $stamp[1], 'to' => 'Stable', 'kind' => 'stamp', 'where' => 'weld log'];
+                $row = str_replace($stamp[0], $expected, $row);
+            } elseif ($expected === null && $stamp[1] === 'Stable') {
+                $changes[] = ['part' => $part, 'from' => 'Stable', 'to' => 'In use', 'kind' => 'stamp', 'where' => 'weld log'];
+                $row = str_replace($stamp[0], CAST_STAMP_IN_USE, $row);
+            }
+        }
+
+        return $row;
     }, $html);
 
     $html = preg_replace_callback('#<article class="cast-card[^"]*"[^>]*>.*?</article>#s', static function (array $m) use ($tags, &$changes): string {
@@ -360,7 +412,7 @@ function castVersionsRewriteSite(string $html, array $tags): array
         if (preg_match('#<span class="chip chip--version">([^<]+)</span>#', $m[0], $old) !== 1 || $old[1] === $tags[$part]) {
             return $m[0];
         }
-        $changes[] = ['part' => $part, 'from' => $old[1], 'to' => $tags[$part], 'where' => 'cast card'];
+        $changes[] = ['part' => $part, 'from' => $old[1], 'to' => $tags[$part], 'kind' => 'label', 'where' => 'cast card'];
 
         return (string) preg_replace_callback(
             '#(<span class="chip chip--version">)[^<]+(</span>)#',
@@ -393,7 +445,7 @@ function castVersionsRewriteReadme(string $readme, array $tags, string $today): 
                 if (! isset($tags[$name]) || $shown === $tags[$name]) {
                     continue;
                 }
-                $changes[] = ['part' => $name, 'from' => $shown, 'to' => $tags[$name], 'where' => 'README'];
+                $changes[] = ['part' => $name, 'from' => $shown, 'to' => $tags[$name], 'kind' => 'label', 'where' => 'README'];
                 $pairs[$i] = $name.' '.$tags[$name];
                 $changed = true;
             }
@@ -414,12 +466,54 @@ function castVersionsRewriteReadme(string $readme, array $tags, string $today): 
     return [(string) $new, $changes];
 }
 
-/**
- * Each label that disagrees with the tags: [part, shown, tag, where].
- */
-function castVersionsStale(string $html, string $readme, array $tags): array
+/** $today in the fine print's shape (F j, Y, America/Detroit), e.g. November 29, 2026. */
+function castVersionsLongDate(string $today): string
 {
-    $stale = [];
+    return (new DateTimeImmutable($today, new DateTimeZone('America/Detroit')))->format('F j, Y');
+}
+
+/** The date the fine print says the releases were checked on, or null when absent. */
+function castVersionsFinePrintDate(string $html): ?string
+{
+    if (preg_match('#checked on ([A-Z][a-z]+ \d{1,2}, \d{4})\.#', $html, $match) !== 1) {
+        return null;
+    }
+
+    return $match[1];
+}
+
+/**
+ * Move the fine print's "checked on ..." date to $today. Called only when a
+ * label or stamp changed; when the date is already $today the page comes back
+ * byte for byte, and a missing sentence is warned about, like the README list.
+ */
+function castVersionsRewriteFinePrint(string $html, string $today): string
+{
+    $count = 0;
+    $new = preg_replace(
+        '#(checked on )[A-Z][a-z]+ \d{1,2}, \d{4}(\.)#',
+        '$1'.castVersionsLongDate($today).'$2',
+        $html,
+        1,
+        $count
+    );
+    if ($count !== 1) {
+        fwrite(STDERR, "cast-versions: warning: could not find the fine-print \"checked on\" date; leaving it alone.\n");
+    }
+
+    return (string) $new;
+}
+
+/**
+ * Each label that disagrees with the tags: [part, shown, tag, where]; each
+ * stamp that disagrees with the tag's version, in the same shape; and the
+ * fine-print date when a rewrite would move it (a stale label or stamp and a
+ * date other than $today), or null.
+ */
+function castVersionsStale(string $html, string $readme, array $tags, string $today): array
+{
+    $staleLabels = [];
+    $staleStamps = [];
 
     preg_match_all('#<li class="joint[^"]*"[^>]*>(.*?)</li>#s', $html, $joints);
     foreach ($joints[1] as $joint) {
@@ -428,8 +522,17 @@ function castVersionsStale(string $html, string $readme, array $tags): array
             continue;
         }
         $part = trim($name[1]);
-        if (isset($tags[$part]) && $shown[1] !== $tags[$part]) {
-            $stale[] = [$part, $shown[1], $tags[$part], 'weld log'];
+        if (! isset($tags[$part])) {
+            continue;
+        }
+        if ($shown[1] !== $tags[$part]) {
+            $staleLabels[] = [$part, $shown[1], $tags[$part], 'weld log'];
+        }
+        if (preg_match('#<p class="joint__stamp[^"]*"><span class="wsu-sr-only">Inspection: </span>([^<]+)</p>#', $joint, $stamp) === 1) {
+            $expected = version_compare($tags[$part], '1.0.0', '>=') ? CAST_STAMP_STABLE : null;
+            if (($expected !== null && $stamp[0] !== $expected) || ($expected === null && $stamp[1] === 'Stable')) {
+                $staleStamps[] = [$part, $stamp[1], $tags[$part], 'weld log'];
+            }
         }
     }
 
@@ -441,7 +544,7 @@ function castVersionsStale(string $html, string $readme, array $tags): array
         }
         $part = trim($name[1]);
         if (isset($tags[$part]) && $shown[1] !== $tags[$part]) {
-            $stale[] = [$part, $shown[1], $tags[$part], 'cast card'];
+            $staleLabels[] = [$part, $shown[1], $tags[$part], 'cast card'];
         }
     }
 
@@ -449,10 +552,17 @@ function castVersionsStale(string $html, string $readme, array $tags): array
         foreach (explode(', ', $list[1]) as $pair) {
             [$name, $shown] = array_pad(explode(' ', $pair, 2), 2, '');
             if (isset($tags[$name]) && $shown !== $tags[$name]) {
-                $stale[] = [$name, $shown, $tags[$name], 'README'];
+                $staleLabels[] = [$name, $shown, $tags[$name], 'README'];
             }
         }
     }
 
-    return $stale;
+    $staleDate = null;
+    if (($staleLabels !== [] || $staleStamps !== [])
+        && ($pageDate = castVersionsFinePrintDate($html)) !== null
+        && $pageDate !== castVersionsLongDate($today)) {
+        $staleDate = $pageDate;
+    }
+
+    return [$staleLabels, $staleStamps, $staleDate];
 }

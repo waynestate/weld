@@ -51,6 +51,7 @@
 <li>Changed: Preflight 0.12.0 (commit b1fa380) in the pipeline's nine components and the GitHub workflow (was 0.9.0): php-test also runs an advisory PHP 8.6 job, the components gain a tag_pipeline input, and the a11y image digest moves.</li>
 <li>Docs: SECURITY.md says how to report a vulnerability privately.</li>
 <li>Changed: bin/cast-versions.php sets the README's &quot;checked&quot; date to today when it rewrites a version label (<code>--today</code> pins it for tests).</li>
+<li>Changed: bin/cast-versions.php sets the Stable stamp and the checked date: a weld log row at 1.0 or later reads Stable (a 0.x row marked Stable goes back to In use), and the fine print's &quot;checked on&quot; date moves to today whenever a label or stamp does; --check lists stale stamps and the stale date.</li>
 </ul>
 <h2 id="0-4-0-2026-11-22">0.4.0 <span class="docs-heading-tail"><span>(2026-11-22)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-4-0-2026-11-22">#</a></span></h2>
 <ul>

@@ -6,9 +6,10 @@ declare(strict_types=1);
  * cast-versions.php: the front page and the README name every part's latest
  * release by hand, so they drift on every tag (11-19: CREED, SESAME,
  * Preflight). These tests run the tool against copies of site/index.html and
- * README.md with the fixture tags file: the rewrite, an idempotent second
- * run, the --check exit codes, the --today stamp on the "checked" date and
- * the pins-them-at sentence it must never touch. The committed page is left
+ * README.md with the fixture tags file: the rewrite, the Stable stamp of each
+ * row, the fine-print "checked on" date, an idempotent second run, the
+ * --check exit codes, the --today stamp on the "checked" date and the
+ * pins-them-at sentence it must never touch. The committed page is left
  * alone; the lead runs the real regen.
  */
 
@@ -96,6 +97,29 @@ function castVerCastCards(string $html): array
     }
 
     return $cards;
+}
+
+function castVerLogStamps(string $html): array
+{
+    $stamps = [];
+    preg_match_all('#<li class="joint[^"]*"[^>]*>(.*?)</li>#s', $html, $matches);
+    foreach ($matches[1] as $row) {
+        if (preg_match('#<h3 class="joint__name">\s*([^<]+?)\s*</h3>#', $row, $name) === 1
+            && preg_match('#<p class="joint__stamp[^"]*"><span class="wsu-sr-only">Inspection: </span>[^<]+</p>#', $row, $stamp) === 1) {
+            $stamps[trim($name[1])] = $stamp[0];
+        }
+    }
+
+    return $stamps;
+}
+
+function castVerFinePrintDate(string $html): ?string
+{
+    if (preg_match('#checked on ([A-Z][a-z]+ \d{1,2}, \d{4})\.#', $html, $match) !== 1) {
+        return null;
+    }
+
+    return $match[1];
 }
 
 it('rewrites the weld log, the cast cards and the README list from the tags', function (): void {
@@ -253,6 +277,119 @@ it('refuses a --today value that is not a real YYYY-MM-DD date', function (): vo
         // The usage error happens before any file is read or written.
         expect(md5_file($dir.'/index.html'))->toBe(md5_file(castVerRoot().'/site/index.html'));
         expect(md5_file($dir.'/README.md'))->toBe(md5_file(castVerRoot().'/README.md'));
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
+it('stamps a row at 1.0 or later Stable: a 1.0.0 row flips In use to Stable', function (): void {
+    $dir = castVerStage();
+    $stable = '<p class="joint__stamp joint__stamp--stable"><span class="wsu-sr-only">Inspection: </span>Stable</p>';
+
+    try {
+        [$code, $output] = castVerRun($dir);
+        expect($code)->toBe(0, $output);
+
+        $stamps = castVerLogStamps((string) file_get_contents($dir.'/index.html'));
+        expect($stamps['SESAME'])->toBe($stable, 'SESAME 1.0.0 still reads In use');
+        // Rows already at 1.0 or later keep the stamp they earned.
+        expect($stamps['WayneUI'])->toBe($stable);
+        expect($stamps['HELMET'])->toBe($stable);
+        expect($stamps['Booster'])->toBe($stable);
+        expect($stamps['Rollcall'])->toBe($stable);
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
+it('leaves a 0.x row alone: In use stays In use and Pilot stays Pilot', function (): void {
+    $dir = castVerStage();
+    $inUse = '<p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>';
+    $pilot = '<p class="joint__stamp joint__stamp--pilot"><span class="wsu-sr-only">Inspection: </span>Pilot</p>';
+
+    try {
+        [$code, $output] = castVerRun($dir);
+        expect($code)->toBe(0, $output);
+
+        $stamps = castVerLogStamps((string) file_get_contents($dir.'/index.html'));
+        expect($stamps['CREED'])->toBe($inUse, 'CREED 0.1.15 lost its In use stamp');
+        expect($stamps['Pinstripe'])->toBe($inUse);
+        expect($stamps['Parity'])->toBe($pilot, 'Parity 0.2.1 lost its Pilot stamp');
+        expect($stamps['Drawbridge'])->toBe($pilot);
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
+it('takes a 0.x row marked Stable back to In use', function (): void {
+    $dir = castVerStage();
+    $inUse = '<p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>';
+
+    try {
+        [$code, $output] = castVerRun($dir);
+        expect($code)->toBe(0, $output);
+
+        $stamps = castVerLogStamps((string) file_get_contents($dir.'/index.html'));
+        expect($stamps['PROCTOR'])->toBe($inUse, 'PROCTOR 0.17.1 still reads Stable');
+        expect($stamps['Sourdough'])->toBe($inUse, 'Sourdough 0.4.3 still reads Stable');
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
+it('moves the fine-print checked date to --today when a stamp changes, and leaves it when nothing changes', function (): void {
+    $dir = castVerStage();
+    $quiet = castVerStage();
+
+    try {
+        [$code, $output] = castVerRun($dir, ['--today', '2026-12-01']);
+        expect($code)->toBe(0, $output);
+        expect(castVerFinePrintDate((string) file_get_contents($dir.'/index.html')))
+            ->toBe('December 1, 2026', 'the fine print did not move to --today');
+
+        // The current fixture matches the committed page, so nothing may move.
+        [$code, $output] = castVerRun($quiet, ['--today', '2026-12-01'], castVerRoot().'/tests/fixtures/cast-tags-current.json');
+        expect($code)->toBe(0, $output);
+        expect(castVerFinePrintDate((string) file_get_contents($quiet.'/index.html')))
+            ->toBe('November 29, 2026', 'the fine print moved although nothing changed');
+    } finally {
+        castVerRemoveDir($dir);
+        castVerRemoveDir($quiet);
+    }
+});
+
+it('lists a stale stamp and the stale fine-print date from --check', function (): void {
+    $dir = castVerStage();
+
+    try {
+        [$code, $output] = castVerRun($dir, ['--check', '--today', '2026-12-01']);
+        expect($code)->toBe(1, $output);
+        expect($output)->toContain('stale stamps');
+        expect($output)->toContain('SESAME: shown In use, tag 1.0.0 (weld log)');
+        expect($output)->toContain('PROCTOR: shown Stable, tag 0.17.1 (weld log)');
+        expect($output)->toContain('Sourdough: shown Stable, tag 0.4.3 (weld log)');
+        expect($output)->toContain('stale fine-print date');
+        expect($output)->toContain('checked on November 29, 2026, today December 1, 2026');
+        // --check writes nothing.
+        expect(md5_file($dir.'/index.html'))->toBe(md5_file(castVerRoot().'/site/index.html'));
+        expect(md5_file($dir.'/README.md'))->toBe(md5_file(castVerRoot().'/README.md'));
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
+it('is idempotent about stamps: a second run with a fresh --today changes nothing', function (): void {
+    $dir = castVerStage();
+
+    try {
+        [$firstCode, $firstOutput] = castVerRun($dir);
+        expect($firstCode)->toBe(0, $firstOutput);
+        $afterFirst = [md5_file($dir.'/index.html'), md5_file($dir.'/README.md')];
+
+        [$secondCode, $secondOutput] = castVerRun($dir, ['--today', '2026-12-01']);
+        expect($secondCode)->toBe(0, $secondOutput);
+        expect([md5_file($dir.'/index.html'), md5_file($dir.'/README.md')])->toBe($afterFirst, 'the second run rewrote the files');
+        expect($secondOutput)->toContain('nothing to update');
     } finally {
         castVerRemoveDir($dir);
     }

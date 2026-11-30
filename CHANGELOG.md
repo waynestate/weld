@@ -13,6 +13,7 @@ Notable changes to WELD, newest first.
 - Changed: Preflight 0.12.0 (commit b1fa380) in the pipeline's nine components and the GitHub workflow (was 0.9.0): php-test also runs an advisory PHP 8.6 job, the components gain a tag_pipeline input, and the a11y image digest moves.
 - Docs: SECURITY.md says how to report a vulnerability privately.
 - Changed: bin/cast-versions.php sets the README's "checked" date to today when it rewrites a version label (`--today` pins it for tests).
+- Changed: bin/cast-versions.php sets the Stable stamp and the checked date: a weld log row at 1.0 or later reads Stable (a 0.x row marked Stable goes back to In use), and the fine print's "checked on" date moves to today whenever a label or stamp does; --check lists stale stamps and the stale date.
 
 ## 0.4.0 (2026-11-22)
 
