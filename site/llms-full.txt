@@ -35,7 +35,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Rollcall: https://rollcall.apps.wayne.edu/llms.txt
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-11-30): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.13.1, SESAME 0.11.0, HELMET 1.5.1, Squire 0.12.2, Pinstripe 0.4.0, ADVISOR 0.4.1, Parity 0.2.0, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-01): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.13.1, SESAME 0.11.1, HELMET 1.5.1, Squire 0.12.2, Pinstripe 0.4.0, ADVISOR 0.4.1, Parity 0.2.0, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
@@ -632,7 +632,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### SESAME
    Sign-in
    CAS, OpenID Connect, an OAuth2 token or the Drawbridge gateway, and your app keeps its own session. Raw PHP, Blade and Inertia.
-   Release 0.11.0
+   Release 0.11.1
    Inspection: In use
    [Site of SESAME](https://sesame.apps.wayne.edu/) [Docs for SESAME](https://sesame.apps.wayne.edu/docs/)
 8. Joint 07
@@ -692,7 +692,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     Inspection: In use
     [Docs for WELD](https://weld.apps.wayne.edu/docs/index.html) [Changes in WELD](https://weld.apps.wayne.edu/docs/changelog.html)
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on November 30, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 1, 2026.
 
 ### The journey
 
@@ -765,7 +765,7 @@ $
 
 #### [SESAME](https://sesame.apps.wayne.edu/)
 
-0.11.0 Says | Open
+0.11.1 Says | Open
 
 Sign-in through CAS, Entra ID or Drawbridge. Locally, a fake driver signs you in.
 
@@ -1071,6 +1071,7 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: the lock file refresh moves SESAME to 0.11.1 (was 0.11.0); the front page, README and docs name it. Lock and content only.
 - Changed: CI pins Preflight 0.13.1 (was 0.13.0): the nine component tags in `.gitlab-ci.yml`, the reusable workflow's release commit in `.github/workflows/ci.yml`, the image in the local a11y scripts (playwright v1.65.1-noble) and `tools/a11y` (playwright 1.65.1, @axe-core/playwright 4.14.1; axe-core stays 4.14.1). Site: the cast labels name Preflight 0.13.1 and the fine print says the releases were checked on November 30, 2026 (was November 29).
 - Changed: PROCTOR is `^1.0` in WELD's dev dependencies and its `deploy/` layer (was `^0.18`, which does not allow 1.0), so an app started from WELD gets PROCTOR 1.0.0, the first stable release, with its 53 checks including the new `deprecations` check.
 - Site: the cast labels name PROCTOR 1.0.0 and Sourdough 1.1.0, their latest tags (they said 0.18.0 and 0.6.1); Sourdough 1.1.0 runs every shape's pipeline branch-only with auto-cancel and pins Preflight 0.13.0. Content only.
@@ -3121,7 +3122,7 @@ GitLab builds this image too, on `main` and on tags (on a merge request when you
 
 Note
 
-`php artisan optimize` works in WELD since SESAME 0.6.1, whose `/login` and `/logout` are controller actions instead of closures, so `route:cache` can serialize them (WELD locks SESAME 0.11.0). Under SESAME 0.6.0 the route cache ran out of memory and the container stopped; an app still on 0.6.0 starts with `SQUIRE_ARTISAN_OPTIMIZE=0` until it updates. The same holds for the optimize step in `deploy/scripts/release.sh` on Citadel.
+`php artisan optimize` works in WELD since SESAME 0.6.1, whose `/login` and `/logout` are controller actions instead of closures, so `route:cache` can serialize them (WELD locks SESAME 0.11.1). Under SESAME 0.6.0 the route cache ran out of memory and the container stopped; an app still on 0.6.0 starts with `SQUIRE_ARTISAN_OPTIMIZE=0` until it updates. The same holds for the optimize step in `deploy/scripts/release.sh` on Citadel.
 
 Four tables, one bead: if the joint passes `weld:doctor` on all of them, the seam holds.
 
