@@ -51,6 +51,41 @@ function castVerStage(): string
     return $dir;
 }
 
+/**
+ * Stage the named part's row in the staged copy to show $version and carry
+ * $stamp, whatever the committed page says. Lets a test stage a row state the
+ * committed page no longer carries (Parity's 0.x Pilot row, since 1.0.0).
+ */
+function castVerStageRow(string $dir, string $part, string $version, string $stamp): void
+{
+    $path = $dir.'/index.html';
+    $html = (string) file_get_contents($path);
+    $new = (string) preg_replace_callback(
+        '#<li class="joint[^"]*"[^>]*>.*?</li>#s',
+        static function (array $m) use ($part, $version, $stamp): string {
+            if (preg_match('#<h3 class="joint__name">\s*([^<]+?)\s*</h3>#', $m[0], $name) !== 1 || trim($name[1]) !== $part) {
+                return $m[0];
+            }
+            $row = (string) preg_replace(
+                '#(<p class="joint__rel"><span class="wsu-sr-only">Release </span>)[^<]+(</p>)#',
+                '$1'.$version.'$2',
+                $m[0],
+                1
+            );
+
+            return (string) preg_replace(
+                '#<p class="joint__stamp[^"]*"><span class="wsu-sr-only">Inspection: </span>[^<]+</p>#',
+                $stamp,
+                $row,
+                1
+            );
+        },
+        $html
+    );
+    expect($new)->not->toBe($html, 'the staged page has no '.$part.' row to set up');
+    file_put_contents($path, $new);
+}
+
 function castVerTags(): array
 {
     $tags = json_decode((string) file_get_contents(castVerRoot().'/tests/fixtures/cast-tags.json'), true);
@@ -327,6 +362,10 @@ it('leaves a 0.x row alone: In use stays In use and Pilot stays Pilot', function
     $pilot = '<p class="joint__stamp joint__stamp--pilot"><span class="wsu-sr-only">Inspection: </span>Pilot</p>';
 
     try {
+        // The committed page names Parity at 1.0.0, so stage the 0.x Pilot row
+        // this test is about; the run rewrites its label to the fixture tag.
+        castVerStageRow($dir, 'Parity', '0.2.0', $pilot);
+
         [$code, $output] = castVerRun($dir);
         expect($code)->toBe(0, $output);
 
