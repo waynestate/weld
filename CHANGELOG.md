@@ -4,6 +4,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+- Changed: the lock file refresh moves SESAME to 0.11.1 (was 0.11.0); the front page, README and docs name it. Lock and content only.
 - Changed: CI pins Preflight 0.13.1 (was 0.13.0): the nine component tags in `.gitlab-ci.yml`, the reusable workflow's release commit in `.github/workflows/ci.yml`, the image in the local a11y scripts (playwright v1.65.1-noble) and `tools/a11y` (playwright 1.65.1, @axe-core/playwright 4.14.1; axe-core stays 4.14.1). Site: the cast labels name Preflight 0.13.1 and the fine print says the releases were checked on November 30, 2026 (was November 29).
 - Changed: PROCTOR is `^1.0` in WELD's dev dependencies and its `deploy/` layer (was `^0.18`, which does not allow 1.0), so an app started from WELD gets PROCTOR 1.0.0, the first stable release, with its 53 checks including the new `deprecations` check.
 - Site: the cast labels name PROCTOR 1.0.0 and Sourdough 1.1.0, their latest tags (they said 0.18.0 and 0.6.1); Sourdough 1.1.0 runs every shape's pipeline branch-only with auto-cancel and pins Preflight 0.13.0. Content only.
