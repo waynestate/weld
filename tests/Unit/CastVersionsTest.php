@@ -55,6 +55,9 @@ function castVerStage(): string
  * Stage the named part's row in the staged copy to show $version and carry
  * $stamp, whatever the committed page says. Lets a test stage a row state the
  * committed page no longer carries (Parity's 0.x Pilot row, since 1.0.0).
+ * Callbacks build the replacement, so a version like 0.2.0 can never be read
+ * as a $10 group reference; the row is read back and the test fails when it
+ * is not staged whole.
  */
 function castVerStageRow(string $dir, string $part, string $version, string $stamp): void
 {
@@ -66,24 +69,37 @@ function castVerStageRow(string $dir, string $part, string $version, string $sta
             if (preg_match('#<h3 class="joint__name">\s*([^<]+?)\s*</h3>#', $m[0], $name) !== 1 || trim($name[1]) !== $part) {
                 return $m[0];
             }
-            $row = (string) preg_replace(
-                '#(<p class="joint__rel"><span class="wsu-sr-only">Release </span>)[^<]+(</p>)#',
-                '$1'.$version.'$2',
+            $row = (string) preg_replace_callback(
+                '#<p class="joint__rel"><span class="wsu-sr-only">Release </span>[^<]+</p>#',
+                static fn (): string => '<p class="joint__rel"><span class="wsu-sr-only">Release </span>'.$version.'</p>',
                 $m[0],
                 1
             );
 
-            return (string) preg_replace(
+            return (string) preg_replace_callback(
                 '#<p class="joint__stamp[^"]*"><span class="wsu-sr-only">Inspection: </span>[^<]+</p>#',
-                $stamp,
+                static fn (): string => $stamp,
                 $row,
                 1
             );
         },
         $html
     );
-    expect($new)->not->toBe($html, 'the staged page has no '.$part.' row to set up');
     file_put_contents($path, $new);
+
+    $staged = (string) file_get_contents($path);
+    $rows = [];
+    preg_match_all('#<li class="joint[^"]*"[^>]*>(.*?)</li>#s', $staged, $matches);
+    foreach ($matches[1] as $row) {
+        if (preg_match('#<h3 class="joint__name">\s*([^<]+?)\s*</h3>#', $row, $name) === 1 && trim($name[1]) === $part) {
+            $rows[] = $row;
+        }
+    }
+    expect(count($rows))->toBe(1, 'the staged page does not hold exactly one '.$part.' row');
+    expect(preg_match('#<p class="joint__rel"><span class="wsu-sr-only">Release </span>([^<]+)</p>#', $rows[0], $label))
+        ->toBe(1, 'the staged '.$part.' row has no whole release label');
+    expect($label[1])->toBe($version, 'the staged '.$part.' row shows '.$label[1].' instead of '.$version);
+    expect(castVerLogStamps($staged)[$part] ?? null)->toBe($stamp, 'the staged '.$part.' row lost its stamp');
 }
 
 function castVerTags(): array
@@ -358,6 +374,7 @@ it('stamps a row at 1.0 or later Stable: a 1.0.0 row flips In use to Stable', fu
 
 it('leaves a 0.x row alone: In use stays In use and Pilot stays Pilot', function (): void {
     $dir = castVerStage();
+    $tags = castVerTags();
     $inUse = '<p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>';
     $pilot = '<p class="joint__stamp joint__stamp--pilot"><span class="wsu-sr-only">Inspection: </span>Pilot</p>';
 
@@ -369,7 +386,10 @@ it('leaves a 0.x row alone: In use stays In use and Pilot stays Pilot', function
         [$code, $output] = castVerRun($dir);
         expect($code)->toBe(0, $output);
 
-        $stamps = castVerLogStamps((string) file_get_contents($dir.'/index.html'));
+        $html = (string) file_get_contents($dir.'/index.html');
+        // The run must have processed the staged row, not skipped it.
+        expect(castVerLogRows($html)['Parity'])->toBe($tags['Parity'], 'the run left the staged Parity label alone');
+        $stamps = castVerLogStamps($html);
         expect($stamps['CREED'])->toBe($inUse, 'CREED 0.1.15 lost its In use stamp');
         expect($stamps['Pinstripe'])->toBe($inUse);
         expect($stamps['Parity'])->toBe($pilot, 'Parity 0.2.1 lost its Pilot stamp');
