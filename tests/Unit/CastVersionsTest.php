@@ -122,6 +122,23 @@ function castVerFinePrintDate(string $html): ?string
     return $match[1];
 }
 
+/**
+ * The day after the committed page's fine-print date, in the two spellings
+ * the tool writes: `F j, Y` for the page and `Y-m-d` for --today. It never
+ * equals the committed date, so an assertion on it proves the move (or its
+ * absence) no matter when the suite runs.
+ *
+ * @return array{0: string, 1: string}
+ */
+function castVerNextCheckedDate(): array
+{
+    $date = castVerFinePrintDate((string) file_get_contents(castVerRoot().'/site/index.html'));
+    expect($date)->not->toBeNull('the committed front page has no fine-print checked date');
+    $next = (new DateTimeImmutable($date, new DateTimeZone('UTC')))->modify('+1 day');
+
+    return [$next->format('F j, Y'), $next->format('Y-m-d')];
+}
+
 it('rewrites the weld log, the cast cards and the README list from the tags', function (): void {
     $dir = castVerStage();
     $tags = castVerTags();
@@ -234,13 +251,14 @@ it('never touches the pins-them-at sentence or the README pinning note', functio
 it('stamps the checked date from --today when it rewrites a label', function (): void {
     $dir = castVerStage();
     $tags = castVerTags();
+    [, $nextIso] = castVerNextCheckedDate();
 
     try {
-        [$code, $output] = castVerRun($dir, ['--today', '2026-12-01']);
+        [$code, $output] = castVerRun($dir, ['--today', $nextIso]);
         expect($code)->toBe(0, $output);
 
         $readme = (string) file_get_contents($dir.'/README.md');
-        expect($readme)->toContain('**Current versions** (checked 2026-12-01): ');
+        expect($readme)->toContain('**Current versions** (checked '.$nextIso.'): ');
         expect(preg_match('#\*\*Current versions\*\* \(checked [0-9]{4}-[0-9]{2}-[0-9]{2}\): (.+?)\. These are the latest releases#', $readme, $list))
             ->toBe(1, 'the README "Current versions" list is gone');
         foreach (explode(', ', $list[1]) as $pair) {
@@ -254,10 +272,11 @@ it('stamps the checked date from --today when it rewrites a label', function ():
 
 it('leaves the README byte-identical, old date kept, when no label changes', function (): void {
     $dir = castVerStage();
+    [, $nextIso] = castVerNextCheckedDate();
 
     try {
         // The current fixture matches the committed page, so nothing may move.
-        [$code, $output] = castVerRun($dir, ['--today', '2026-12-01'], castVerRoot().'/tests/fixtures/cast-tags-current.json');
+        [$code, $output] = castVerRun($dir, ['--today', $nextIso], castVerRoot().'/tests/fixtures/cast-tags-current.json');
         expect($code)->toBe(0, $output);
         expect($output)->toContain('nothing to update');
         expect(file_get_contents($dir.'/README.md'))->toBe((string) file_get_contents(castVerRoot().'/README.md'));
@@ -340,18 +359,20 @@ it('takes a 0.x row marked Stable back to In use', function (): void {
 it('moves the fine-print checked date to --today when a stamp changes, and leaves it when nothing changes', function (): void {
     $dir = castVerStage();
     $quiet = castVerStage();
+    [$nextLong, $nextIso] = castVerNextCheckedDate();
+    $committedLong = castVerFinePrintDate((string) file_get_contents(castVerRoot().'/site/index.html'));
 
     try {
-        [$code, $output] = castVerRun($dir, ['--today', '2026-12-01']);
+        [$code, $output] = castVerRun($dir, ['--today', $nextIso]);
         expect($code)->toBe(0, $output);
         expect(castVerFinePrintDate((string) file_get_contents($dir.'/index.html')))
-            ->toBe('December 1, 2026', 'the fine print did not move to --today');
+            ->toBe($nextLong, 'the fine print did not move to --today');
 
         // The current fixture matches the committed page, so nothing may move.
-        [$code, $output] = castVerRun($quiet, ['--today', '2026-12-01'], castVerRoot().'/tests/fixtures/cast-tags-current.json');
+        [$code, $output] = castVerRun($quiet, ['--today', $nextIso], castVerRoot().'/tests/fixtures/cast-tags-current.json');
         expect($code)->toBe(0, $output);
         expect(castVerFinePrintDate((string) file_get_contents($quiet.'/index.html')))
-            ->toBe('November 30, 2026', 'the fine print moved although nothing changed');
+            ->toBe($committedLong, 'the fine print moved although nothing changed');
     } finally {
         castVerRemoveDir($dir);
         castVerRemoveDir($quiet);
@@ -360,16 +381,18 @@ it('moves the fine-print checked date to --today when a stamp changes, and leave
 
 it('lists a stale stamp and the stale fine-print date from --check', function (): void {
     $dir = castVerStage();
+    [$nextLong, $nextIso] = castVerNextCheckedDate();
+    $committedLong = castVerFinePrintDate((string) file_get_contents(castVerRoot().'/site/index.html'));
 
     try {
-        [$code, $output] = castVerRun($dir, ['--check', '--today', '2026-12-01']);
+        [$code, $output] = castVerRun($dir, ['--check', '--today', $nextIso]);
         expect($code)->toBe(1, $output);
         expect($output)->toContain('stale stamps');
         expect($output)->toContain('SESAME: shown In use, tag 1.0.0 (weld log)');
         expect($output)->toContain('PROCTOR: shown Stable, tag 0.17.1 (weld log)');
         expect($output)->toContain('Sourdough: shown Stable, tag 0.4.3 (weld log)');
         expect($output)->toContain('stale fine-print date');
-        expect($output)->toContain('checked on November 30, 2026, today December 1, 2026');
+        expect($output)->toContain('checked on '.$committedLong.', today '.$nextLong);
         // --check writes nothing.
         expect(md5_file($dir.'/index.html'))->toBe(md5_file(castVerRoot().'/site/index.html'));
         expect(md5_file($dir.'/README.md'))->toBe(md5_file(castVerRoot().'/README.md'));
@@ -380,13 +403,14 @@ it('lists a stale stamp and the stale fine-print date from --check', function ()
 
 it('is idempotent about stamps: a second run with a fresh --today changes nothing', function (): void {
     $dir = castVerStage();
+    [, $nextIso] = castVerNextCheckedDate();
 
     try {
         [$firstCode, $firstOutput] = castVerRun($dir);
         expect($firstCode)->toBe(0, $firstOutput);
         $afterFirst = [md5_file($dir.'/index.html'), md5_file($dir.'/README.md')];
 
-        [$secondCode, $secondOutput] = castVerRun($dir, ['--today', '2026-12-01']);
+        [$secondCode, $secondOutput] = castVerRun($dir, ['--today', $nextIso]);
         expect($secondCode)->toBe(0, $secondOutput);
         expect([md5_file($dir.'/index.html'), md5_file($dir.'/README.md')])->toBe($afterFirst, 'the second run rewrote the files');
         expect($secondOutput)->toContain('nothing to update');
