@@ -119,7 +119,7 @@ data, and <code>parity down --volumes</code> empties the database.</p>
 <p>A folder on the Windows disk is slow inside the container: in the 2026-11-09 proof run a page took about 10 seconds,
 and <code>php artisan --version</code> 9 seconds against a quarter of a second from the container's own disk. Slow, but it holds.</p>
 <p>No Citadel image on this computer yet? <code>parity image get</code> downloads it with your own git.wayne.edu access and checks it
-byte for byte, and <code>parity up --fallback</code> builds a labeled stand-in from the official PHP image meanwhile.
+byte for byte. Parity runs Citadel's own images only, so there is no stand-in.
 <a rel="noopener" href="https://parity.apps.wayne.edu/docs/">Parity's docs</a> have the rest. Same app, same folder, now in Citadel's own image:
 the bead looks identical under the hood, because it is the same hood.</p>
 <h2 id="the-bin-weld-subcommands">The bin/weld <span class="docs-heading-tail"><span>subcommands</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-bin-weld-subcommands">#</a></span></h2>

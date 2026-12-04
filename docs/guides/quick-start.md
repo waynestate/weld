@@ -108,7 +108,7 @@ A folder on the Windows disk is slow inside the container: in the 2026-11-09 pro
 and `php artisan --version` 9 seconds against a quarter of a second from the container's own disk. Slow, but it holds.
 
 No Citadel image on this computer yet? `parity image get` downloads it with your own git.wayne.edu access and checks it
-byte for byte, and `parity up --fallback` builds a labeled stand-in from the official PHP image meanwhile.
+byte for byte. Parity runs Citadel's own images only, so there is no stand-in.
 [Parity's docs](https://parity.apps.wayne.edu/docs/) have the rest. Same app, same folder, now in Citadel's own image:
 the bead looks identical under the hood, because it is the same hood.
 
