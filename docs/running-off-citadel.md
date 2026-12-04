@@ -68,7 +68,7 @@ Two notes before the tables. Claims marked **(check)** depend on something not b
 | Logs | `php://stderr`; Coolify shows the container logs. |
 | Writable paths | `storage/`, `bootstrap/cache/`, on a persistent volume so they survive redeploys. |
 | User | Whatever the image declares: `10001:0` for the portable image (W13). |
-| Processes | Deploy the portable image's Dockerfile, or run the app through Parity: `parity init --from-squire` once (writes `deploy/parity.json`, already committed), then `parity up`, `parity test`, `parity down` (W8). |
+| Processes | Deploy the portable image's Dockerfile, or run the app through Parity: `parity up`, `parity test`, `parity down` from the committed `deploy/parity.json` (W8). |
 | Health | A Dockerfile `HEALTHCHECK` takes precedence over the dashboard check (W12). The portable image's runs `squire-entrypoint health`: `health.php` asks the web role's `/up`, and the other roles are healthy while they run. A dashboard check instead needs `curl` or `wget` in the image. Traefik stops routing to an unhealthy container. |
 | After deploy | Exec into the app container and run `php artisan weld:doctor`. |
 
@@ -100,7 +100,7 @@ docker run -d --user 1000123:0 --env-file .env -e SQUIRE_ROLE=scheduler -e QUEUE
 ```
 
 Or the four roles at once, with MySQL beside them, from `deploy/`, through Parity (https://git.wayne.edu/enterprise-apps/parity):
-`parity init --from-squire` once (writes `deploy/parity.json`, already committed), then:
+`deploy/parity.json` is committed, so there is no `parity init` step:
 
 <!-- docs-test: skip needs Docker -->
 ```sh
