@@ -212,7 +212,7 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </tr>
 <tr>
 <td>Processes</td>
-<td>Deploy the portable image's Dockerfile, or run the app through Parity: <code>parity init --from-squire</code> once (writes <code>deploy/parity.json</code>, already committed), then <code>parity up</code>, <code>parity test</code>, <code>parity down</code> (W8).</td>
+<td>Deploy the portable image's Dockerfile, or run the app through Parity: <code>parity up</code>, <code>parity test</code>, <code>parity down</code> from the committed <code>deploy/parity.json</code> (W8).</td>
 </tr>
 <tr>
 <td>Health</td>
@@ -274,7 +274,7 @@ docker run -d --user 1000123:0 --env-file .env -e SQUIRE_ROLE=worker weld
 docker run -d --user 1000123:0 --env-file .env -e SQUIRE_ROLE=scheduler -e QUEUE_WORKER_MODE=none weld
 </code></pre>
 <p>Or the four roles at once, with MySQL beside them, from <code>deploy/</code>, through Parity (<a rel="noopener" href="https://git.wayne.edu/enterprise-apps/parity">https://git.wayne.edu/enterprise-apps/parity</a>):
-<code>parity init --from-squire</code> once (writes <code>deploy/parity.json</code>, already committed), then:</p>
+<code>deploy/parity.json</code> is committed, so there is no <code>parity init</code> step:</p>
 <!-- docs-test: skip needs Docker -->
 <pre tabindex="0"><code class="language-sh">parity up
 parity test
