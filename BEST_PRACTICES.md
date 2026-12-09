@@ -229,7 +229,7 @@ The tags describe the repo as it stands on 2026-11-10. The Laravel base has land
 - **Practice:** Preflight components are referenced by commit SHA or a fixed tag, not a moving branch.
 - **Why:** A moved branch changes your pipeline without a review.
 - **Sources:** [GitLab CI/CD include](https://docs.gitlab.com/ci/yaml/include/).
-- **Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.15.0 release tag (`@0.15.0` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.15.0's reusable workflow at its release commit (`33c52163f1d1339110958a06aeedbf08de3a2ed4`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
+- **Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.15.0 release tag (`@0.15.0` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.15.0's reusable workflow at its release commit (`8c31969773afb7666da75e6f5347a153fbe8f666`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
 
 ## Gaps for the backlog
 
