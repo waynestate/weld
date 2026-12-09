@@ -9,9 +9,9 @@ This page states WELD's build and supply chain practices, one per heading, each 
 
 ## W30: Support only PHP versions that are not end of life
 
-**Practice:** `composer.json` requires `php: ^8.3` with `config.platform.php` `8.3.0`. Tests run on 8.3, 8.4 and 8.5. Laravel 13 needs 8.3 or newer.
+**Practice:** `composer.json` requires `php: ^8.3` with `config.platform.php` `8.3.0`. Tests run on 8.3, 8.4, 8.5 and 8.6. Laravel 13 needs 8.3 or newer.
 
-**Stack:** `Checked`. `composer.json:18` requires `php: ^8.3`, `composer.json:134` sets `config.platform.php` to `8.3.0`, and the CI matrix runs on 8.3, 8.4 and 8.5 (`.gitlab-ci.yml:9` and `.github/workflows/ci.yml:18`).
+**Stack:** `Checked`. `composer.json:18` requires `php: ^8.3`, `composer.json:134` sets `config.platform.php` to `8.3.0`, and the CI matrix runs on 8.3, 8.4, 8.5 and 8.6 (`.gitlab-ci.yml:9` and `.github/workflows/ci.yml:18`).
 
 ## W31: Keep dev tools inside the PHP floor
 
@@ -29,7 +29,7 @@ This page states WELD's build and supply chain practices, one per heading, each 
 
 **Practice:** Preflight components are referenced by commit SHA or a fixed tag, not a moving branch.
 
-**Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.14.0 release tag (`@0.14.0` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.14.0's reusable workflow at its release commit (`55d96f52a4a4610a5ff8913e94b9dac0a5292637`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
+**Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.15.0 release tag (`@0.15.0` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.15.0's reusable workflow at its release commit (`33c52163f1d1339110958a06aeedbf08de3a2ed4`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
 
 ## Related
 

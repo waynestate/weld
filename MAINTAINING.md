@@ -10,7 +10,7 @@ so most of the upkeep is keeping the parts it joins current.
 - **The stack parts it joins:** `waynestate/helmet` `^1.3` and `waynestate/sesame` `^0.11` at runtime;
   `waynestate/creed` `^0.1.8`, `waynestate/pinstripe` `^0.4` and `waynestate/proctor` `^0.18` for checks, and
   `waynestate/advisor` `^0.4` for coding agents (all four `require-dev`). WayneUI provides the interface (npm, 2.0.8),
-  Preflight's components run CI (0.14.0), and Squire's kit in `deploy/` deploys it (0.12.0). Pinstripe's npm presets
+  Preflight's components run CI (0.15.0), and Squire's kit in `deploy/` deploys it (0.12.0). Pinstripe's npm presets
   (`@waynestate/pinstripe` `^0.4`) run ESLint and Prettier (docs/reference/status.md, "Pinstripe's npm half").
 - Laravel 13, Inertia 3 with Vue 3, Ziggy for routes (a committed, generated `resources/js/ziggy.*`), Vite.
 - WELD is the Laravel + Inertia/Vue shape that Sourdough's templates describe, already shaped. If every app should get
@@ -62,7 +62,7 @@ Pint skips `deploy/`. That folder is the stack's shared front-page deploy layer 
 
 ## CI
 
-- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5, running `vendor/bin/pest`) and `composer-audit` components, a `composer-ci` job, a
+- **GitLab:** Preflight's `php-test` (PHP 8.3, 8.4, 8.5 and 8.6, running `vendor/bin/pest`) and `composer-audit` components, a `composer-ci` job, a
   `no-dev-install` job (a `composer install --no-dev` that fails if Laravel Boost comes along), a `proctor` job (warnings pass, failures block), a `ziggy` drift job and a `regen-gate` job (new drift fails the job;
   `.sourdough/regen-baseline.json` records the drift already accepted). Since Preflight 0.5.0 it also brings the `a11y` job
   (axe over `site/`), the `a11y-app` job (axe over the app's own pages, saved by the `a11y-pages` job), `sbom`,
