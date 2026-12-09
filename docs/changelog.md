@@ -11,6 +11,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+- Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
 - Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: the README and guides stop offering `parity up --fallback`, which Parity 1.0 removed (it runs Citadel's own images only), and say Squire's parity kit left in 0.12.0 instead of calling it deprecated. Content only.
