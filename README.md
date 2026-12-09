@@ -34,7 +34,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Rollcall: https://rollcall.apps.wayne.edu/llms.txt
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-09): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.12.2, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-09): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.1, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
@@ -164,7 +164,7 @@ Want a smaller starting point than a full Laravel app? Sourdough is the starter 
 | SESAME | Sign-in: CAS, Entra ID (OpenID Connect) and the auth gateway driver, and app-native sessions |
 | HELMET | The baseline runtime: security headers and CSP, sessions, trusted proxies, `/up` and the `/ready` readiness route |
 | ADVISOR | Dev only: the stack's read-only MCP server, so your coding agent knows the stack's rules and versions |
-| Squire | The deploy kit in `deploy/`, at 0.12.0: the Citadel image, an idempotent release script and one portable image for other hosts |
+| Squire | The deploy kit in `deploy/`, at 0.13.1: the Citadel image, an idempotent release script and one portable image for other hosts |
 | Laravel Boost | Dev only: the MCP server, guidelines and skills that teach your coding agent Laravel, with WELD's conventions in `.ai/` |
 | Ziggy | Route names as URLs: the route list ships inside the Vite bundle, so `route()` works in Vue templates and scripts without an inline script |
 
@@ -182,7 +182,7 @@ Want a smaller starting point than a full Laravel app? Sourdough is the starter 
 ## Status
 
 Every part is welded in: HELMET and SESAME are in `require`; CREED, Pinstripe, PROCTOR and ADVISOR are in
-`require-dev`; WayneUI 2.0.8 comes from npm; CI pins Preflight 0.15.0; the deploy layer runs Squire's kit 0.12.0.
+`require-dev`; WayneUI 2.0.8 comes from npm; CI pins Preflight 0.15.0; the deploy layer runs Squire's kit 0.13.1.
 Pinstripe's PHP and JavaScript presets are both installed: ESLint and Prettier run on `@waynestate/pinstripe` `^0.4`
 from npm (the [status page](docs/reference/status.md#pinstripe-s-npm-half) has the details).
 What is on the bench today:

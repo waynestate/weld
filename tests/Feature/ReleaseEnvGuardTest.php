@@ -7,8 +7,8 @@
 |
 | Squire's release script (since kit 0.9.0) checks a Laravel release's environment
 | before anything installs: no APP_KEY stops it, APP_DEBUG on in
-| production stops it, and an APP_ENV that is not production is a
-| warning (WELD W26, Sourdough practice 4.14). The kit is Squire's byte
+| production stops it, and an APP_ENV that is not production stops it too
+| (since kit 0.13.1; WELD W26, Sourdough practice 4.14). The kit is Squire's byte
 | for byte, so this file reads the copy in deploy/ and fails when a kit
 | update drops the guard. Debug in production: a fine way to tell the
 | whole internet your database password, and we would rather not.
@@ -37,9 +37,9 @@ it('stops a production release with APP_DEBUG on', function () {
         ->toContain('fail "APP_DEBUG must be false in production');
 });
 
-it('only warns when APP_ENV is not production', function () {
+it('stops a release when APP_ENV is not production', function () {
     expect(weldReleaseGuardScript())
-        ->toContain('warn "APP_ENV is \'$app_env\', not production; the release goes on"');
+        ->toContain('fail "APP_ENV is \'$app_env\', not production.');
 });
 
 it('checks the environment before Composer installs anything', function () {
