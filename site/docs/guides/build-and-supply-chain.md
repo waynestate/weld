@@ -32,7 +32,7 @@ This page states WELD's build and supply chain practices, one per heading, each 
 
 **Practice:** Preflight components are referenced by commit SHA or a fixed tag, not a moving branch.
 
-**Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.13.1 release tag (`@0.13.1` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.13.1's reusable workflow at its release commit (`332e96555524504c84867f3cfec3e3ca5d8ba652`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
+**Stack:** `Checked`. `.gitlab-ci.yml` pins every Preflight component to the 0.13.2 release tag (`@0.13.2` at `.gitlab-ci.yml:27`, `:36`, `:39`, `:47`, `:57`, `:68`, `:72`, `:79`, `:103`; published tags in the stack never move), and `.github/workflows/ci.yml:16` calls Preflight 0.13.2's reusable workflow at its release commit (`fdf1b152c2c49212f3ed49d080d24b6318a3a00a`). PROCTOR's `preflight-pinned` check, run by the `proctor-root` job (`composer proctor`), warns on an include without a full release tag or a commit SHA.
 
 ## Related [#](https://weld.apps.wayne.edu/docs/guides/build-and-supply-chain.html#related)
 

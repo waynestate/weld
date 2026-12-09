@@ -12,6 +12,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.
 - Docs: the README and guides stop offering `parity up --fallback`, which Parity 1.0 removed (it runs Citadel's own images only), and say Squire's parity kit left in 0.12.0 instead of calling it deprecated. Content only.
 - Docs: the app-structure and running-off-Citadel guides run Parity from the committed `deploy/parity.json` instead of `parity init --from-squire`.
 - Site: the front page and README name Parity 1.0.0 and ADVISOR 1.0.0, their latest tags (they said 0.2.0 and 0.4.1), and the weld log stamps both Stable (they said Pilot and In use), as its own legend asks of a release at 1.0 or later. Content only.
