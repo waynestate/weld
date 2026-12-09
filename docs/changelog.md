@@ -11,6 +11,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+- Fixed: `config/database.php` reads the MySQL SSL CA option through `Pdo\Mysql::ATTR_SSL_CA` on PHP 8.5 and later (guarded on `PHP_VERSION_ID`, so PHP 8.3 and 8.4 keep `PDO::MYSQL_ATTR_SSL_CA`); PHP 8.5 deprecated the old constant.
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.
 - Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.
