@@ -3,14 +3,14 @@
     "CREED": "0.1.14",
     "PROCTOR": "1.0.0",
     "Pinstripe": "0.4.0",
-    "Preflight": "0.13.1",
-    "HELMET": "1.5.1",
+    "Preflight": "0.13.2",
+    "HELMET": "1.6.0",
     "SESAME": "0.11.1",
-    "Sourdough": "1.1.0",
+    "Sourdough": "1.1.2",
     "Squire": "0.12.2",
-    "Parity": "1.0.0",
-    "Booster": "1.22.0",
+    "Parity": "1.0.1",
+    "Booster": "1.23.0",
     "Rollcall": "1.2.0",
-    "Drawbridge": "0.7.0",
-    "ADVISOR": "1.0.0"
+    "Drawbridge": "0.7.1",
+    "ADVISOR": "1.0.2"
 }
