@@ -44,6 +44,7 @@
 <ul>
 <li>Fixed: <code>config/database.php</code> reads the MySQL SSL CA option through <code>Pdo\Mysql::ATTR_SSL_CA</code> on PHP 8.5 and later (guarded on <code>PHP_VERSION_ID</code>, so PHP 8.3 and 8.4 keep <code>PDO::MYSQL_ATTR_SSL_CA</code>); PHP 8.5 deprecated the old constant.</li>
 <li>Changed: Squire kit 0.13.1, fallback base on PHP 8.6.</li>
+<li>Changed: the regen baseline lists <code>.squire/Dockerfile</code> and <code>.squire/base-fallback.Dockerfile</code> as known drift, because deploy/ is on the 8.6r1 line while Sourdough's template copy is still exported on 8.4r5.</li>
 <li>Changed: CI pins Preflight 0.15.0 (every component and the a11y checker copy); the php-test matrix now includes PHP 8.6.</li>
 <li>Changed: CI pins Preflight 0.14.0 (every component and the a11y checker copy); its composer-audit lock check is on by default.</li>
 <li>Changed: CI pins Preflight 0.13.2 (every component and the a11y checker copy); the a11y image, the local a11y scripts and the Playwright pins move to 1.65.2.</li>

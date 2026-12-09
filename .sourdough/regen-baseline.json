@@ -6,6 +6,8 @@
     ".gitlab-ci.yml",
     ".prettierignore",
     ".prettierrc",
+    ".squire/Dockerfile",
+    ".squire/base-fallback.Dockerfile",
     "app/Console/Commands/OracleCheck.php",
     "app/Http/Middleware/HandleInertiaRequests.php",
     "app/Sesame/UserResolver.php",
