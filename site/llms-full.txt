@@ -37,6 +37,8 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 
 **Current versions** (checked 2026-12-09): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.1, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
+PEREGRINE, which turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), is in development: it has no release and no public docs yet.
+
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
 ### Documentation
@@ -564,6 +566,9 @@ Most Wayne State apps are older than this stack. Some are raw PHP, some are Lara
 - I code with an AI agent
   [ADVISOR](https://advisor.apps.wayne.edu/)
   An MCP server your agent can ask about the stack. It answers from CREED's policy file, not from what the model remembers.
+- I need accessible PDFs from Markdown
+  PEREGRINE in development
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Nothing to install yet; it stays inside Wayne State while it is built.
 
 #### How the four check projects fit together
 
@@ -691,8 +696,15 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     Release 0.4.0
     Inspection: In use
     [Docs for WELD](https://weld.apps.wayne.edu/docs/index.html) [Changes in WELD](https://weld.apps.wayne.edu/docs/changelog.html)
+16. Joint 15
+    ### PEREGRINE
+    The press
+    Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. In development, and internal for now.
+    Release: none yet
+    Inspection: Tacked
+    No site yet
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 9, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Tacked: held in place and still being welded, so no release yet. Each release is the latest tag on that project's main branch, checked on December 9, 2026.
 
 ### The journey
 
@@ -709,7 +721,7 @@ Up close
 
 ### The cast
 
-The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and two parts that are built but stay inside Wayne State for now.
+The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that stay inside Wayne State for now: two built, one still in development.
 
 ![WayneUI logo: a rounded frame around a solid shape, with a gold tab on the lower edge](https://weld.apps.wayne.edu/assets/marks/wayneui.svg)
 
@@ -941,12 +953,15 @@ Next steps:
 $
 ```
 
-#### Off the line, internal for now
+#### Internal for now: two off the line, one still on the bench
 
 - TELLER 0.1.0, internal
   Read-only Banner and Oracle data for your app, through named queries and an allow-list. A teller who will read you your balance all day and never once opens the vault.
 - Rolodex 0.1.0, internal
   People lookup with typed person data, so nobody has to flip through cards by hand. Privacy rules keep confidential people hidden, from raw PHP, Laravel, a JSON endpoint or Vue.
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://weld.apps.wayne.edu/assets/marks/peregrine.png)
+  PEREGRINE in development
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, still in the nest.
 
 ### Pick your path
 
@@ -1071,6 +1086,7 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Site: PEREGRINE joins the cast, in development. It turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst, and has no release, site or public docs yet, so it appears by name, mark and one line, with no links. The weld log gains joint 15 after WELD (16 joints), stamped Tacked, a new stamp its legend explains (held in place and still being welded, so no release yet); the chooser closes on a dashed "I need accessible PDFs from Markdown" card; the bench under the cast holds TELLER, Rolodex and PEREGRINE three across; the README cast strip and the docs overview count sixteen parts, and the README and "What is welded in" say it is in development. `bin/cast-versions.php` leaves it out on purpose until it releases, and its tests and the front page's release tests say so. Content and layout only; no app code changes. The falcon is still in the nest.
 - Fixed: `config/database.php` reads the MySQL SSL CA option through `Pdo\Mysql::ATTR_SSL_CA` on PHP 8.5 and later (guarded on `PHP_VERSION_ID`, so PHP 8.3 and 8.4 keep `PDO::MYSQL_ATTR_SSL_CA`); PHP 8.5 deprecated the old constant.
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
 - Changed: the regen baseline no longer lists `.squire/Dockerfile` and `.squire/base-fallback.Dockerfile`: Sourdough 1.2.2's template copy is exported on the 8.6r1 line, so they match deploy/.
@@ -2396,6 +2412,8 @@ Five more parts of the stack sit beside WELD. WELD installs none of them: each i
 - **Rollcall** is the fleet scanner: for each app it records the PHP image, the lowest PHP its `composer.json` allows, the Laravel version, the auth package and the PROCTOR result, looks each version up by date in CREED's `policy.json`, and keeps one snapshot per scan. It enforces nothing. An app reaches for it to see where the fleet stands and how close each app is to end of life ([agent docs](https://rollcall.apps.wayne.edu/llms.txt)).
 - **Drawbridge** is the sign-in gateway for apps on Citadel: Apache with mod_auth_openidc, one OpenID Connect client for Microsoft Entra ID. It checks the visitor has a session, drops any identity header the visitor sent, and passes the app a short-lived signed assertion that SESAME's `gateway` driver verifies. It is not live yet. An app reaches for it when it wants Entra ID sign-in through the platform's front door instead of its own CAS setup ([agent docs](https://drawbridge.apps.wayne.edu/llms.txt)).
 
+One more is in development: **PEREGRINE** turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. It has no release and no public docs yet, so there is nothing for an app to reach for today.
+
 ### What is on the bench today [#](https://weld.apps.wayne.edu/docs/guides/whats-welded-in.html#what-is-on-the-bench-today)
 
 Every part is welded in: HELMET and SESAME are in `require`; CREED, Pinstripe, PROCTOR and ADVISOR are in `require-dev`; WayneUI 2.0.8 comes from npm; CI pins Preflight 0.15.0; the deploy layer runs Squire's kit 0.13.1. Pinstripe's PHP and JavaScript presets are both installed: ESLint and Prettier run on `@waynestate/pinstripe` `^0.4` from npm ([the details](https://weld.apps.wayne.edu/docs/reference/status.html#pinstripe-s-npm-half)).
@@ -2437,7 +2455,7 @@ This page orients you to WELD: what it is, which path to pick first, and where t
 
 **W**ired, **E**verything, **L**inked, **D**eployed. Many parts, one piece.
 
-WELD is the whole Wayne State app stack joined into one application. Install it, deploy it, and every part is already hooked up: sign-in, security headers, checks, coding standards, CI and the WayneUI interface. Think of it as the Megazord, except it comes with a deploy script and nobody has to shout to make it combine. Fifteen parts, one bead.
+WELD is the whole Wayne State app stack joined into one application. Install it, deploy it, and every part is already hooked up: sign-in, security headers, checks, coding standards, CI and the WayneUI interface. Think of it as the Megazord, except it comes with a deploy script and nobody has to shout to make it combine. Sixteen parts, one bead.
 
 ### Pick your path [#](https://weld.apps.wayne.edu/docs/#pick-your-path)
 

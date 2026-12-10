@@ -460,6 +460,35 @@ it('lists a stale stamp and the stale fine-print date from --check', function ()
     }
 });
 
+it('leaves PEREGRINE out of its parts list on purpose, and says why', function (): void {
+    $source = (string) file_get_contents(castVerRoot().'/bin/cast-versions.php');
+
+    // An entry would spell out the repository address of a part that is
+    // private until it releases (the public pages carry its name only).
+    expect(preg_match('#const CAST_PARTS = \[(.*?)\];#s', $source, $parts))->toBe(1, 'CAST_PARTS is gone');
+    expect(stripos($parts[1], 'peregrine'))->toBeFalse('CAST_PARTS names PEREGRINE before it releases');
+    expect($source)->toContain('PEREGRINE is deliberately absent from CAST_PARTS.');
+});
+
+it('passes the tacked PEREGRINE row by, even when handed a PEREGRINE tag', function (): void {
+    $dir = castVerStage();
+    $tagsFile = $dir.'/peregrine-tags.json';
+    file_put_contents($tagsFile, json_encode(['PEREGRINE' => '0.1.0']));
+
+    try {
+        [$code, $output] = castVerRun($dir, [], $tagsFile);
+        expect($code)->toBe(0, $output);
+        expect($output)->toContain('nothing to update');
+        expect(file_get_contents($dir.'/index.html'))->toBe((string) file_get_contents(castVerRoot().'/site/index.html'));
+        expect(file_get_contents($dir.'/README.md'))->toBe((string) file_get_contents(castVerRoot().'/README.md'));
+
+        [$code, $output] = castVerRun($dir, ['--check'], $tagsFile);
+        expect($code)->toBe(0, $output);
+    } finally {
+        castVerRemoveDir($dir);
+    }
+});
+
 it('is idempotent about stamps: a second run with a fresh --today changes nothing', function (): void {
     $dir = castVerStage();
     [, $nextIso] = castVerNextCheckedDate();

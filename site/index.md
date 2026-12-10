@@ -92,6 +92,9 @@ Most Wayne State apps are older than this stack. Some are raw PHP, some are Lara
 - I code with an AI agent
   [ADVISOR](https://advisor.apps.wayne.edu/)
   An MCP server your agent can ask about the stack. It answers from CREED's policy file, not from what the model remembers.
+- I need accessible PDFs from Markdown
+  PEREGRINE in development
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Nothing to install yet; it stays inside Wayne State while it is built.
 
 ### How the four check projects fit together
 
@@ -219,8 +222,15 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     Release 0.4.0
     Inspection: In use
     [Docs for WELD](https://weld.apps.wayne.edu/docs/index.html) [Changes in WELD](https://weld.apps.wayne.edu/docs/changelog.html)
+16. Joint 15
+    ### PEREGRINE
+    The press
+    Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. In development, and internal for now.
+    Release: none yet
+    Inspection: Tacked
+    No site yet
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 9, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Tacked: held in place and still being welded, so no release yet. Each release is the latest tag on that project's main branch, checked on December 9, 2026.
 
 ## The journey
 
@@ -237,7 +247,7 @@ Up close
 
 ## The cast
 
-The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and two parts that are built but stay inside Wayne State for now.
+The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that stay inside Wayne State for now: two built, one still in development.
 
 ![WayneUI logo: a rounded frame around a solid shape, with a gold tab on the lower edge](https://weld.apps.wayne.edu/assets/marks/wayneui.svg)
 
@@ -469,12 +479,15 @@ Next steps:
 $
 ```
 
-### Off the line, internal for now
+### Internal for now: two off the line, one still on the bench
 
 - TELLER 0.1.0, internal
   Read-only Banner and Oracle data for your app, through named queries and an allow-list. A teller who will read you your balance all day and never once opens the vault.
 - Rolodex 0.1.0, internal
   People lookup with typed person data, so nobody has to flip through cards by hand. Privacy rules keep confidential people hidden, from raw PHP, Laravel, a JSON endpoint or Vue.
+- ![PEREGRINE logo: a green P with a falcon's head in its counter](https://weld.apps.wayne.edu/assets/marks/peregrine.png)
+  PEREGRINE in development
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, still in the nest.
 
 ## Pick your path
 

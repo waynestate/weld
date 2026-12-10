@@ -17,7 +17,7 @@ This page orients you to WELD: what it is, which path to pick first, and where t
 
 WELD is the whole Wayne State app stack joined into one application. Install it, deploy it, and every part is already
 hooked up: sign-in, security headers, checks, coding standards, CI and the WayneUI interface. Think of it as the
-Megazord, except it comes with a deploy script and nobody has to shout to make it combine. Fifteen parts, one bead.
+Megazord, except it comes with a deploy script and nobody has to shout to make it combine. Sixteen parts, one bead.
 
 ## Pick your path
 

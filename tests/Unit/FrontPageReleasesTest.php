@@ -85,6 +85,25 @@ function weldRunsReleases(): array
     return $runs;
 }
 
+/**
+ * Every row of the weld log by name, released or not, in page order.
+ *
+ * @return array<string, string> name => the row's whole HTML
+ */
+function frontPageJoints(): array
+{
+    $html = (string) file_get_contents(FRONT_PAGE);
+    $joints = [];
+    preg_match_all('#<li class="joint[^"]*"[^>]*>.*?</li>#s', $html, $rows);
+    foreach ($rows[0] as $row) {
+        if (preg_match('#<h3 class="joint__name">([^<]+)</h3>#', $row, $name) === 1) {
+            $joints[trim($name[1])] = $row;
+        }
+    }
+
+    return $joints;
+}
+
 it('lists every part of the stack in the weld log, WayneUI and WELD included', function (): void {
     $log = frontPageReleases()['log'];
 
@@ -94,6 +113,52 @@ it('lists every part of the stack in the weld log, WayneUI and WELD included', f
     ]);
     foreach ($log as $part => $release) {
         expect($release)->toMatch('/^[0-9]+\.[0-9]+\.[0-9]+$/', $part.' has no release in the weld log. '.FRONT_PAGE_FIX);
+    }
+});
+
+it('counts sixteen joints: the fifteen released parts, then PEREGRINE, tacked', function (): void {
+    $joints = frontPageJoints();
+    $html = (string) file_get_contents(FRONT_PAGE);
+
+    expect(array_keys($joints))->toBe([
+        'WayneUI', 'CREED', 'PROCTOR', 'Pinstripe', 'Preflight', 'HELMET', 'SESAME', 'Sourdough', 'Squire',
+        'Parity', 'Booster', 'Rollcall', 'Drawbridge', 'ADVISOR', 'WELD', 'PEREGRINE',
+    ]);
+    // The sheet header counts every joint.
+    expect($html)->toContain('<span>'.count($joints).' joints</span>');
+
+    // Joint numbers run 00 to 15 with no gap.
+    $numbers = [];
+    foreach ($joints as $row) {
+        preg_match('#<span class="wsu-sr-only">Joint </span>(\d{2})</span>#', $row, $no);
+        $numbers[] = $no[1] ?? '';
+    }
+    expect($numbers)->toBe(array_map(static fn (int $n): string => sprintf('%02d', $n), range(0, count($joints) - 1)));
+});
+
+it('shows PEREGRINE as in development: no release, a Tacked stamp, nothing to click', function (): void {
+    $row = frontPageJoints()['PEREGRINE'] ?? '';
+
+    expect($row)->toContain('class="joint joint--tacked"');
+    expect($row)->toContain('<p class="joint__rel joint__rel--none">');
+    expect($row)->not->toContain('<p class="joint__rel">');
+    expect($row)->toContain('joint__stamp--tacked"><span class="wsu-sr-only">Inspection: </span>Tacked</p>');
+    expect($row)->not->toContain('<a ');
+    expect((string) file_get_contents(FRONT_PAGE))->toContain('Tacked: held in place and still being welded, so no release yet.');
+});
+
+it('keeps PEREGRINE to its name and one line on every public page: no link, address or package', function (): void {
+    $root = __DIR__.'/../..';
+    // Each public page that names PEREGRINE; the docs overview only counts it.
+    foreach (['site/index.html', 'README.md', 'docs/guides/whats-welded-in.md', 'site/llms-full.txt'] as $file) {
+        $text = (string) file_get_contents($root.'/'.$file);
+        // Any link, address, repository path or package name carries the
+        // lowercase slug; the mark files are the one allowed use of it.
+        $rest = (string) preg_replace('#(assets/marks|docs/readme/cast)/peregrine\.png#', '', $text);
+        expect(str_contains($rest, 'peregrine'))->toBeFalse(
+            $file.' names peregrine in lowercase: a link, an address or a package name for a part that has none yet'
+        );
+        expect(substr_count($text, 'PEREGRINE'))->toBeGreaterThan(0, $file.' no longer names PEREGRINE');
     }
 });
 

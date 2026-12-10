@@ -842,9 +842,11 @@ body {
   color: var(--weld-gold);
 }
 
+/* Three across on a desk (TELLER, Rolodex, PEREGRINE), two on a tablet,
+   one on a phone. */
 .bench {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -1137,8 +1139,9 @@ body {
    rather than as more cast cards. */
 .choices {
   display: grid;
-  /* Nine situations under the wide one: three by three on a desk, two
-     across on a tablet, one on a phone. */
+  /* Nine situations between two wide ones (the new app on top, the part
+     still being built at the bottom): three by three on a desk, two across
+     on a tablet, one on a phone. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
@@ -1160,6 +1163,19 @@ body {
 .choice--wide {
   grid-column: 1 / -1;
   border-color: rgba(255, 204, 51, 0.55);
+}
+
+/* A part that is still being built closes the list: the same width as the
+   opening card, so the three-by-three block stays whole, on a dashed rule
+   and with no link, because there is nothing to pick yet. */
+.choice--soon {
+  border-style: dashed;
+  border-color: var(--weld-cream-40);
+  background-color: transparent;
+}
+
+.choice__pick .chip--next {
+  align-self: center;
 }
 
 .choice__if {
@@ -1460,6 +1476,12 @@ a.choice__name:hover {
 @media (max-width: 1080px) {
   .bench {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two across leaves the third card alone: let it take the whole row
+     rather than leave a hole beside it. */
+  .bench-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2597,6 +2619,34 @@ li.journey__stop:has(:is(.part-link, .cast-card__link):hover) img { transform: t
 
 .joint__stamp--pilot {
   border-style: dashed;
+}
+
+/* A tacked joint: held in place, not yet welded. The stamp is dotted, the
+   joint circle stays cold (cream, dashed) even after the bead reaches it,
+   and the release and link cells say plainly that there is nothing yet. */
+.joint__stamp--tacked {
+  border-style: dotted;
+}
+
+.joint--tacked .joint__no,
+.motion .joint.joint--tacked.is-armed.is-welded .joint__no {
+  background-color: var(--weld-cream);
+  border-style: dashed;
+  border-color: var(--weld-ink);
+}
+
+.joint__rel--none {
+  padding-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: var(--wsu-font-weight-bold);
+  white-space: nowrap;
+  color: var(--weld-cream-muted);
+}
+
+.joint__links--none {
+  padding: 0.25rem 0.375rem;
+  font-size: 0.875rem;
+  color: var(--weld-cream-muted);
 }
 
 .joint__links {

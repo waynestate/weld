@@ -226,6 +226,13 @@ parity test</code></pre>
           <p class="choice__pick"><img src="assets/marks/advisor.png" width="40" height="40" alt=""> <a class="choice__name" href="https://advisor.apps.wayne.edu/">ADVISOR</a></p>
           <p class="choice__line">An MCP server your agent can ask about the stack. It answers from CREED's policy file, not from what the model remembers.</p>
         </li>
+        <!-- Not a pick yet: PEREGRINE is in development and internal, so it gets
+             no link and no install line, only its name and what it will do. -->
+        <li class="choice choice--wide choice--soon">
+          <p class="choice__if">I need accessible PDFs from Markdown</p>
+          <p class="choice__pick"><img src="assets/marks/peregrine.png" width="40" height="40" alt=""> <span class="choice__name">PEREGRINE</span> <span class="chip chip--next">in development</span></p>
+          <p class="choice__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Nothing to install yet; it stays inside Wayne State while it is built.</p>
+        </li>
       </ul>
 
       <!-- One pipeline, four stations. With motion on, the seam is laid along it
@@ -282,7 +289,7 @@ parity test</code></pre>
         <div class="log__sheet" aria-hidden="true">
           <span>Weld log</span>
           <span>Sheet 1 of 1</span>
-          <span>15 joints</span>
+          <span>16 joints</span>
           <span>Inspected 2026-11-10</span>
         </div>
         <div class="log__cols" aria-hidden="true">
@@ -505,10 +512,29 @@ parity test</code></pre>
               <p class="joint__links"><a href="docs/index.html">Docs<span class="wsu-sr-only"> for WELD</span></a> <a href="docs/changelog.html">Changes<span class="wsu-sr-only"> in WELD</span></a></p>
             </div>
           </li>
+          <!-- The next joint on the seam: tacked in place, not yet welded. It has
+               no release, site or docs, so the row carries a name, a role and one
+               line, and nothing to click. Its release cell is deliberately not a
+               plain joint__rel, so bin/cast-versions.php and the release tests
+               pass it by until it ships; then it becomes an ordinary row. -->
+          <li class="joint joint--tacked" style="--i:15">
+            <span class="joint__no"><span class="wsu-sr-only">Joint </span>15</span>
+            <img class="joint__mark" src="assets/marks/peregrine.png" width="40" height="40" alt="">
+            <div class="joint__part">
+              <h3 class="joint__name">PEREGRINE</h3>
+              <p class="joint__role">The press</p>
+            </div>
+            <p class="joint__state">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. In development, and internal for now.</p>
+            <div class="joint__meta">
+              <p class="joint__rel joint__rel--none"><span class="wsu-sr-only">Release: </span>none yet</p>
+              <p class="joint__stamp joint__stamp--tacked"><span class="wsu-sr-only">Inspection: </span>Tacked</p>
+              <p class="joint__links joint__links--none">No site yet</p>
+            </div>
+          </li>
         </ol>
       </div>
 
-      <p class="log__fine">Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 9, 2026.</p>
+      <p class="log__fine">Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Tacked: held in place and still being welded, so no release yet. Each release is the latest tag on that project's main branch, checked on December 9, 2026.</p>
     </div>
   </section>
 
@@ -566,7 +592,7 @@ parity test</code></pre>
       <div class="section__head section__head--main">
         <p class="eyebrow">Up close</p>
         <h2 id="cast-title">The cast</h2>
-        <p>The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and two parts that are built but stay inside Wayne State for now.</p>
+        <p>The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that stay inside Wayne State for now: two built, one still in development.</p>
       </div>
 
       <div class="cast">
@@ -861,11 +887,12 @@ parity test</code></pre>
 
       </div>
 
-      <!-- Built and released, but internal for now: no public site, docs or mark
-           yet, so each card is a name and a role with no link, and an empty
-           mould still holds the place (marks are never drawn here; they arrive
-           from the brand pipeline). -->
-      <h3 class="bench__title">Off the line, internal for now</h3>
+      <!-- Internal for now: no public site or docs, so each card is a name, a
+           status and one line with no link. TELLER and Rolodex are built and
+           released, and an empty mould still holds the place of their marks
+           (marks are never drawn here; they arrive from the brand pipeline).
+           PEREGRINE has its mark but no release yet: it is still on the bench. -->
+      <h3 class="bench__title">Internal for now: two off the line, one still on the bench</h3>
       <ul class="bench">
         <li class="bench-card">
           <span class="bench-card__mark bench-card__mark--mould" aria-hidden="true"></span>
@@ -879,6 +906,13 @@ parity test</code></pre>
           <div>
             <p class="bench-card__name">Rolodex <span class="chip chip--next">0.1.0, internal</span></p>
             <p class="bench-card__line">People lookup with typed person data, so nobody has to flip through cards by hand. Privacy rules keep confidential people hidden, from raw PHP, Laravel, a JSON endpoint or Vue.</p>
+          </div>
+        </li>
+        <li class="bench-card">
+          <img class="bench-card__mark" src="assets/marks/peregrine.png" width="48" height="48" alt="PEREGRINE logo: a green P with a falcon's head in its counter">
+          <div>
+            <p class="bench-card__name">PEREGRINE <span class="chip chip--next">in development</span></p>
+            <p class="bench-card__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, still in the nest.</p>
           </div>
         </li>
       </ul>

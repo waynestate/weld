@@ -44,6 +44,16 @@ declare(strict_types=1);
  * The "pins them at" sentence on the Preflight card is never touched: it
  * names the release WELD pins, not the latest tag.
  *
+ * PEREGRINE is deliberately absent from CAST_PARTS. It is in development,
+ * private and has no release, and this file is public: until it releases, the
+ * public pages may carry its name and one line about it, never its
+ * repository address, which an entry here would spell out. Its weld log row is
+ * "Tacked", and its release cell (joint__rel--none) is not the plain
+ * joint__rel this tool reads, so a run passes the row by even when handed a
+ * PEREGRINE tag. When it releases and goes public, make its row an ordinary
+ * one (release, stamp, Site and Docs links) and add it here.
+ * tests/Unit/CastVersionsTest.php holds both halves of that.
+ *
  * Exit codes: 0 current or rewritten, 1 stale labels or stamps (--check),
  * 2 usage error. Plain PHP 8.3, no Composer packages, so it runs on Windows,
  * macOS and Linux the same way.

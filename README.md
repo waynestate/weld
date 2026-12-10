@@ -36,6 +36,8 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 
 **Current versions** (checked 2026-12-09): CREED 0.1.14, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.1, Pinstripe 0.4.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
+PEREGRINE, which turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), is in development: it has no release and no public docs yet.
+
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
 ## Documentation
@@ -500,9 +502,10 @@ locally, point it at your own generation:
   <a href="https://git.wayne.edu/enterprise-apps/drawbridge" title="Drawbridge"><img src="docs/readme/cast/drawbridge.png" width="48" alt="Drawbridge"></a>
   <a href="https://github.com/waynestate/advisor" title="ADVISOR"><img src="docs/readme/cast/advisor.png" width="48" alt="ADVISOR"></a>
   <a href="https://github.com/waynestate/weld" title="WELD"><img src="docs/readme/cast/weld.png" width="48" alt="WELD"></a>
+  <img src="docs/readme/cast/peregrine.png" width="48" alt="PEREGRINE" title="PEREGRINE, in development">
 </div>
 
-<div align="center"><sub>Fifteen parts, one bead. The README art is cut from the front page by
+<div align="center"><sub>Sixteen parts, one bead. The README art is cut from the front page by
 <a href="scripts/readme-art/README.md"><code>scripts/readme-art</code></a>; no sparks were drawn in its making.</sub></div>
 
 Found a security problem? See [SECURITY.md](SECURITY.md); please do not open a public issue.
