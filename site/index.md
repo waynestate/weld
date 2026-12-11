@@ -22,7 +22,7 @@ WELD is a Laravel 13 app with Inertia and Vue, and the rest of the stack is alre
 
 Any other shape? [Sourdough](https://sourdough.apps.wayne.edu/) starts every one of the five, from raw PHP to Vue islands, with the same sign-in, headers and checks.
 
-[Get started](https://weld.apps.wayne.edu/#start) [Which piece do I need?](https://weld.apps.wayne.edu/#chooser) [Every project](https://weld.apps.wayne.edu/#log) [Docs](https://weld.apps.wayne.edu/docs/index.html)
+[Get started](https://weld.apps.wayne.edu/#start) [New to the stack? Start here](https://weld.apps.wayne.edu/start/index.html) [Which piece do I need?](https://weld.apps.wayne.edu/#chooser) [Every project](https://weld.apps.wayne.edu/#log) [Docs](https://weld.apps.wayne.edu/docs/index.html)
 
 Start here
 

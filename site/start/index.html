@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" data-theme="wsu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cross-project links are committed as production hrefs. ../assets/stack-env.js
+     points them at a local stack server in dev; content: auto, production or dev. -->
+<meta name="stack-env" content="auto">
+<script src="../assets/stack-env.js" defer></script>
+<title>Start here: WELD</title>
+<meta name="description" content="Start here: four short journeys through the Wayne State app stack. Get access and set up your computer, bake your first app with Sourdough, plan an upgrade with Booster, and turn Markdown into a branded PDF with PEREGRINE.">
+<meta name="theme-color" content="#0c5449">
+<link rel="canonical" href="https://weld.apps.wayne.edu/start/">
+<!-- For agents (ADR-0019): this page as Markdown, written by bin/agent-ready.php from Squire's kit.
+     The PEREGRINE PDF below is rendered from that same twin (bin/start-here-pdf.php). -->
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/favicon-32.png">
+<link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
+<link rel="stylesheet" href="../assets/agent-ready.css">
+<link rel="stylesheet" href="../assets/start.css">
+<script>
+  /* Lay the bead only for people who are happy with motion; everyone else gets
+     the finished seam, cooled. Same page, nothing moving. */
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("motion");
+  }
+</script>
+</head>
+<body>
+<a class="wsu-skip-link" href="#main">Skip to content</a>
+
+<!--
+  THE COMMANDS ON THIS PAGE ARE RUN BY CI. weld-site's start-here job (scripts/start-here.php) reads every
+  <pre data-ci> below and runs the Linux ones, in order, in a clean Debian container on every build:
+    data-ci="run"    run as written (bash, stop on the first failure)
+    data-ci="serve"  start it in the background, then GET data-ci-url and expect each data-ci-expect text (| between)
+    data-ci="file"   write the block's text to data-ci-file
+    data-ci="hold"   not run in CI; data-ci-why says why, and the clean-room walks run it instead
+  The operating system is the nearest data-os (windows, macos, linux; none means every system). A journey's
+  data-ci-cd is where CI starts it, under the job's home folder. A journey's data-ci-needs is a git.wayne.edu
+  repository that CI must be able to read for its commands to run; without it, the journey is held, loudly.
+  Change a command here and CI runs the new one; add one without data-ci and CI fails.
+-->
+
+<header class="site-header">
+  <div class="wsu-container site-header__row">
+    <a class="brand" href="../index.html">
+      <img src="../brand/weld-avatar-256.png" width="32" height="32" alt="">
+      <span class="brand__name">WELD</span>
+    </a>
+    <span class="brand__version" data-docs-version>0.5.0</span>
+    <nav class="site-nav" aria-label="Site">
+      <a href="./" aria-current="page">Start here</a>
+      <a href="../index.html#chooser">Pieces</a>
+      <a href="../index.html#log">Stack</a>
+      <a href="../index.html#cast-title">Cast</a>
+      <a href="../docs/index.html">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================================================================ hero -->
+  <section class="sh-hero" aria-labelledby="sh-title">
+    <div class="wsu-container">
+      <p class="eyebrow">New to the stack</p>
+      <h1 class="sh-hero__title" id="sh-title">Start here.</h1>
+      <p class="sh-hero__lead">Four short journeys. Each one ends in something real: you're in, an app runs on your computer, an old app has an upgrade plan, and a branded PDF is on your desk. Do them in order the first time; after that, come back for the one you need.</p>
+
+      <!-- The route: four tack welds on one seam. Each tack is a link to its journey.
+           With motion on, the bead is laid along it once and each tack flashes as the
+           bead reaches it; with reduced motion the seam is simply there, cooled. -->
+      <nav class="route" aria-label="The four journeys" data-route>
+        <ol class="route__stops">
+          <li class="route__stop" style="--i:0">
+            <a class="route__link" href="#get-in">
+              <span class="route__tack" aria-hidden="true">1</span>
+              <span class="route__name">Get in</span>
+              <span class="route__time">20 minutes, once</span>
+            </a>
+          </li>
+          <li class="route__stop" style="--i:1">
+            <a class="route__link" href="#first-app">
+              <span class="route__tack" aria-hidden="true">2</span>
+              <span class="route__name">Your first app</span>
+              <span class="route__time">15 minutes</span>
+            </a>
+          </li>
+          <li class="route__stop" style="--i:2">
+            <a class="route__link" href="#upgrade">
+              <span class="route__tack" aria-hidden="true">3</span>
+              <span class="route__name">Upgrade an old app</span>
+              <span class="route__time">10 minutes</span>
+            </a>
+          </li>
+          <li class="route__stop" style="--i:3">
+            <a class="route__link" href="#write-it-up">
+              <span class="route__tack" aria-hidden="true">4</span>
+              <span class="route__name">Write it up</span>
+              <span class="route__time">5 minutes</span>
+            </a>
+          </li>
+        </ol>
+        <div class="route__seam" aria-hidden="true"><span class="route__bead"></span><span class="route__spark"></span></div>
+      </nav>
+
+      <div class="sh-hero__foot">
+        <p class="sh-hero__print"><a class="sh-pdf" href="weld-start-here.pdf" type="application/pdf"><span class="sh-pdf__badge" aria-hidden="true">PDF</span> This page as a PDF<span class="wsu-sr-only"> (made with PEREGRINE)</span></a> <span class="sh-hero__made" aria-hidden="true">made with PEREGRINE, the fourth journey</span></p>
+        <!-- Where an agent reads this page. The script adds Copy page as Markdown and Open in
+             ChatGPT; without it, the plain links still work. -->
+        <nav class="ar-page sh-hero__agent" aria-labelledby="sh-agent-label" data-ar-page>
+          <p class="ar-page__label" id="sh-agent-label">For your agent</p>
+          <ul class="ar-page__list">
+            <li><a class="ar-page__link" href="index.md" type="text/markdown">This page as Markdown</a></li>
+            <li><a class="ar-page__link" href="../llms.txt">llms.txt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ OS switch -->
+  <!-- One choice for the whole page. Without the script every system's commands show,
+       each under its own label, which is also how the PDF and the Markdown twin read. -->
+  <div class="os-bar" data-os-bar hidden data-ar-skip>
+    <div class="wsu-container os-bar__row">
+      <fieldset class="os-switch">
+        <legend class="os-switch__legend">Commands for</legend>
+        <div class="os-switch__options">
+          <label class="os-switch__option"><input type="radio" name="sh-os" value="windows"> <span>Windows</span></label>
+          <label class="os-switch__option"><input type="radio" name="sh-os" value="macos"> <span>macOS</span></label>
+          <label class="os-switch__option"><input type="radio" name="sh-os" value="linux"> <span>Linux</span></label>
+        </div>
+      </fieldset>
+      <p class="os-bar__proof" aria-live="polite" data-os-proof></p>
+    </div>
+  </div>
+
+  <!-- ====================================================== how sure we are -->
+  <section class="sh-proof" aria-labelledby="sh-proof-title">
+    <div class="wsu-container">
+      <h2 class="sh-proof__title" id="sh-proof-title">How sure we are about each computer</h2>
+      <ul class="sh-proof__list">
+        <li class="sh-proof__item sh-proof__item--checked" data-proof="linux"><span class="sh-proof__os">Linux<span class="wsu-sr-only">:</span></span> <span class="sh-proof__state">Checked on every build.</span> CI runs every Linux command on this page in a clean Debian 13 container, except the ones that need a container engine or your own sign-in, which are marked.</li>
+        <li class="sh-proof__item" data-proof="windows"><span class="sh-proof__os">Windows<span class="wsu-sr-only">:</span></span> <span class="sh-proof__state">Not walked yet.</span> A clean Windows 11 walk is next. If a step here fails for you, the link at the end of each journey reaches us.</li>
+        <li class="sh-proof__item" data-proof="macos"><span class="sh-proof__os">macOS<span class="wsu-sr-only">:</span></span> <span class="sh-proof__state">Unproven.</span> Nobody has walked this page on a Mac yet. The commands are the usual Homebrew ones; tell us how it went.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ journey 1 -->
+  <section class="trip" id="get-in" aria-labelledby="get-in-title" data-ci-cd=".">
+    <div class="wsu-container trip__grid">
+      <div class="trip__body">
+      <header class="trip__head">
+        <span class="trip__no" aria-hidden="true">1</span>
+        <h2 class="trip__title" id="get-in-title">Get in</h2>
+        <p class="eyebrow">Journey 1 · about 20 minutes, once</p>
+        <p class="trip__ends"><span class="trip__ends-label">Ends with<span class="wsu-sr-only">:</span></span> git.wayne.edu answering you, and <code>php</code>, <code>composer</code>, <code>sourdough</code> and <code>parity</code> all on your computer.</p>
+      </header>
+
+      <div class="trip__steps">
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Ask for access</h3>
+          <p>Ask Enterprise Applications to add you to the <code>enterprise-apps</code> group on git.wayne.edu. Playbook (the shared Wayne State settings every new app reads) and the Citadel images are private, so without the group git answers "not found". That's the only step that needs a person, and you only do it once.</p>
+          <p class="trip-step__aside">Off campus? HTTPS to git.wayne.edu, which every command here uses, works without the VPN. Only SSH (<code>git@git.wayne.edu:...</code>) needs GlobalProtect.</p>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Install PHP, Composer, Git and a container engine</h3>
+          <p>PHP 8.3 or newer. The container engine is for Parity, which runs your app the way Citadel does; Podman is free and is what Parity recommends.</p>
+
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>winget install --id Git.Git -e
+winget install --id PHP.PHP.8.4 -e
+winget install --id RedHat.Podman-Desktop -e
+Invoke-WebRequest https://getcomposer.org/Composer-Setup.exe -OutFile Composer-Setup.exe
+.\Composer-Setup.exe</code></pre>
+            <p class="cmd__note">Composer's installer finds the PHP you just installed and puts <code>composer</code> on your PATH. Open a new PowerShell after it. If <code>php -m</code> is missing <code>curl</code>, <code>fileinfo</code>, <code>mbstring</code>, <code>openssl</code> or <code>zip</code>, open the <code>php.ini</code> that <code>php --ini</code> names and take the <code>;</code> off the front of each <code>extension=</code> line you need.</p>
+          </div>
+
+          <div class="cmd" data-os="macos">
+            <p class="cmd__label"><b>macOS, with Homebrew</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install php composer git
+brew install --cask podman-desktop</code></pre>
+          </div>
+
+          <div class="cmd" data-os="linux">
+            <p class="cmd__label"><b>Linux: Debian 13, Ubuntu 24.04 or newer</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>sudo apt-get update
+sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl composer git unzip curl xz-utils</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>sudo apt-get install -y podman docker-compose-v2
+systemctl --user enable --now podman.socket</code></pre>
+            <p class="cmd__note">Older releases ship a PHP older than 8.3; Fedora and RHEL use <code>dnf</code> with the same package names.</p>
+          </div>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Sign in to git.wayne.edu once</h3>
+          <p>Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.</p>
+          <div class="cmd" data-os="linux">
+            <p class="cmd__label"><b>Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>git config --global credential.helper 'cache --timeout=28800'
+git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
+          </div>
+          <div class="cmd" data-os="windows macos">
+            <p class="cmd__label"><b>Windows and macOS</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Windows and macOS"><code>git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
+          </div>
+          <p class="trip-step__aside">If git asks for a password, give it a personal access token instead: on git.wayne.edu, your avatar, Preferences, Access tokens, with the <code>read_repository</code> scope. On Windows, Git Credential Manager remembers it; on macOS the keychain does; on Linux the line above keeps it for a working day.</p>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">4.</span> Install Sourdough and Parity</h3>
+          <p>Sourdough bakes new apps. Parity runs them on Citadel's own PHP image. Parity's installer is downloaded, read, then run: it checks the release's sha256 before it installs anything, and needs no administrator.</p>
+          <div class="cmd" data-os="linux macos">
+            <p class="cmd__label"><b>macOS and Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>composer global require waynestate/sourdough
+export PATH="$(composer global config bin-dir --absolute 2>/dev/null):$HOME/.local/bin:$PATH"
+curl -fsSLO https://parity.apps.wayne.edu/install.sh
+cat install.sh
+sh install.sh</code></pre>
+            <p class="cmd__note">Put the <code>export</code> line in <code>~/.bashrc</code> (or <code>~/.zshrc</code> on a Mac) so new terminals have it too.</p>
+          </div>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>composer global require waynestate/sourdough
+Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+Get-Content install.ps1
+.\install.ps1</code></pre>
+            <p class="cmd__note">If PowerShell says running scripts is disabled, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once; it changes nothing for anyone else. Then open a new PowerShell.</p>
+          </div>
+        </section>
+
+        <section class="trip-step trip-step--check">
+          <h3 class="trip-step__title"><span class="trip-step__no">5.</span> Check it</h3>
+          <p>Every line should print a version. The same on every computer.</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>php -v
+composer -V
+sourdough --version
+parity version</code></pre>
+        </section>
+        </div>
+      </div>
+
+      <footer class="trip__foot">
+        <p class="trip__more"><span class="trip__more-label">Read more<span class="wsu-sr-only">:</span></span> <a href="../docs/getting-access.html">Getting access</a>, including what you need when your app goes live; <a href="https://parity.apps.wayne.edu/docs/install.html">Installing Parity</a>; <a href="https://sourdough.apps.wayne.edu/docs/install.html">Installing Sourdough</a>.</p>
+        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications, for the group and for anything on this page.</p>
+        <p class="trip__stuck"><a class="stuck-link" href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">This did not work<span class="wsu-sr-only"> (journey 1, Get in)</span></a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================ journey 2 -->
+  <section class="trip" id="first-app" aria-labelledby="first-app-title" data-ci-cd=".">
+    <div class="wsu-container trip__grid">
+      <div class="trip__body">
+      <header class="trip__head">
+        <span class="trip__no" aria-hidden="true">2</span>
+        <h2 class="trip__title" id="first-app-title">Your first app</h2>
+        <p class="eyebrow">Journey 2 · 15 minutes</p>
+        <p class="trip__ends"><span class="trip__ends-label">Ends with<span class="wsu-sr-only">:</span></span> a Wayne State app in your browser, signed in, with its checks green, and the same app running on Citadel's own image.</p>
+      </header>
+
+      <div class="trip__steps">
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Bake it</h3>
+          <p>Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The second-to-last line fetches WayneUI's file, the first step in the app's own README.</p>
+          <div class="cmd" data-os="linux macos">
+            <p class="cmd__label"><b>macOS and Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>sourdough new my-app
+cd my-app
+curl -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
+composer install</code></pre>
+          </div>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>sourdough new my-app
+cd my-app
+curl.exe -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
+composer install</code></pre>
+          </div>
+          <p class="trip-step__aside">Want Laravel? <code>sourdough new my-app --laravel</code> for Blade, <code>--inertia</code> for Vue with Inertia, or start from <a href="../index.html#start">WELD</a>, the Inertia shape ready-made.</p>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Run it and sign in</h3>
+          <p>Open <code>http://localhost:8000</code>. You are signed in already, as <code>jdoe</code>: locally, SESAME's fake driver stands in for CAS, so there is nothing to register yet. Stop the server with Ctrl+C.</p>
+<pre class="cmd__code language-shell" data-ci="serve" data-ci-url="http://localhost:8000/" data-ci-expect="my-app is running|jdoe"><code>composer serve</code></pre>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Run the checks</h3>
+          <p>Tests, code style, PHPStan, the standards check and a security audit, in the one command CI runs on every push.</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>composer ci</code></pre>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">4.</span> Run it like Citadel</h3>
+          <p>Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. <code>parity init</code> asks nothing and writes <code>parity.json</code>; commit it. Then open <code>http://127.0.0.1:8080</code>.</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>parity init</code></pre>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and the Citadel image, which the CI container does not have; the clean-room walks run it"><code>parity check
+parity up
+parity test
+parity down</code></pre>
+          <p class="trip-step__aside">Citadel boots every app as production, and so does Parity, so the page there wants your CAS settings and shows nothing without them. That's expected: <code>parity test</code> proves the build and <code>/up</code>, and <code>composer serve</code> is where you click around signed in.</p>
+        </section>
+        </div>
+      </div>
+
+      <footer class="trip__foot">
+        <p class="trip__more"><span class="trip__more-label">Read more<span class="wsu-sr-only">:</span></span> <a href="https://sourdough.apps.wayne.edu/docs/guides/quick-start.html">Sourdough's quick start</a> and its five shapes; <a href="https://sesame.apps.wayne.edu/docs/">SESAME</a> for sign-in; <a href="https://parity.apps.wayne.edu/docs/">Parity</a>; your app's own <code>README.md</code>.</p>
+        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications. For a deployed app, the CAS administrators register its address and the Citadel administrators create its Citadel app.</p>
+        <p class="trip__stuck"><a class="stuck-link" href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">This did not work<span class="wsu-sr-only"> (journey 2, Your first app)</span></a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================ journey 3 -->
+  <!-- CI has no old app of yours, so it runs this journey in the app journey 2 baked:
+       a fresh app still gets a plan (its PHP floor is 8.3, and the policy reaches 8.5). -->
+  <section class="trip" id="upgrade" aria-labelledby="upgrade-title" data-ci-cd="my-app">
+    <div class="wsu-container trip__grid">
+      <div class="trip__body">
+      <header class="trip__head">
+        <span class="trip__no" aria-hidden="true">3</span>
+        <h2 class="trip__title" id="upgrade-title">Upgrade an old app</h2>
+        <p class="eyebrow">Journey 3 · 10 minutes</p>
+        <p class="trip__ends"><span class="trip__ends-label">Ends with<span class="wsu-sr-only">:</span></span> Booster's plan for your app: every hop from the PHP and Laravel it runs now to versions that are still supported, previewed, with nothing changed.</p>
+      </header>
+
+      <div class="trip__steps">
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Fetch Booster and check it</h3>
+          <p>Booster is one file. From your app's folder, this puts it one folder up, outside your app's git, and checks its sha256.</p>
+          <div class="cmd" data-os="linux">
+            <p class="cmd__label"><b>Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSL -o ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl -fsSL -o ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(cd .. &amp;&amp; sha256sum -c booster.phar.sha256)</code></pre>
+          </div>
+          <div class="cmd" data-os="macos">
+            <p class="cmd__label"><b>macOS</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>curl -fsSL -o ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl -fsSL -o ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(cd .. &amp;&amp; shasum -a 256 -c booster.phar.sha256)</code></pre>
+          </div>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>curl.exe -fsSL -o ..\booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+curl.exe -fsSL -o ..\booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(Get-FileHash ..\booster.phar -Algorithm SHA256).Hash.ToLower()
+Get-Content ..\booster.phar.sha256</code></pre>
+            <p class="cmd__note">The two hashes must match.</p>
+          </div>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Read the plan</h3>
+          <p>Install the app's packages first, so Booster can see them. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>composer install
+php ../booster.phar detect
+php ../booster.phar plan
+php ../booster.phar run --dry-run</code></pre>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">3.</span> When the plan looks right</h3>
+          <p>The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it.</p>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="edits the app and needs a container engine for its test gate; the clean-room walks run it on a real old app"><code>php ../booster.phar run</code></pre>
+        </section>
+        </div>
+      </div>
+
+      <footer class="trip__foot">
+        <p class="trip__more"><span class="trip__more-label">Read more<span class="wsu-sr-only">:</span></span> <a href="https://booster.apps.wayne.edu/docs/">Booster's docs</a>, including the Vue 2 to 3 playbook and what each hop changes.</p>
+        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications.</p>
+        <p class="trip__stuck"><a class="stuck-link" href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">This did not work<span class="wsu-sr-only"> (journey 3, Upgrade an old app)</span></a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================ journey 4 -->
+  <section class="trip" id="write-it-up" aria-labelledby="write-it-up-title" data-ci-cd="." data-ci-needs="https://git.wayne.edu/enterprise-apps/peregrine.git">
+    <div class="wsu-container trip__grid">
+      <div class="trip__body">
+      <header class="trip__head">
+        <span class="trip__no" aria-hidden="true">4</span>
+        <h2 class="trip__title" id="write-it-up-title">Write it up</h2>
+        <p class="eyebrow">Journey 4 · 5 minutes</p>
+        <p class="trip__ends"><span class="trip__ends-label">Ends with<span class="wsu-sr-only">:</span></span> a branded, accessible PDF (PDF/UA-1) made from a Markdown file: the Wayne State lockup on the cover, contents, numbered headings and page X of Y.</p>
+      </header>
+
+      <div class="trip__steps">
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Get PEREGRINE</h3>
+          <p>PEREGRINE stays inside Wayne State, on git.wayne.edu; the <code>enterprise-apps</code> group from journey 1 can read it. In a new folder:</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>mkdir my-report
+cd my-report
+composer init --no-interaction --name my/report
+composer config repositories.peregrine git https://git.wayne.edu/enterprise-apps/peregrine.git
+composer require waynestate/peregrine --dev</code></pre>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Get Typst, the typesetter</h3>
+          <p>PEREGRINE sets type with Typst 0.14.2, the version it is tested with.</p>
+          <div class="cmd" data-os="linux">
+            <p class="cmd__label"><b>Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSLO https://github.com/typst/typst/releases/download/v0.14.2/typst-$(uname -m)-unknown-linux-musl.tar.xz
+tar -xf typst-$(uname -m)-unknown-linux-musl.tar.xz
+mkdir -p ~/.local/bin
+mv typst-$(uname -m)-unknown-linux-musl/typst ~/.local/bin/
+typst --version</code></pre>
+          </div>
+          <div class="cmd" data-os="macos">
+            <p class="cmd__label"><b>macOS</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install typst
+typst --version</code></pre>
+            <p class="cmd__note">Homebrew installs the newest Typst, which PEREGRINE is not tested with yet. If a render fails, take 0.14.2 from the <a href="https://github.com/typst/typst/releases/tag/v0.14.2">Typst releases</a>.</p>
+          </div>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>winget install --id Typst.Typst -e --version 0.14.2
+typst --version</code></pre>
+            <p class="cmd__note">Open a new PowerShell first, so it finds <code>typst</code>.</p>
+          </div>
+        </section>
+
+        <section class="trip-step">
+          <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Write something, then press it</h3>
+          <p>Save this as <code>report.md</code> in the folder:</p>
+<pre class="cmd__code cmd__code--file language-markdown" data-ci="file" data-ci-file="report.md"><code>---
+title: My first report
+author: Your Name
+---
+
+# Summary
+
+Three things happened this quarter, and all of them were on time.
+
+## Uptime
+
+| Service | Uptime |
+|---|---|
+| Sign-in | 99.98% |
+| Registration | 99.95% |</code></pre>
+          <p>Then render it. <code>report.pdf</code> lands next to it.</p>
+<pre class="cmd__code language-shell" data-ci="run"><code>php vendor/bin/peregrine render report.md</code></pre>
+        </section>
+        </div>
+      </div>
+
+      <footer class="trip__foot">
+        <p class="trip__more"><span class="trip__more-label">Read more<span class="wsu-sr-only">:</span></span> <a href="https://peregrine.apps.wayne.edu/docs/">PEREGRINE's docs</a>: the seven templates (report, memo, policy, runbook and more), its parameters, and a Docker route that needs no PHP. This page's own PDF was made with it.</p>
+        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications.</p>
+        <p class="trip__stuck"><a class="stuck-link" href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">This did not work<span class="wsu-sr-only"> (journey 4, Write it up)</span></a></p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================= after -->
+  <section class="sh-after" aria-labelledby="sh-after-title">
+    <div class="wsu-container">
+      <h2 class="sh-after__title" id="sh-after-title">After the four</h2>
+      <div class="sh-after__grid">
+        <div class="sh-after__card">
+          <h3>When your app goes live</h3>
+          <p>Send your app's public address to the CAS administrators, who register it, and ask the Citadel administrators for a Citadel app. <a href="https://squire.apps.wayne.edu/docs/">Squire</a> already wrote the build and release scripts Citadel runs.</p>
+        </div>
+        <div class="sh-after__card">
+          <h3>Not live yet</h3>
+          <p>Drawbridge, the Entra ID sign-in gateway in front of Citadel apps, and the Entra roles that come with it. Apps sign in with CAS today, so don't build on Drawbridge yet.</p>
+        </div>
+        <div class="sh-after__card">
+          <h3>Stuck, or something was wrong?</h3>
+          <p>Open an issue in <a href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">WELD's inbox</a> and say which step, what you ran and what it printed. Every one is read, and the fix lands on this page.</p>
+        </div>
+      </div>
+      <p class="sh-after__next">Then meet <a href="../index.html#cast-title">the rest of the cast</a>, or read <a href="../docs/index.html">WELD's docs</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wsu-container">
+    <p class="site-footer__joke">First weld's the hardest. After that it's just practice.</p>
+    <p class="site-footer__org">Wayne State University · Enterprise Applications</p>
+  </div>
+</footer>
+
+<!-- Where a copy reports in, for screen readers. -->
+<div class="sh-toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="../assets/agent-ready.js" defer></script>
+<script src="../assets/start.js" defer></script>
+</body>
+</html>

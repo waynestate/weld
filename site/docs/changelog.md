@@ -12,6 +12,11 @@ Notable changes to WELD, newest first.
 
 ## Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Added: the Start here page (`site/start/index.html`, served at `/start/`): four journeys for someone new to the stack, each ending in something real. Get in (the `enterprise-apps` group, then PHP, Composer, Git, a container engine, Sourdough and Parity), your first app (`sourdough new`, `composer serve` signed in as the fake user, `composer ci`, Parity), upgrade an old app (the Booster PHAR, checked by sha256, then `detect`, `plan`, `run --dry-run`) and write it up (PEREGRINE and Typst). Commands for Windows, macOS and Linux behind one switch, a copy button on every block, who to ask by role, and a "This did not work" link on each journey. Each command block says how CI runs it (`data-ci`), and weld-site's new `start-here` job runs every Linux one in a clean Debian container; the page says plainly that Windows is not walked yet and macOS is unproven. Its own `assets/start.css` and `assets/start.js` on WayneUI 2.0.8, light and dark, with a bead laid along the route only when motion is allowed.
+- Added: `site/start/weld-start-here.pdf`, the page as a PEREGRINE `user-guide` PDF (PDF/UA-1), rendered from its Markdown twin by `bin/start-here-pdf.php` (`composer start-here:pdf`). `resources/start-here-pdf.json` records what it was rendered from, and `composer start-here:pdf-check` joins `composer ci`, so the PDF cannot fall behind the page.
+- Added: the `first-day` issue template (`.gitlab/issue_templates/first-day.md`), where every "This did not work" link lands.
+- Site: Start here joins the front page menu and the hero links, and the docs header menu. Docs: "The Start here page" guide (`docs/guides/start-here.md`, first under Guides), and the Overview's paths start with it.
+
 ## 0.5.0 (2026-12-11) [#](https://weld.apps.wayne.edu/docs/changelog.html#0-5-0-2026-12-11)
 
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.

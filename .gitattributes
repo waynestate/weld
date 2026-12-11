@@ -6,6 +6,9 @@
 *.md diff=markdown
 *.php diff=php
 
+# PDFs are bytes (the Start here PDF is checked by its sha256): never touch their line endings.
+*.pdf binary
+
 CHANGELOG.md export-ignore
 README.md export-ignore
 

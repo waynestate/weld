@@ -22,6 +22,7 @@ WELD is the whole Wayne State app stack joined into one application. Install it,
 
 ## Pick your path [#](https://weld.apps.wayne.edu/docs/#pick-your-path)
 
+- [Start here](https://weld.apps.wayne.edu/start/index.html): new to the stack? Four short journeys: get access and set up your computer, bake a first app, plan an upgrade, and press a PDF. Every Linux command on it is run by CI.
 - [Quick start](https://weld.apps.wayne.edu/docs/guides/quick-start.html): bring the whole stack up with one Docker command, then run it like Citadel with Parity.
 - [Install](https://weld.apps.wayne.edu/docs/install.html): get a copy with composer create-project, or clone it if you want the history too.
 - [What is welded in](https://weld.apps.wayne.edu/docs/guides/whats-welded-in.html): the parts and what each does in the app.

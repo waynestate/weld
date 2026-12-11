@@ -52,6 +52,15 @@ hours: steel, cream type and gold, with green kept for the helmet and the footer
 On Citadel the front page and docs are served by the raw-PHP deploy layer in [`deploy/`](deploy/): a Squire kit whose
 front controller serves `site/` behind HELMET's security headers. For local development, keep serving `site/` directly.
 
+## Start here
+
+New to the stack? [Start here](site/start/index.html) (https://weld.apps.wayne.edu/start/) is four short journeys:
+get access and set up your computer, bake a first app with Sourdough and run it with Parity, plan an old app's upgrade
+with Booster, and press a Markdown file into a branded PDF with PEREGRINE. weld-site's CI runs every Linux command on
+it in a clean container on every build, so the page cannot drift from the tools, and the page comes as a PEREGRINE PDF
+too ([site/start/weld-start-here.pdf](site/start/weld-start-here.pdf)). How it is built and checked:
+[The Start here page](docs/guides/start-here.md).
+
 ## Where the code lives
 
 The canonical repository is [enterprise-apps/weld](https://git.wayne.edu/enterprise-apps/weld) on git.wayne.edu. Open issues and merge requests there; tags are made there, by the maintainer, with an approver.

@@ -21,6 +21,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 
 ## Pick your path
 
+- [Start here](../start/index.html): new to the stack? Four short journeys: get access and set up your computer, bake a first app, plan an upgrade, and press a PDF. Every Linux command on it is run by CI.
 - [Quick start](guides/quick-start.md): bring the whole stack up with one Docker command, then run it like Citadel with Parity.
 - [Install](install.md): get a copy with composer create-project, or clone it if you want the history too.
 - [What is welded in](guides/whats-welded-in.md): the parts and what each does in the app.

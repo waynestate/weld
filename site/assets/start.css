@@ -1,0 +1,1358 @@
+/* ============================================================================
+   WELD Start here page (site/start/index.html), 2026-12-11.
+
+   The front page's shop floor (assets/weld.css), carried onto one long page:
+   the WSU green field, cream sheets, one gold accent, the ink terminals and
+   the gold bead. Nothing here is a new colour; every value is a front page
+   token, and the dark set is the docs theme's "shop after hours" (bare steel
+   field, steel sheets, cream type, gold links), so the three halves of the
+   site agree. Built on WayneUI 2.0.8 (assets/wayne-ui/wayne-ui.css): tokens,
+   container, skip link, focus ring and Lato come from there.
+
+   The page is four journeys ("trips") on a route of four tack welds. A weld
+   is laid in passes; so is a first week.
+
+   File map: 1. tokens  2. frame and header  3. hero and route  4. OS bar
+             5. proof  6. trips  7. commands  8. after, footer, toast
+             9. responsive  10. motion (only with .motion)  11. print
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- 1. tokens */
+
+:root {
+  --weld-green: #0c5449;
+  --weld-green-deep: #073a32;
+  --weld-green-ink: #021a16;
+  --weld-gold: #ffcc33;
+  --weld-gold-bright: #ffd65c;
+  --weld-gold-hot: #fff1b8;
+  --weld-ember: #ff9f43;
+  --weld-cream: #fff4cc;
+  --weld-cream-85: rgba(255, 244, 204, 0.85);
+  --weld-cream-40: rgba(255, 244, 204, 0.4);
+  --weld-cream-20: rgba(255, 244, 204, 0.2);
+  --weld-ink: #0f1f1c;
+  --weld-term-text: #dce8e4;
+  --weld-term-dim: #8fa8a1;
+  --weld-cream-muted: #4f5d58;
+  --weld-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 18px 40px -18px rgba(2, 26, 22, 0.55);
+  --weld-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --weld-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --weld-ripple-x: radial-gradient(circle at 0 50%, rgba(255, 255, 255, 0.35) 0 2px, transparent 2.5px) 0 0 / 6px 100% repeat-x;
+  --weld-ripple-y: radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.35) 0 2px, transparent 2.5px) 0 0 / 100% 6px repeat-y;
+
+  /* What changes between light and dark, named once (as in docs/theme/weld.css). */
+  --sh-field: var(--weld-green);
+  --sh-panel: var(--weld-green-deep);
+  --sh-sheet: var(--weld-cream);
+  --sh-sheet-ink: var(--weld-ink);
+  --sh-sheet-muted: var(--weld-cream-muted);
+  --sh-sheet-link: var(--weld-green);
+  --sh-sheet-rule: rgba(15, 31, 28, 0.16);
+  --sh-sheet-code: rgba(12, 84, 73, 0.1);
+  --sh-sheet-focus: var(--weld-ink);
+  --sh-tack-ring: var(--weld-cream);
+  --sh-term-edge: transparent;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sh-field: #141716;
+    --sh-panel: #222625;
+    --sh-sheet: #1c1f1e;
+    --sh-sheet-ink: var(--weld-cream);
+    --sh-sheet-muted: var(--weld-cream-85);
+    --sh-sheet-link: var(--weld-gold);
+    --sh-sheet-rule: rgba(255, 244, 204, 0.18);
+    --sh-sheet-code: rgba(255, 244, 204, 0.1);
+    --sh-sheet-focus: var(--weld-gold);
+    --sh-tack-ring: #1c1f1e;
+    --sh-term-edge: rgba(255, 244, 204, 0.14);
+    --weld-shadow: 0 0 0 1px rgba(255, 244, 204, 0.07) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.75);
+
+    color-scheme: dark;
+  }
+}
+
+/* ----------------------------------------------------- 2. frame and header */
+
+html {
+  background-color: var(--sh-field);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--sh-field);
+  color: var(--weld-cream);
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--weld-gold);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--wsu-font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--weld-gold);
+}
+
+.site-header {
+  padding-block: var(--wsu-space-5, 1.25rem);
+}
+
+.site-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem var(--wsu-space-4, 1rem);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand img {
+  border-radius: 7px;
+}
+
+.brand__name {
+  font-size: 1.125rem;
+  font-weight: var(--wsu-font-weight-black);
+  letter-spacing: 0.12em;
+  color: var(--weld-cream);
+}
+
+.brand__version {
+  font-family: var(--wsu-font-family-mono);
+  font-size: var(--wsu-font-size-xs, 0.75rem);
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-ink);
+  background-color: var(--weld-gold);
+  border-radius: var(--wsu-radius-full, 999px);
+  padding: 0.125rem 0.625rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 1rem;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  white-space: nowrap;
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-cream);
+  text-decoration-color: var(--weld-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.site-nav a:hover {
+  color: var(--weld-gold);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--weld-gold);
+  text-decoration-line: underline;
+}
+
+.site-nav a:focus-visible {
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------- 3. hero and route */
+
+.sh-hero {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+.sh-hero__title {
+  margin: 0.5rem 0 0;
+  font-size: clamp(3.25rem, 11vw, 7.5rem);
+  font-weight: var(--wsu-font-weight-black);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: var(--weld-cream);
+}
+
+.sh-hero__lead {
+  max-width: 44rem;
+  margin: 1.25rem auto 0;
+  font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
+  line-height: 1.6;
+  color: var(--weld-cream-85);
+  text-wrap: pretty;
+}
+
+/* The route: four tacks on one seam. The bead runs behind the tacks, through
+   their centres; the tacks are opaque, so it shows between them. */
+.route {
+  position: relative;
+  max-width: 62rem;
+  margin: clamp(2rem, 5vw, 3.25rem) auto 0;
+}
+
+.route__stops {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.25rem 0.5rem;
+  border-radius: var(--wsu-radius-box, 0.75rem);
+  color: var(--weld-cream);
+  text-decoration: none;
+}
+
+.route__tack {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 1.375rem;
+  font-weight: var(--wsu-font-weight-bold);
+  color: #09090b;
+  background-color: var(--weld-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--sh-field), 0 0 0 7px var(--weld-cream-20);
+  transition: box-shadow 0.25s var(--weld-ease-out), transform 0.25s var(--weld-ease-spring);
+}
+
+.route__name {
+  font-size: 1.125rem;
+  font-weight: var(--wsu-font-weight-black);
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+
+.route__time {
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.8125rem;
+  color: var(--weld-cream-85);
+}
+
+.route__link:hover .route__name,
+.route__link:focus-visible .route__name {
+  text-decoration-color: var(--weld-gold);
+}
+
+.route__link:hover .route__tack,
+.route__link:focus-visible .route__tack {
+  box-shadow: 0 0 0 5px var(--sh-field), 0 0 0 7px var(--weld-gold), 0 0 26px 6px rgba(255, 204, 51, 0.45);
+}
+
+.route__seam {
+  position: absolute;
+  z-index: 0;
+  top: calc(0.25rem + 1.75rem - 3px);
+  left: 12.5%;
+  right: 12.5%;
+  height: 6px;
+}
+
+.route__bead {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--weld-ripple-x), var(--weld-gold);
+  transform-origin: left center;
+}
+
+.route__spark {
+  display: none;
+}
+
+.sh-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.sh-hero__print {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+
+.sh-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 1rem 0.375rem 0.375rem;
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-cream);
+  text-decoration: none;
+  background-color: var(--sh-panel);
+  border: 1px solid var(--weld-cream-20);
+  border-radius: var(--wsu-radius-full, 999px);
+  transition: border-color 0.2s;
+}
+
+.sh-pdf:hover {
+  border-color: var(--weld-gold);
+}
+
+.sh-pdf__badge {
+  padding: 0.25rem 0.5rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--weld-ink);
+  background-color: var(--weld-gold);
+  border-radius: var(--wsu-radius-full, 999px);
+}
+
+.sh-hero__made {
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.8125rem;
+  color: var(--weld-cream-85);
+}
+
+.sh-hero__agent {
+  margin: 0;
+}
+
+/* -------------------------------------------------------------- 4. OS bar */
+
+/* One switch for the whole page, pinned under the top edge as you read. */
+.os-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-block: 0.625rem;
+  background-color: color-mix(in srgb, var(--sh-panel) 92%, transparent);
+  border-block: 1px solid var(--weld-cream-20);
+  backdrop-filter: blur(8px);
+}
+
+.os-bar[hidden] {
+  display: none;
+}
+
+.os-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.os-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.os-switch__legend {
+  float: left;
+  padding: 0;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.8125rem;
+  font-weight: var(--wsu-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--weld-gold);
+}
+
+.os-switch__options {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--weld-ink);
+  border-radius: var(--wsu-radius-full, 999px);
+}
+
+.os-switch__option {
+  position: relative;
+  display: inline-flex;
+}
+
+.os-switch__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.os-switch__option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  font-weight: var(--wsu-font-weight-bold);
+  font-size: 0.9375rem;
+  color: var(--weld-term-text);
+  border-radius: var(--wsu-radius-full, 999px);
+  transition: background-color 0.2s var(--weld-ease-out), color 0.2s;
+}
+
+.os-switch__option input:checked + span {
+  color: var(--weld-ink);
+  background-color: var(--weld-gold);
+}
+
+.os-switch__option input:hover + span {
+  color: var(--weld-cream);
+}
+
+.os-switch__option input:checked:hover + span {
+  color: var(--weld-ink);
+}
+
+.os-switch__option input:focus-visible + span {
+  outline: 3px solid var(--weld-gold);
+  outline-offset: 2px;
+}
+
+.os-bar__proof {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--weld-cream-85);
+}
+
+.os-bar__proof strong {
+  color: var(--weld-cream);
+}
+
+/* With a system chosen, only its commands show (blocks for every system stay). */
+html[data-os="windows"] .cmd:not([data-os~="windows"]),
+html[data-os="macos"] .cmd:not([data-os~="macos"]),
+html[data-os="linux"] .cmd:not([data-os~="linux"]) {
+  display: none;
+}
+
+/* --------------------------------------------------------------- 5. proof */
+
+.sh-proof {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+
+.sh-proof__title {
+  margin: 0 0 0.875rem;
+  font-size: 1rem;
+  font-family: var(--wsu-font-family-mono);
+  font-weight: var(--wsu-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--weld-gold);
+}
+
+.sh-proof__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sh-proof__item {
+  padding: 1rem 1.125rem;
+  font-size: 0.9375rem;
+  line-height: var(--wsu-font-lineHeight-base, 1.55);
+  color: var(--weld-cream-85);
+  background-color: var(--sh-panel);
+  border: 1px solid var(--weld-cream-20);
+  border-radius: var(--wsu-radius-box, 0.75rem);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.sh-proof__os {
+  display: block;
+  font-weight: var(--wsu-font-weight-black);
+  font-size: 1.0625rem;
+  color: var(--weld-cream);
+}
+
+.sh-proof__state {
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-cream);
+}
+
+.sh-proof__item--checked .sh-proof__state::before {
+  content: "\2713\00a0";
+  color: var(--weld-gold);
+}
+
+html[data-os="windows"] [data-proof="windows"],
+html[data-os="macos"] [data-proof="macos"],
+html[data-os="linux"] [data-proof="linux"] {
+  border-color: var(--weld-gold);
+}
+
+/* --------------------------------------------------------------- 6. trips */
+
+.trip {
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+#get-in {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* One sheet per journey: the head on the left (it stays in view while you
+   work down the steps), the steps on the right, the way out underneath. */
+.trip__body {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  grid-template-areas: "head steps";
+  gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.trip__grid {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background-color: var(--sh-sheet);
+  border-radius: calc(var(--wsu-radius-box, 0.75rem) * 1.5);
+  box-shadow: var(--weld-shadow);
+  color: var(--sh-sheet-ink);
+}
+
+.trip :focus-visible {
+  outline-color: var(--sh-sheet-focus);
+}
+
+.trip__head {
+  grid-area: head;
+  align-self: start;
+  position: sticky;
+  top: 5.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The title comes first in the page (and in its Markdown twin and the PDF);
+   on screen the eyebrow sits above it, as everywhere else on the site. */
+.trip__head .eyebrow {
+  order: -1;
+}
+
+.trip__no {
+  order: -2;
+}
+
+.trip__no {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 2rem;
+  font-weight: var(--wsu-font-weight-bold);
+  color: #09090b;
+  background-color: var(--weld-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--sh-tack-ring), 0 10px 22px -10px rgba(2, 26, 22, 0.7);
+}
+
+.trip .eyebrow {
+  color: var(--sh-sheet-muted);
+}
+
+.trip__title {
+  margin: 0.375rem 0 0;
+  font-size: clamp(2rem, 4.2vw, 2.875rem);
+  font-weight: var(--wsu-font-weight-black);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--sh-sheet-ink);
+}
+
+.trip__ends {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  line-height: var(--wsu-font-lineHeight-base, 1.55);
+  color: var(--sh-sheet-muted);
+  text-wrap: pretty;
+}
+
+.trip__ends-label,
+.trip__more-label {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.75rem;
+  font-weight: var(--wsu-font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sh-sheet-ink);
+}
+
+/* The steps sit on a seam: a gold bead down the left, a tack at each step. */
+.trip__steps {
+  grid-area: steps;
+  position: relative;
+  padding: 0 0 0 2.25rem;
+}
+
+.trip__steps::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--weld-ripple-y), var(--weld-gold);
+  transform-origin: top center;
+}
+
+.trip-step {
+  position: relative;
+}
+
+.trip-step + .trip-step {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.trip-step::before {
+  content: "";
+  position: absolute;
+  left: calc(-2.25rem + 0.125rem);
+  top: 0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--weld-gold);
+  box-shadow: 0 0 0 4px var(--sh-sheet);
+}
+
+.trip-step__title {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: var(--wsu-font-weight-black);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--sh-sheet-ink);
+}
+
+.trip-step__no {
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.875em;
+  color: var(--sh-sheet-muted);
+}
+
+.trip-step p {
+  margin: 0.625rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--sh-sheet-ink);
+  text-wrap: pretty;
+}
+
+.trip-step .trip-step__aside,
+.trip-step .cmd__note {
+  font-size: 0.9375rem;
+  color: var(--sh-sheet-muted);
+}
+
+.trip a {
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--sh-sheet-link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.trip a:hover {
+  text-decoration-color: var(--weld-gold);
+}
+
+.trip :not(pre) > code {
+  padding: 0.1em 0.35em;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.875em;
+  background-color: var(--sh-sheet-code);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.trip__foot {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) auto;
+  align-items: start;
+  gap: 1rem 2rem;
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--sh-sheet-rule);
+}
+
+.trip__foot p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: var(--wsu-font-lineHeight-base, 1.55);
+  color: var(--sh-sheet-muted);
+}
+
+.trip__stuck {
+  justify-self: end;
+}
+
+/* "This did not work": a door, not a footnote. */
+.trip .stuck-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  white-space: nowrap;
+  color: var(--sh-sheet-ink);
+  text-decoration: none;
+  border: 2px solid var(--sh-sheet-ink);
+  border-radius: var(--wsu-radius-full, 999px);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.trip .stuck-link::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.8125rem;
+  color: #09090b;
+  background-color: var(--weld-gold);
+  border-radius: 50%;
+}
+
+.trip .stuck-link:hover {
+  color: var(--sh-sheet);
+  background-color: var(--sh-sheet-ink);
+}
+
+/* ------------------------------------------------------------- 7. commands */
+
+.cmd {
+  margin-top: 1rem;
+}
+
+.cmd__label {
+  display: inline-block;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.75rem;
+  font-weight: var(--wsu-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sh-sheet-muted);
+}
+
+.trip-step .cmd__label {
+  margin: 0 0 0.375rem;
+}
+
+/* Once a system is chosen the switch says which one; the label would repeat it. */
+html[data-os] .cmd__label {
+  display: none;
+}
+
+.cmd-box {
+  position: relative;
+  margin-top: 0.625rem;
+}
+
+.cmd__label + .cmd-box,
+.cmd > .cmd-box:first-child {
+  margin-top: 0;
+}
+
+.cmd-box + .cmd-box {
+  margin-top: 0.5rem;
+}
+
+.cmd__code {
+  margin: 0.75rem 0 0;
+  padding: 0.875rem 1rem;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--weld-term-text);
+  background-color: var(--weld-ink);
+  border: 1px solid var(--sh-term-edge);
+  border-radius: var(--wsu-radius-field, 0.5rem);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cmd-box .cmd__code {
+  margin: 0;
+  padding-right: 5.5rem;
+}
+
+/* A file to save, not a command to run: a paper edge instead of a prompt. */
+.cmd__code--file {
+  color: var(--sh-sheet-ink);
+  background-color: var(--sh-sheet-code);
+  border: 1px dashed var(--sh-sheet-rule);
+}
+
+.cmd-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-ink);
+  background-color: var(--weld-gold);
+  border: 0;
+  border-radius: var(--wsu-radius-full, 999px);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s var(--weld-ease-spring);
+}
+
+.cmd-copy:hover {
+  background-color: var(--weld-gold-bright);
+}
+
+.cmd-copy:focus-visible {
+  outline: 3px solid var(--sh-sheet-focus);
+  outline-offset: 2px;
+}
+
+.cmd__code--file + .cmd-copy {
+  color: var(--weld-cream);
+  background-color: var(--weld-green);
+}
+
+.cmd-copy[data-copied] {
+  background-color: var(--weld-gold-hot);
+}
+
+/* ------------------------------------------- 8. after, footer, toast */
+
+.sh-after {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.sh-after__title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: var(--wsu-font-weight-black);
+  text-align: center;
+  color: var(--weld-cream);
+}
+
+.sh-after__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.sh-after__card {
+  padding: 1.375rem 1.5rem;
+  background-color: var(--sh-panel);
+  border: 1px solid var(--weld-cream-20);
+  border-radius: var(--wsu-radius-box, 0.75rem);
+}
+
+.sh-after__card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1875rem;
+  font-weight: var(--wsu-font-weight-black);
+  color: var(--weld-cream);
+}
+
+.sh-after__card p,
+.sh-after__next {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: var(--wsu-font-lineHeight-base, 1.55);
+  color: var(--weld-cream-85);
+}
+
+.sh-after__next {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.sh-after a,
+.sh-proof a {
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-cream);
+  text-decoration-color: var(--weld-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.sh-after a:hover {
+  color: var(--weld-gold);
+}
+
+.site-footer {
+  padding-block: 2.5rem 3rem;
+  text-align: center;
+  background-color: var(--weld-green-deep);
+  border-top: 1px solid var(--weld-cream-20);
+}
+
+.site-footer__joke {
+  margin: 0;
+  font-family: var(--wsu-font-family-mono);
+  font-size: 0.9375rem;
+  color: var(--weld-gold);
+}
+
+.site-footer__org {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--weld-cream-85);
+}
+
+.sh-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 30;
+  max-width: calc(100vw - 2rem);
+  padding: 0.625rem 1.125rem;
+  font-weight: var(--wsu-font-weight-bold);
+  color: var(--weld-ink);
+  background-color: var(--weld-gold);
+  border-radius: var(--wsu-radius-full, 999px);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.sh-toast.is-on {
+  opacity: 1;
+}
+
+.sh-toast:empty {
+  display: none;
+}
+
+/* ----------------------------------------------------------- 9. responsive */
+
+@media (max-width: 960px) {
+  .trip__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "steps";
+  }
+
+  .trip__head {
+    position: static;
+    margin-bottom: 1.75rem;
+  }
+
+  .trip__foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trip__stuck {
+    justify-self: start;
+  }
+
+  .sh-proof__list,
+  .sh-after__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The route turns on its side: the seam runs down the left, a tack per line. */
+@media (max-width: 640px) {
+  .sh-hero {
+    text-align: left;
+  }
+
+  .sh-hero__lead {
+    margin-inline: 0;
+  }
+
+  .route__stops {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .route__link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "tack name"
+      "tack time";
+    align-items: center;
+    justify-items: start;
+    gap: 0 1rem;
+    padding: 0.25rem 0;
+  }
+
+  .route__tack {
+    grid-area: tack;
+    width: 3rem;
+    height: 3rem;
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .route__name {
+    grid-area: name;
+  }
+
+  .route__time {
+    grid-area: time;
+  }
+
+  .route__seam {
+    top: 1.75rem;
+    bottom: 1.75rem;
+    left: calc(1.5rem - 3px);
+    right: auto;
+    width: 6px;
+    height: auto;
+  }
+
+  .route__bead {
+    background: var(--weld-ripple-y), var(--weld-gold);
+    transform-origin: center top;
+  }
+
+  .sh-hero__foot {
+    justify-content: flex-start;
+  }
+
+  .sh-hero__print {
+    justify-content: flex-start;
+  }
+
+  .trip__grid {
+    padding: 1.25rem 1rem 1.5rem;
+    border-radius: var(--wsu-radius-box, 0.75rem);
+  }
+
+  .trip__no {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+
+  .trip__steps {
+    padding-left: 1.5rem;
+  }
+
+  .trip__steps::before {
+    left: 0.25rem;
+  }
+
+  .trip-step::before {
+    left: calc(-1.5rem - 0.125rem);
+  }
+
+  .cmd-box .cmd__code {
+    padding-right: 1rem;
+    padding-top: 3.25rem;
+  }
+
+  .cmd__code {
+    font-size: 0.8125rem;
+  }
+
+  .os-switch__option span {
+    padding: 0 0.75rem;
+  }
+
+  /* One slim row on a phone: the legend is still read out, and the proof
+     line is the card just below. */
+  .os-bar {
+    padding-block: 0.5rem;
+  }
+
+  .os-switch__legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .os-switch__options {
+    display: flex;
+    width: 100%;
+  }
+
+  .os-switch__option {
+    flex: 1 1 0;
+  }
+
+  .os-switch__option span {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .os-bar__proof {
+    display: none;
+  }
+
+  .os-switch {
+    width: 100%;
+  }
+}
+
+/* ============================================================== 10. motion
+   Only with .motion, which the head script sets for prefers-reduced-motion:
+   no-preference. Without it every rule above is the finished state. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The title lands hot and cools, as the front page's letters do. */
+  .motion .sh-hero__title {
+    animation: sh-cool 1.6s var(--weld-ease-out) 0.1s both;
+  }
+
+  /* The route's bead is laid left to right; a spark rides its tip. */
+  .motion .route__bead {
+    animation: sh-lay-x 1.9s cubic-bezier(0.45, 0, 0.25, 1) 0.45s both;
+  }
+
+  .motion .route__spark {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 25%, var(--weld-gold-hot) 45%, rgba(255, 204, 51, 0) 72%);
+    box-shadow: 0 0 18px 6px rgba(255, 214, 92, 0.75), 0 0 46px 14px rgba(255, 159, 67, 0.35);
+    animation: sh-ride-x 1.9s cubic-bezier(0.45, 0, 0.25, 1) 0.45s both, sh-flicker 0.11s steps(2) 0.45s 18;
+  }
+
+  /* Each tack is struck as the bead reaches it: a pop, a flash, then it cools. */
+  .motion .route__tack {
+    animation: sh-strike 0.9s var(--weld-ease-spring) both;
+    animation-delay: calc(0.45s + var(--i) * 0.6s);
+  }
+
+  .motion .route__name,
+  .motion .route__time {
+    animation: sh-rise 0.6s var(--weld-ease-out) both;
+    animation-delay: calc(0.6s + var(--i) * 0.6s);
+  }
+
+  .motion .route__link:hover .route__tack {
+    transform: scale(1.08);
+  }
+
+  /* A trip's seam is laid down its steps once the sheet comes into view, and
+     its number is tacked on: start.js adds .is-laid. */
+  .motion.sh-js .trip:not(.is-laid) .trip__steps::before {
+    transform: scaleY(0);
+  }
+
+  .motion .trip .trip__steps::before {
+    transition: transform 1.3s cubic-bezier(0.45, 0, 0.25, 1) 0.15s;
+  }
+
+  .motion.sh-js .trip:not(.is-laid) .trip-step::before {
+    transform: scale(0);
+  }
+
+  .motion .trip .trip-step::before {
+    transition: transform 0.45s var(--weld-ease-spring);
+  }
+
+  .motion .trip .trip-step:nth-child(1)::before { transition-delay: 0.2s; }
+  .motion .trip .trip-step:nth-child(2)::before { transition-delay: 0.5s; }
+  .motion .trip .trip-step:nth-child(3)::before { transition-delay: 0.8s; }
+  .motion .trip .trip-step:nth-child(4)::before { transition-delay: 1.05s; }
+  .motion .trip .trip-step:nth-child(5)::before { transition-delay: 1.3s; }
+
+  .motion.sh-js .trip.is-laid .trip__no {
+    animation: sh-strike 1s var(--weld-ease-spring) both;
+  }
+
+  /* Switching systems: the commands that arrive fade up, never slide in from off screen. */
+  .motion .cmd.is-arriving {
+    animation: sh-rise 0.35s var(--weld-ease-out) both;
+  }
+
+  /* A copy throws a few sparks off the button (start.js makes them). */
+  .cmd-spark {
+    position: absolute;
+    z-index: 2;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: var(--weld-gold-hot);
+    box-shadow: 0 0 8px 2px rgba(255, 204, 51, 0.8);
+    animation: sh-spark 0.55s var(--weld-ease-out) forwards;
+  }
+
+  .motion .cmd-copy[data-copied] {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sh-cool {
+  0% { color: #fff; text-shadow: 0 0 22px rgba(255, 241, 184, 0.95), 0 0 60px rgba(255, 159, 67, 0.6); }
+  35% { color: var(--weld-gold-hot); text-shadow: 0 0 18px rgba(255, 204, 51, 0.7), 0 0 40px rgba(255, 159, 67, 0.35); }
+  100% { color: var(--weld-cream); text-shadow: none; }
+}
+
+@keyframes sh-lay-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes sh-ride-x {
+  0% { left: 0; opacity: 1; }
+  96% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@keyframes sh-flicker {
+  50% { opacity: 0.7; }
+}
+
+@keyframes sh-strike {
+  0% { transform: scale(0.55); box-shadow: 0 0 0 5px var(--sh-field), 0 0 0 7px transparent; }
+  30% { transform: scale(1.12); background-color: var(--weld-gold-hot); box-shadow: 0 0 0 5px var(--sh-field), 0 0 0 7px var(--weld-gold), 0 0 34px 12px rgba(255, 204, 51, 0.7); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sh-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sh-spark {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3); }
+}
+
+/* The vertical route on a phone lays its bead downwards. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
+  .motion .route__bead {
+    animation-name: sh-lay-y;
+  }
+
+  .motion .route__spark {
+    left: 50%;
+    top: 0;
+    margin: -5px 0 0 -5px;
+    animation-name: sh-ride-y, sh-flicker;
+  }
+}
+
+@keyframes sh-lay-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes sh-ride-y {
+  0% { top: 0; opacity: 1; }
+  96% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ---------------------------------------------------------------- 11. print */
+
+@media print {
+  :root {
+    --sh-field: #fff;
+    --sh-sheet: #fff;
+    --sh-sheet-ink: #000;
+    --sh-sheet-muted: #333;
+    --sh-sheet-link: #000;
+  }
+
+  body,
+  .sh-hero__title,
+  .sh-hero__lead,
+  .route__link,
+  .sh-after__title,
+  .sh-after__card h3,
+  .sh-after__card p {
+    color: #000;
+  }
+
+  .os-bar,
+  .site-nav,
+  .cmd-copy,
+  .sh-hero__agent,
+  .trip__stuck,
+  .sh-toast {
+    display: none !important;
+  }
+
+  html[data-os] .cmd {
+    display: block !important;
+  }
+
+  html[data-os] .cmd__label {
+    display: inline-block;
+  }
+
+  .trip__grid {
+    box-shadow: none;
+    border: 1px solid #999;
+    break-inside: auto;
+  }
+
+  .trip__head {
+    position: static;
+  }
+
+  .cmd__code {
+    color: #000;
+    background: #f4f4f4;
+    border: 1px solid #bbb;
+  }
+}

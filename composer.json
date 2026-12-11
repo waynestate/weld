@@ -74,6 +74,7 @@
             "@docs:practices-check",
             "@docs:check",
             "@getting-access:check",
+            "@start-here:pdf-check",
             "@composer audit"
         ],
         "site:agent-ready": "php bin/agent-ready.php",
@@ -86,6 +87,8 @@
         "docs:practices-check": "php bin/sync-practices.php --check",
         "getting-access": "php bin/getting-access.php --write",
         "getting-access:check": "php bin/getting-access.php --check",
+        "start-here:pdf": "php bin/start-here-pdf.php --render",
+        "start-here:pdf-check": "php bin/start-here-pdf.php --check",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"

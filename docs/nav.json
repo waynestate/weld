@@ -27,6 +27,10 @@
       "title": "Guides",
       "items": [
         {
+          "title": "The Start here page",
+          "path": "guides/start-here"
+        },
+        {
           "title": "What is welded in",
           "path": "guides/whats-welded-in"
         },
