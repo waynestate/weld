@@ -37,6 +37,7 @@ Every page below is Markdown. The HTML pages send the same Markdown to a client 
 - [WELD: Many parts, one piece.](https://weld.apps.wayne.edu/index.md): WELD is a Laravel 13 app with Inertia and Vue that comes with the rest of the Wayne State stack already set up: sign-in, security headers, the standards check, code style and CI. Start your app from it.
 - [Changelog | WELD docs](https://weld.apps.wayne.edu/docs/changelog.md): All notable changes to this project.
 - [Contributing | WELD docs](https://weld.apps.wayne.edu/docs/contributing.md): How to contribute to WELD: the canonical repository, the mirrors, the checks and the release path.
+- [Getting access | WELD docs](https://weld.apps.wayne.edu/docs/getting-access.md): What it takes to get access: the WSU VPN, a git.wayne.edu sign-in, the enterprise-apps group, and, for a deployed app, a registered CAS service URL and a Citadel app.
 - [Building an AI or LLM app | WELD docs](https://weld.apps.wayne.edu/docs/guides/ai-apps.md): Building an AI or LLM app on WELD: server-side model calls, streaming answers, storing embeddings on MySQL 5.6, per-user rate limits and logging.
 - [App structure | WELD docs](https://weld.apps.wayne.edu/docs/guides/app-structure.md): Where the code lives in a WELD app: the Laravel app, the Vue front end, the static site and the deploy layer.
 - [Build and supply chain | WELD docs](https://weld.apps.wayne.edu/docs/guides/build-and-supply-chain.md): Building and shipping WELD: composer ci as the gate, the audit, and the release path through Squire.

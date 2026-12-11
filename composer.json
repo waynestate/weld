@@ -73,6 +73,7 @@
             "@site:agent-ready-check",
             "@docs:practices-check",
             "@docs:check",
+            "@getting-access:check",
             "@composer audit"
         ],
         "site:agent-ready": "php bin/agent-ready.php",
@@ -83,6 +84,8 @@
         "docs:check": "php bin/docs-site.php --check",
         "docs:practices": "php bin/sync-practices.php",
         "docs:practices-check": "php bin/sync-practices.php --check",
+        "getting-access": "php bin/getting-access.php --write",
+        "getting-access:check": "php bin/getting-access.php --check",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
@@ -115,6 +118,8 @@
         "docs:check": "Fail when the committed docs site is stale or the docs carry findings; writes nothing.",
         "docs:practices": "Rewrite the Practice, Why and Stack lines of every practice section in docs/guides from BEST_PRACTICES.md.",
         "docs:practices-check": "Fail when a guide's practice lines drift from BEST_PRACTICES.md; writes nothing.",
+        "getting-access": "Rewrite the marked Getting access block in README.md (and in each DIR given, for a sibling clone) from docs/getting-access.md.",
+        "getting-access:check": "Fail when the Getting access block in README.md (or a DIR's README.md, when given) drifts from docs/getting-access.md; writes nothing.",
         "lint:gitlab": "Write Pint's findings as GitLab Code Quality JSON to pint-codequality.json ([] when clean), for the merge request widget."
     },
     "extra": {

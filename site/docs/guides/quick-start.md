@@ -14,16 +14,22 @@ Start with Parity: it runs every stack app locally (the stack's D-082). Parity i
 
 You need Docker with the Compose v2 plugin: `docker compose version` must answer, because Parity calls exactly that (see [Install](https://weld.apps.wayne.edu/docs/install.html#requirements)). PHP and Node run in containers, so the host needs neither.
 
+Parity works with Docker or Podman. The commands here say `docker compose`; with Podman, run the same command as `podman compose` (or turn on Podman Desktop's Docker compatibility, which makes `docker` work).
+
 ## Run it like Citadel [#](https://weld.apps.wayne.edu/docs/guides/quick-start.html#run-it-like-citadel)
 
 1. Install Parity once from [its site](https://parity.apps.wayne.edu/), with no administrator needed:
    PowerShell
    ```powershell
-   irm https://parity.apps.wayne.edu/install.ps1 | iex
+   Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+   Get-Content install.ps1        # read it first
+   .\install.ps1
    ```
    macOS / Linux
    ```sh
-   curl -fsSL https://parity.apps.wayne.edu/install.sh | sh
+   curl -fsSLO https://parity.apps.wayne.edu/install.sh
+   cat install.sh                 # read it first
+   sh install.sh
    ```
 2. Prepare the folder once: a `.env`, the PHP and Node dependencies, the app key, and the front end built, because Citadel serves built assets. These run in the stock Composer and Node containers from `compose.yaml`:
    PowerShell
@@ -47,20 +53,15 @@ You need Docker with the Compose v2 plugin: `docker compose version` must answer
    parity check
    parity init --mysql
    ```
-   Expected: `parity check` prints one line per finding, with the fix under each one that needs it. `parity init` writes `parity.json`; `--mysql` is Citadel's "MySQL: yes". `bin/weld.sh up` and `.\bin\weld.ps1 up` print `parity init --mysql (first time only)`.
-4. Add one line to `parity.json`, under `"mode"`, so the health check asks Laravel's `/up`, as Squire's `health.php` does on Citadel:
-   ```json
-   "health_check": "curl -fsS -o /dev/null http://127.0.0.1/up",
-   ```
-   Parity's default asks the front page, which needs the sessions table, and that table arrives with the migration in the next step. Without this line the first `parity up` waits five minutes and fails.
-5. Bring it up, migrate as Citadel would, and test it:
+   Expected: `parity check` prints one line per finding, with the fix under each one that needs it. `parity init` writes `parity.json` and picks up `/up` itself: Parity 0.2.0 and later reads the health route the app declares (`health: '/up'` in `bootstrap/app.php`), so the health check asks Laravel's `/up`, as Squire's `health.php` does on Citadel; `--mysql` is Citadel's "MySQL: yes". `bin/weld.sh up` and `.\bin\weld.ps1 up` print `parity init --mysql (first time only)`.
+4. Bring it up, migrate as Citadel would, and test it:
    ```sh
    parity up
    parity shell --user citadel php artisan migrate
    parity test
    ```
    Expected: `parity up` builds the app behind the proxy and prints its address ([http://localhost:8080](http://localhost:8080) unless you pick a port). On a fresh database the front page answers 500 until the migration runs, so the first `parity up` ends on a warning that says so; on Windows its proxy step can time out on that page instead. Carry on with the migration: `parity test` is the word that counts. Your folder is mounted where Citadel mounts it, so an edit shows on the next request. The app gets Laravel's `DB_*` settings for the local MySQL from Parity, so `.env` keeps its own database settings. `parity test` asks the running app what Citadel's users would.
-6. Run the doctor and the checks. These two still run through `bin/weld`, in the app container:
+5. Run the doctor and the checks. These two still run through `bin/weld`, in the app container:
    PowerShell
    ```powershell
    .\bin\weld.ps1 doctor
@@ -81,7 +82,7 @@ No Citadel image on this computer yet? `parity image get` downloads it with your
 
 ## The bin/weld subcommands [#](https://weld.apps.wayne.edu/docs/guides/quick-start.html#the-bin-weld-subcommands)
 
-`bin/weld.ps1` and `bin/weld.sh` are thin pointers for one release (the stack's D-087), and the next release deletes them:
+`bin/weld.ps1` and `bin/weld.sh` are thin pointers, kept for people who typed them from older docs (the stack's D-087); Parity and `composer` are the commands to use:
 
 | Command | What it does |
 | --- | --- |
