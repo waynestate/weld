@@ -170,21 +170,21 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Sourdough
    The starter
    Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.
-   Release 1.2.3
+   Release 1.2.4
    Inspection: Stable
    [Site of Sourdough](https://sourdough.apps.wayne.edu/) [Docs for Sourdough](https://sourdough.apps.wayne.edu/docs/)
 9. Joint 08
    ### Squire
    The deploy kit
    Citadel's build, release and health-check scripts from templates, `squire doctor`, and one portable image for other hosts. Local runs on Citadel's image move to Parity, next joint down.
-   Release 0.13.4
+   Release 0.13.5
    Inspection: In use
    [Site of Squire](https://squire.apps.wayne.edu/) [Docs for Squire](https://squire.apps.wayne.edu/docs/)
 10. Joint 09
     ### Parity
     Citadel, at home
     Runs any app on Citadel's own PHP image, behind Citadel's proxy, with MySQL 5.6. One program for Windows, macOS and Linux, on Podman or Docker; the desktop app follows.
-    Release 1.0.1
+    Release 1.0.2
     Inspection: Stable
     [Site of Parity](https://parity.apps.wayne.edu/) [Docs for Parity](https://parity.apps.wayne.edu/docs/)
 11. Joint 10
@@ -417,7 +417,7 @@ $
 
 ### [Squire](https://squire.apps.wayne.edu/)
 
-0.13.4 Armor | Carried
+0.13.5 Armor | Carried
 
 The deploy kit for Citadel: `build.sh`, a release script and a health check, plus one portable image for other hosts. This page deploys with it too.
 
@@ -433,7 +433,7 @@ $
 
 ### [Parity](https://parity.apps.wayne.edu/)
 
-1.0.1 Bubble | Centered
+1.0.2 Bubble | Centered
 
 Citadel on your own computer: its PHP image, its proxy and MySQL 5.6, for any app. One program for Windows, macOS and Linux, on Podman or Docker. Squire's old local kit hands it the keys.
 
@@ -467,7 +467,7 @@ $
 
 ### [Sourdough](https://sourdough.apps.wayne.edu/)
 
-1.2.3 Rise | Daily
+1.2.4 Rise | Daily
 
 `sourdough new` makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run `sourdough adopt` on an app it did not make so `sourdough feed` keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.
 
