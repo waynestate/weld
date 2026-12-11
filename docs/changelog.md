@@ -11,6 +11,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+- Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
 - Site: PEREGRINE joins the cast, in development. It turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst, and has no release, site or public docs yet, so it appears by name, mark and one line, with no links. The weld log gains joint 15 after WELD (16 joints), stamped Tacked, a new stamp its legend explains (held in place and still being welded, so no release yet); the chooser closes on a dashed "I need accessible PDFs from Markdown" card; the bench under the cast holds TELLER, Rolodex and PEREGRINE three across; the README cast strip and the docs overview count sixteen parts, and the README and "What is welded in" say it is in development. `bin/cast-versions.php` leaves it out on purpose until it releases, and its tests and the front page's release tests say so. Content and layout only; no app code changes. The falcon is still in the nest.
 - Fixed: `config/database.php` reads the MySQL SSL CA option through `Pdo\Mysql::ATTR_SSL_CA` on PHP 8.5 and later (guarded on `PHP_VERSION_ID`, so PHP 8.3 and 8.4 keep `PDO::MYSQL_ATTR_SSL_CA`); PHP 8.5 deprecated the old constant.
 - Changed: Squire kit 0.13.1, fallback base on PHP 8.6.
