@@ -35,7 +35,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 - PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-11): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.3, Pinstripe 1.0.0, ADVISOR 1.0.2, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-11): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.4, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.1, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.

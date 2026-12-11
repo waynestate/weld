@@ -177,7 +177,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Squire
    The deploy kit
    Citadel's build, release and health-check scripts from templates, `squire doctor`, and one portable image for other hosts. Local runs on Citadel's image move to Parity, next joint down.
-   Release 0.13.3
+   Release 0.13.4
    Inspection: In use
    [Site of Squire](https://squire.apps.wayne.edu/) [Docs for Squire](https://squire.apps.wayne.edu/docs/)
 10. Joint 09
@@ -205,14 +205,14 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     ### Drawbridge
     The sign-in gateway
     One OpenID Connect client for Entra ID in front of Citadel apps, passing a signed assertion SESAME checks. Not in front of any apps yet.
-    Release 0.7.1
+    Release 0.7.2
     Inspection: Pilot
     [Site of Drawbridge](https://drawbridge.apps.wayne.edu/) [Docs for Drawbridge](https://drawbridge.apps.wayne.edu/docs/)
 14. Joint 13
     ### ADVISOR
     The MCP server
     Nine read-only tools your coding agent can ask about the stack. Every answer names the file it came from.
-    Release 1.0.2
+    Release 1.0.3
     Inspection: Stable
     [Site of ADVISOR](https://advisor.apps.wayne.edu/) [Docs for ADVISOR](https://advisor.apps.wayne.edu/docs/)
 15. Joint 14
@@ -226,7 +226,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     ### PEREGRINE
     The press
     Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Its code stays inside Wayne State for now.
-    Release 0.1.2
+    Release 0.1.3
     Inspection: Pilot
     [Site of PEREGRINE](https://peregrine.apps.wayne.edu/) [Docs for PEREGRINE](https://peregrine.apps.wayne.edu/docs/)
 
@@ -401,7 +401,7 @@ $
 
 ### [ADVISOR](https://advisor.apps.wayne.edu/)
 
-1.0.2 Office hours | Always
+1.0.3 Office hours | Always
 
 Ask it which PHP you can build on and it answers from `policy.json`, with the date. It's read-only: it can't write files or run shell commands.
 
@@ -417,7 +417,7 @@ $
 
 ### [Squire](https://squire.apps.wayne.edu/)
 
-0.13.3 Armor | Carried
+0.13.4 Armor | Carried
 
 The deploy kit for Citadel: `build.sh`, a release script and a health check, plus one portable image for other hosts. This page deploys with it too.
 
@@ -450,7 +450,7 @@ $
 
 ### [Drawbridge](https://drawbridge.apps.wayne.edu/)
 
-0.7.1 Moat | Full
+0.7.2 Moat | Full
 
 One OpenID Connect client, through Entra ID, for every app on Citadel. We'd rather get the nonce and state checks right once than in every app. Built and tested; not in front of any apps yet.
 
