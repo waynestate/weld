@@ -109,14 +109,14 @@ it('lists every part of the stack in the weld log, WayneUI and WELD included', f
 
     expect(array_keys($log))->toBe([
         'WayneUI', 'CREED', 'PROCTOR', 'Pinstripe', 'Preflight', 'HELMET', 'SESAME', 'Sourdough', 'Squire',
-        'Parity', 'Booster', 'Rollcall', 'Drawbridge', 'ADVISOR', 'WELD',
+        'Parity', 'Booster', 'Rollcall', 'Drawbridge', 'ADVISOR', 'WELD', 'PEREGRINE',
     ]);
     foreach ($log as $part => $release) {
         expect($release)->toMatch('/^[0-9]+\.[0-9]+\.[0-9]+$/', $part.' has no release in the weld log. '.FRONT_PAGE_FIX);
     }
 });
 
-it('counts sixteen joints: the fifteen released parts, then PEREGRINE, tacked', function (): void {
+it('counts sixteen joints, PEREGRINE the newest and last', function (): void {
     $joints = frontPageJoints();
     $html = (string) file_get_contents(FRONT_PAGE);
 
@@ -136,29 +136,28 @@ it('counts sixteen joints: the fifteen released parts, then PEREGRINE, tacked', 
     expect($numbers)->toBe(array_map(static fn (int $n): string => sprintf('%02d', $n), range(0, count($joints) - 1)));
 });
 
-it('shows PEREGRINE as in development: no release, a Tacked stamp, nothing to click', function (): void {
+it('shows PEREGRINE as released: a release, a stamp, its site and docs', function (): void {
     $row = frontPageJoints()['PEREGRINE'] ?? '';
 
-    expect($row)->toContain('class="joint joint--tacked"');
-    expect($row)->toContain('<p class="joint__rel joint__rel--none">');
-    expect($row)->not->toContain('<p class="joint__rel">');
-    expect($row)->toContain('joint__stamp--tacked"><span class="wsu-sr-only">Inspection: </span>Tacked</p>');
-    expect($row)->not->toContain('<a ');
-    expect((string) file_get_contents(FRONT_PAGE))->toContain('Tacked: held in place and still being welded, so no release yet.');
+    expect($row)->toContain('<li class="joint" ');
+    expect($row)->not->toContain('joint--tacked');
+    expect($row)->toMatch('#<p class="joint__rel"><span class="wsu-sr-only">Release </span>[0-9]+\.[0-9]+\.[0-9]+</p>#');
+    expect($row)->toContain('<a href="https://peregrine.apps.wayne.edu/">Site<');
+    expect($row)->toContain('<a href="https://peregrine.apps.wayne.edu/docs/">Docs<');
 });
 
-it('keeps PEREGRINE to its name and one line on every public page: no link, address or package', function (): void {
+it('links PEREGRINE wherever it is named, like the rest of the cast', function (): void {
     $root = __DIR__.'/../..';
-    // Each public page that names PEREGRINE; the docs overview only counts it.
-    foreach (['site/index.html', 'README.md', 'docs/guides/whats-welded-in.md', 'site/llms-full.txt'] as $file) {
-        $text = (string) file_get_contents($root.'/'.$file);
-        // Any link, address, repository path or package name carries the
-        // lowercase slug; the mark files are the one allowed use of it.
-        $rest = (string) preg_replace('#(assets/marks|docs/readme/cast)/peregrine\.png#', '', $text);
-        expect(str_contains($rest, 'peregrine'))->toBeFalse(
-            $file.' names peregrine in lowercase: a link, an address or a package name for a part that has none yet'
-        );
-        expect(substr_count($text, 'PEREGRINE'))->toBeGreaterThan(0, $file.' no longer names PEREGRINE');
+    $page = (string) file_get_contents($root.'/site/index.html');
+    $readme = (string) file_get_contents($root.'/README.md');
+
+    expect($page)->toContain('<a class="choice__name" href="https://peregrine.apps.wayne.edu/">PEREGRINE</a>');
+    expect($page)->toContain('<a class="bench-card__link" href="https://peregrine.apps.wayne.edu/">PEREGRINE</a>');
+    expect($readme)->toContain('- PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt');
+    expect($readme)->toContain('<a href="https://git.wayne.edu/enterprise-apps/peregrine" title="PEREGRINE"><img src="docs/readme/cast/peregrine.png"');
+    expect((string) file_get_contents($root.'/docs/guides/whats-welded-in.md'))->toContain('(https://peregrine.apps.wayne.edu/llms.txt)');
+    foreach (['site/index.html', 'README.md', 'docs/guides/whats-welded-in.md'] as $file) {
+        expect((string) file_get_contents($root.'/'.$file))->not->toContain('no release', $file.' still says a part has no release');
     }
 });
 

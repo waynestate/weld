@@ -44,15 +44,12 @@ declare(strict_types=1);
  * The "pins them at" sentence on the Preflight card is never touched: it
  * names the release WELD pins, not the latest tag.
  *
- * PEREGRINE is deliberately absent from CAST_PARTS. It is in development,
- * private and has no release, and this file is public: until it releases, the
- * public pages may carry its name and one line about it, never its
- * repository address, which an entry here would spell out. Its weld log row is
- * "Tacked", and its release cell (joint__rel--none) is not the plain
- * joint__rel this tool reads, so a run passes the row by even when handed a
- * PEREGRINE tag. When it releases and goes public, make its row an ordinary
- * one (release, stamp, Site and Docs links) and add it here.
- * tests/Unit/CastVersionsTest.php holds both halves of that.
+ * PEREGRINE joined CAST_PARTS when it released (0.1.0). Its repository is
+ * private, so the SSH remote below needs a key with access to it; without one
+ * the run warns and keeps its label, like any unreachable part. It has a weld
+ * log row but no cast card and no place in the README list, so a run rewrites
+ * the row only. A part still in development gets a "Tacked" row whose release
+ * cell (joint__rel--none) this tool passes by, and no entry here.
  *
  * Exit codes: 0 current or rewritten, 1 stale labels or stamps (--check),
  * 2 usage error. Plain PHP 8.3, no Composer packages, so it runs on Windows,
@@ -75,6 +72,7 @@ const CAST_PARTS = [
     'Rollcall' => 'rollcall',
     'Drawbridge' => 'drawbridge',
     'ADVISOR' => 'advisor',
+    'PEREGRINE' => 'peregrine',
 ];
 
 const CAST_REMOTE_BASE = 'git@git.wayne.edu:enterprise-apps/';

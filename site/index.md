@@ -93,8 +93,8 @@ Most Wayne State apps are older than this stack. Some are raw PHP, some are Lara
   [ADVISOR](https://advisor.apps.wayne.edu/)
   An MCP server your agent can ask about the stack. It answers from CREED's policy file, not from what the model remembers.
 - I need accessible PDFs from Markdown
-  PEREGRINE in development
-  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Nothing to install yet; it stays inside Wayne State while it is built.
+  [PEREGRINE](https://peregrine.apps.wayne.edu/)
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst: the Wayne State lockup on the cover, contents, numbered headings and page X of Y. Its code stays inside Wayne State.
 
 ### How the four check projects fit together
 
@@ -128,7 +128,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### CREED
    The standard
    61 numbered practices and `policy.json`, the support dates PROCTOR, Rollcall and ADVISOR read. Policy refreshed 2026-11-10, now with the Composer release cooldown.
-   Release 0.1.14
+   Release 0.1.15
    Inspection: In use
    [Site of CREED](https://creed.apps.wayne.edu/) [Docs for CREED](https://creed.apps.wayne.edu/docs/)
 3. Joint 02
@@ -170,14 +170,14 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Sourdough
    The starter
    Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.
-   Release 1.1.2
+   Release 1.2.2
    Inspection: Stable
    [Site of Sourdough](https://sourdough.apps.wayne.edu/) [Docs for Sourdough](https://sourdough.apps.wayne.edu/docs/)
 9. Joint 08
    ### Squire
    The deploy kit
    Citadel's build, release and health-check scripts from templates, `squire doctor`, and one portable image for other hosts. Local runs on Citadel's image move to Parity, next joint down.
-   Release 0.13.1
+   Release 0.13.3
    Inspection: In use
    [Site of Squire](https://squire.apps.wayne.edu/) [Docs for Squire](https://squire.apps.wayne.edu/docs/)
 10. Joint 09
@@ -225,12 +225,12 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
 16. Joint 15
     ### PEREGRINE
     The press
-    Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. In development, and internal for now.
-    Release: none yet
-    Inspection: Tacked
-    No site yet
+    Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Its code stays inside Wayne State for now.
+    Release 0.1.0
+    Inspection: Pilot
+    [Site of PEREGRINE](https://peregrine.apps.wayne.edu/) [Docs for PEREGRINE](https://peregrine.apps.wayne.edu/docs/)
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Tacked: held in place and still being welded, so no release yet. Each release is the latest tag on that project's main branch, checked on December 9, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 10, 2026.
 
 ## The journey
 
@@ -247,7 +247,7 @@ Up close
 
 ## The cast
 
-The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that stay inside Wayne State for now: two built, one still in development.
+The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that are built but stay inside Wayne State for now.
 
 ![WayneUI logo: a rounded frame around a solid shape, with a gold tab on the lower edge](https://weld.apps.wayne.edu/assets/marks/wayneui.svg)
 
@@ -270,7 +270,7 @@ $
 
 ### [CREED](https://creed.apps.wayne.edu/)
 
-0.1.14 Volume | Eleven
+0.1.15 Volume | Eleven
 
 The written standards, plus `policy.json` with the support dates for PHP, Laravel, Node, MySQL, Vue and Inertia. PROCTOR, Rollcall and ADVISOR all read it.
 
@@ -417,7 +417,7 @@ $
 
 ### [Squire](https://squire.apps.wayne.edu/)
 
-0.13.1 Armor | Carried
+0.13.3 Armor | Carried
 
 The deploy kit for Citadel: `build.sh`, a release script and a health check, plus one portable image for other hosts. This page deploys with it too.
 
@@ -467,7 +467,7 @@ $
 
 ### [Sourdough](https://sourdough.apps.wayne.edu/)
 
-1.1.2 Rise | Daily
+1.2.2 Rise | Daily
 
 `sourdough new` makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run `sourdough adopt` on an app it did not make so `sourdough feed` keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.
 
@@ -479,15 +479,15 @@ Next steps:
 $
 ```
 
-### Internal for now: two off the line, one still on the bench
+### Internal for now: three off the line
 
 - TELLER 0.1.0, internal
   Read-only Banner and Oracle data for your app, through named queries and an allow-list. A teller who will read you your balance all day and never once opens the vault.
 - Rolodex 0.1.0, internal
   People lookup with typed person data, so nobody has to flip through cards by hand. Privacy rules keep confidential people hidden, from raw PHP, Laravel, a JSON endpoint or Vue.
 - ![PEREGRINE logo: a green P with a falcon's head in its counter](https://weld.apps.wayne.edu/assets/marks/peregrine.png)
-  PEREGRINE in development
-  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, still in the nest.
+  [PEREGRINE](https://peregrine.apps.wayne.edu/) 0.1.0, internal
+  Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, out of the nest.
 
 ## Pick your path
 

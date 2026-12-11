@@ -390,7 +390,7 @@ it('leaves a 0.x row alone: In use stays In use and Pilot stays Pilot', function
         // The run must have processed the staged row, not skipped it.
         expect(castVerLogRows($html)['Parity'])->toBe($tags['Parity'], 'the run left the staged Parity label alone');
         $stamps = castVerLogStamps($html);
-        expect($stamps['CREED'])->toBe($inUse, 'CREED 0.1.15 lost its In use stamp');
+        expect($stamps['CREED'])->toBe($inUse, 'CREED 0.1.16 lost its In use stamp');
         expect($stamps['Pinstripe'])->toBe($inUse);
         expect($stamps['Parity'])->toBe($pilot, 'Parity 0.2.1 lost its Pilot stamp');
         expect($stamps['Drawbridge'])->toBe($pilot);
@@ -460,29 +460,26 @@ it('lists a stale stamp and the stale fine-print date from --check', function ()
     }
 });
 
-it('leaves PEREGRINE out of its parts list on purpose, and says why', function (): void {
+it('names PEREGRINE in its parts list now that it has released', function (): void {
     $source = (string) file_get_contents(castVerRoot().'/bin/cast-versions.php');
 
-    // An entry would spell out the repository address of a part that is
-    // private until it releases (the public pages carry its name only).
     expect(preg_match('#const CAST_PARTS = \[(.*?)\];#s', $source, $parts))->toBe(1, 'CAST_PARTS is gone');
-    expect(stripos($parts[1], 'peregrine'))->toBeFalse('CAST_PARTS names PEREGRINE before it releases');
-    expect($source)->toContain('PEREGRINE is deliberately absent from CAST_PARTS.');
+    expect($parts[1])->toContain("'PEREGRINE' => 'peregrine'");
 });
 
-it('passes the tacked PEREGRINE row by, even when handed a PEREGRINE tag', function (): void {
+it('rewrites the PEREGRINE weld log row from its tag, though it has no cast card', function (): void {
     $dir = castVerStage();
+    [, $nextIso] = castVerNextCheckedDate();
     $tagsFile = $dir.'/peregrine-tags.json';
-    file_put_contents($tagsFile, json_encode(['PEREGRINE' => '0.1.0']));
+    file_put_contents($tagsFile, json_encode(['PEREGRINE' => '0.2.0']));
 
     try {
-        [$code, $output] = castVerRun($dir, [], $tagsFile);
+        [$code, $output] = castVerRun($dir, ['--today', $nextIso], $tagsFile);
         expect($code)->toBe(0, $output);
-        expect($output)->toContain('nothing to update');
-        expect(file_get_contents($dir.'/index.html'))->toBe((string) file_get_contents(castVerRoot().'/site/index.html'));
-        expect(file_get_contents($dir.'/README.md'))->toBe((string) file_get_contents(castVerRoot().'/README.md'));
+        expect($output)->toContain('PEREGRINE: ');
+        expect(castVerLogRows((string) file_get_contents($dir.'/index.html'))['PEREGRINE'] ?? null)->toBe('0.2.0', $output);
 
-        [$code, $output] = castVerRun($dir, ['--check'], $tagsFile);
+        [$code, $output] = castVerRun($dir, ['--check', '--today', $nextIso], $tagsFile);
         expect($code)->toBe(0, $output);
     } finally {
         castVerRemoveDir($dir);

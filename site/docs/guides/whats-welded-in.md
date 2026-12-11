@@ -31,15 +31,14 @@ One request, six stops, one seam. The bead runs the length of it; with reduced m
 
 ## Adjacent parts [#](https://weld.apps.wayne.edu/docs/guides/whats-welded-in.html#adjacent-parts)
 
-Five more parts of the stack sit beside WELD. WELD installs none of them: each is its own program or package, and an app reaches for one at a moment of its own.
+Six more parts of the stack sit beside WELD. WELD installs none of them: each is its own program or package, and an app reaches for one at a moment of its own.
 
 - **Parity** runs Citadel on your own computer: Citadel's PHP image, its proxy and MySQL 5.6, one program for Windows, macOS and Linux. An app reaches for it when "it works here" has to mean "it works on Citadel" before the deploy ([agent docs](https://parity.apps.wayne.edu/llms.txt)).
 - **Sourdough** is the starter that bakes a Wayne State app with the stack already wired in, in every shape; WELD is its Inertia shape, already built. An app reaches for it at birth, and a legacy app points at `sourdough adopt` rather than a hand-copied template ([agent docs](https://sourdough.apps.wayne.edu/llms.txt)).
 - **Booster** upgrades an app's PHP or Laravel version, one hop at a time: Rector rewrites the code, it raises the constraints in `composer.json`, and the app's tests must pass on the target PHP before the next hop. It edits the working copy and never commits. An app reaches for it when CREED's policy leaves its PHP or Laravel behind ([agent docs](https://booster.apps.wayne.edu/llms.txt)).
 - **Rollcall** is the fleet scanner: for each app it records the PHP image, the lowest PHP its `composer.json` allows, the Laravel version, the auth package and the PROCTOR result, looks each version up by date in CREED's `policy.json`, and keeps one snapshot per scan. It enforces nothing. An app reaches for it to see where the fleet stands and how close each app is to end of life ([agent docs](https://rollcall.apps.wayne.edu/llms.txt)).
 - **Drawbridge** is the sign-in gateway for apps on Citadel: Apache with mod_auth_openidc, one OpenID Connect client for Microsoft Entra ID. It checks the visitor has a session, drops any identity header the visitor sent, and passes the app a short-lived signed assertion that SESAME's `gateway` driver verifies. It is not live yet. An app reaches for it when it wants Entra ID sign-in through the platform's front door instead of its own CAS setup ([agent docs](https://drawbridge.apps.wayne.edu/llms.txt)).
-
-One more is in development: **PEREGRINE** turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. It has no release and no public docs yet, so there is nothing for an app to reach for today.
+- **PEREGRINE** turns plain Markdown, one file or a whole folder, into a branded, accessible PDF (PDF/UA-1), set with Typst: the Wayne State lockup on the cover, contents, numbered headings, citations and page X of Y. Its code stays inside Wayne State for now. An app or a team reaches for it when a report, a handbook or a policy has to leave as a PDF that every reader can read ([agent docs](https://peregrine.apps.wayne.edu/llms.txt)).
 
 ## What is on the bench today [#](https://weld.apps.wayne.edu/docs/guides/whats-welded-in.html#what-is-on-the-bench-today)
 

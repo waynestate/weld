@@ -226,12 +226,11 @@ parity test</code></pre>
           <p class="choice__pick"><img src="assets/marks/advisor.png" width="40" height="40" alt=""> <a class="choice__name" href="https://advisor.apps.wayne.edu/">ADVISOR</a></p>
           <p class="choice__line">An MCP server your agent can ask about the stack. It answers from CREED's policy file, not from what the model remembers.</p>
         </li>
-        <!-- Not a pick yet: PEREGRINE is in development and internal, so it gets
-             no link and no install line, only its name and what it will do. -->
-        <li class="choice choice--wide choice--soon">
+        <!-- The newest part closes the list, as wide as the new app that opens it. -->
+        <li class="choice choice--wide">
           <p class="choice__if">I need accessible PDFs from Markdown</p>
-          <p class="choice__pick"><img src="assets/marks/peregrine.png" width="40" height="40" alt=""> <span class="choice__name">PEREGRINE</span> <span class="chip chip--next">in development</span></p>
-          <p class="choice__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Nothing to install yet; it stays inside Wayne State while it is built.</p>
+          <p class="choice__pick"><img src="assets/marks/peregrine.png" width="40" height="40" alt=""> <a class="choice__name" href="https://peregrine.apps.wayne.edu/">PEREGRINE</a></p>
+          <p class="choice__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst: the Wayne State lockup on the cover, contents, numbered headings and page X of Y. Its code stays inside Wayne State.</p>
         </li>
       </ul>
 
@@ -325,7 +324,7 @@ parity test</code></pre>
             </div>
             <p class="joint__state">61 numbered practices and <code>policy.json</code>, the support dates PROCTOR, Rollcall and ADVISOR read. Policy refreshed 2026-11-10, now with the Composer release cooldown.</p>
             <div class="joint__meta">
-              <p class="joint__rel"><span class="wsu-sr-only">Release </span>0.1.14</p>
+              <p class="joint__rel"><span class="wsu-sr-only">Release </span>0.1.15</p>
               <p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>
               <p class="joint__links"><a href="https://creed.apps.wayne.edu/">Site<span class="wsu-sr-only"> of CREED</span></a> <a href="https://creed.apps.wayne.edu/docs/">Docs<span class="wsu-sr-only"> for CREED</span></a></p>
             </div>
@@ -409,7 +408,7 @@ parity test</code></pre>
             </div>
             <p class="joint__state">Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.</p>
             <div class="joint__meta">
-              <p class="joint__rel"><span class="wsu-sr-only">Release </span>1.1.2</p>
+              <p class="joint__rel"><span class="wsu-sr-only">Release </span>1.2.2</p>
               <p class="joint__stamp joint__stamp--stable"><span class="wsu-sr-only">Inspection: </span>Stable</p>
               <p class="joint__links"><a href="https://sourdough.apps.wayne.edu/">Site<span class="wsu-sr-only"> of Sourdough</span></a> <a href="https://sourdough.apps.wayne.edu/docs/">Docs<span class="wsu-sr-only"> for Sourdough</span></a></p>
             </div>
@@ -423,7 +422,7 @@ parity test</code></pre>
             </div>
             <p class="joint__state">Citadel's build, release and health-check scripts from templates, <code>squire doctor</code>, and one portable image for other hosts. Local runs on Citadel's image move to Parity, next joint down.</p>
             <div class="joint__meta">
-              <p class="joint__rel"><span class="wsu-sr-only">Release </span>0.13.1</p>
+              <p class="joint__rel"><span class="wsu-sr-only">Release </span>0.13.3</p>
               <p class="joint__stamp"><span class="wsu-sr-only">Inspection: </span>In use</p>
               <p class="joint__links"><a href="https://squire.apps.wayne.edu/">Site<span class="wsu-sr-only"> of Squire</span></a> <a href="https://squire.apps.wayne.edu/docs/">Docs<span class="wsu-sr-only"> for Squire</span></a></p>
             </div>
@@ -512,29 +511,24 @@ parity test</code></pre>
               <p class="joint__links"><a href="docs/index.html">Docs<span class="wsu-sr-only"> for WELD</span></a> <a href="docs/changelog.html">Changes<span class="wsu-sr-only"> in WELD</span></a></p>
             </div>
           </li>
-          <!-- The next joint on the seam: tacked in place, not yet welded. It has
-               no release, site or docs, so the row carries a name, a role and one
-               line, and nothing to click. Its release cell is deliberately not a
-               plain joint__rel, so bin/cast-versions.php and the release tests
-               pass it by until it ships; then it becomes an ordinary row. -->
-          <li class="joint joint--tacked" style="--i:15">
+          <li class="joint" style="--i:15">
             <span class="joint__no"><span class="wsu-sr-only">Joint </span>15</span>
             <img class="joint__mark" src="assets/marks/peregrine.png" width="40" height="40" alt="">
             <div class="joint__part">
               <h3 class="joint__name">PEREGRINE</h3>
               <p class="joint__role">The press</p>
             </div>
-            <p class="joint__state">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. In development, and internal for now.</p>
+            <p class="joint__state">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Its code stays inside Wayne State for now.</p>
             <div class="joint__meta">
-              <p class="joint__rel joint__rel--none"><span class="wsu-sr-only">Release: </span>none yet</p>
-              <p class="joint__stamp joint__stamp--tacked"><span class="wsu-sr-only">Inspection: </span>Tacked</p>
-              <p class="joint__links joint__links--none">No site yet</p>
+              <p class="joint__rel"><span class="wsu-sr-only">Release </span>0.1.0</p>
+              <p class="joint__stamp joint__stamp--pilot"><span class="wsu-sr-only">Inspection: </span>Pilot</p>
+              <p class="joint__links"><a href="https://peregrine.apps.wayne.edu/">Site<span class="wsu-sr-only"> of PEREGRINE</span></a> <a href="https://peregrine.apps.wayne.edu/docs/">Docs<span class="wsu-sr-only"> for PEREGRINE</span></a></p>
             </div>
           </li>
         </ol>
       </div>
 
-      <p class="log__fine">Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Tacked: held in place and still being welded, so no release yet. Each release is the latest tag on that project's main branch, checked on December 9, 2026.</p>
+      <p class="log__fine">Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 10, 2026.</p>
     </div>
   </section>
 
@@ -592,7 +586,7 @@ parity test</code></pre>
       <div class="section__head section__head--main">
         <p class="eyebrow">Up close</p>
         <h2 id="cast-title">The cast</h2>
-        <p>The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that stay inside Wayne State for now: two built, one still in development.</p>
+        <p>The same projects with a bit more detail. The first seven are part of WELD. The next six work around your app: upgrades, the fleet scan and the MCP server, then the three that deal with Citadel: deploys, Citadel on your own computer and the sign-in gateway. After those come Sourdough and three parts that are built but stay inside Wayne State for now.</p>
       </div>
 
       <div class="cast">
@@ -623,7 +617,7 @@ parity test</code></pre>
             <img class="cast-card__mark" src="assets/marks/creed.png" width="56" height="56" alt="CREED logo: a stone arch with a gold keystone">
             <h3 class="cast-card__name"><a class="cast-card__link" href="https://creed.apps.wayne.edu/">CREED</a></h3>
             <p class="cast-card__chips">
-              <span class="chip chip--version">0.1.14</span>
+              <span class="chip chip--version">0.1.15</span>
               <span class="chip chip--joke">Volume | Eleven</span>
             </p>
             <p class="cast-card__line">The written standards, plus <code>policy.json</code> with the support dates for PHP, Laravel, Node, MySQL, Vue and Inertia. PROCTOR, Rollcall and ADVISOR all read it.</p>
@@ -806,7 +800,7 @@ parity test</code></pre>
             <img class="cast-card__mark" src="assets/marks/squire.png" width="56" height="56" alt="Squire logo: a satchel with a gold buckle">
             <h3 class="cast-card__name"><a class="cast-card__link" href="https://squire.apps.wayne.edu/">Squire</a></h3>
             <p class="cast-card__chips">
-              <span class="chip chip--version">0.13.1</span>
+              <span class="chip chip--version">0.13.3</span>
               <span class="chip chip--joke">Armor | Carried</span>
             </p>
             <p class="cast-card__line">The deploy kit for Citadel: <code>build.sh</code>, a release script and a health check, plus one portable image for other hosts. This page deploys with it too.</p>
@@ -870,7 +864,7 @@ parity test</code></pre>
             <img class="cast-card__mark" src="assets/marks/sourdough.png" width="56" height="56" alt="Sourdough logo: a starter jar with a gold band">
             <h3 class="cast-card__name"><a class="cast-card__link" href="https://sourdough.apps.wayne.edu/">Sourdough</a></h3>
             <p class="cast-card__chips">
-              <span class="chip chip--version">1.1.2</span>
+              <span class="chip chip--version">1.2.2</span>
               <span class="chip chip--joke">Rise | Daily</span>
             </p>
             <p class="cast-card__line"><code>sourdough new</code> makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run <code>sourdough adopt</code> on an app it did not make so <code>sourdough feed</code> keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.</p>
@@ -887,12 +881,12 @@ parity test</code></pre>
 
       </div>
 
-      <!-- Internal for now: no public site or docs, so each card is a name, a
-           status and one line with no link. TELLER and Rolodex are built and
-           released, and an empty mould still holds the place of their marks
-           (marks are never drawn here; they arrive from the brand pipeline).
-           PEREGRINE has its mark but no release yet: it is still on the bench. -->
-      <h3 class="bench__title">Internal for now: two off the line, one still on the bench</h3>
+      <!-- Internal for now: the code stays inside Wayne State, so each card is
+           a name, a status and one line. TELLER and Rolodex have no public site
+           yet, and an empty mould still holds the place of their marks (marks
+           are never drawn here; they arrive from the brand pipeline). PEREGRINE
+           has its mark and a public site, so its name links there. -->
+      <h3 class="bench__title">Internal for now: three off the line</h3>
       <ul class="bench">
         <li class="bench-card">
           <span class="bench-card__mark bench-card__mark--mould" aria-hidden="true"></span>
@@ -911,8 +905,8 @@ parity test</code></pre>
         <li class="bench-card">
           <img class="bench-card__mark" src="assets/marks/peregrine.png" width="48" height="48" alt="PEREGRINE logo: a green P with a falcon's head in its counter">
           <div>
-            <p class="bench-card__name">PEREGRINE <span class="chip chip--next">in development</span></p>
-            <p class="bench-card__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, still in the nest.</p>
+            <p class="bench-card__name"><a class="bench-card__link" href="https://peregrine.apps.wayne.edu/">PEREGRINE</a> <span class="chip chip--next">0.1.0, internal</span></p>
+            <p class="bench-card__line">Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, out of the nest.</p>
           </div>
         </li>
       </ul>

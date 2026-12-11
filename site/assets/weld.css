@@ -890,6 +890,19 @@ body {
   color: var(--weld-cream);
 }
 
+/* PEREGRINE's name links to its public site; the card keeps its quiet look. */
+.bench-card__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 204, 51, 0.6);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.bench-card__link:hover {
+  color: var(--weld-gold);
+}
+
 .chip--next {
   font-family: var(--wsu-font-family-mono);
   font-size: 0.6875rem;
@@ -1139,9 +1152,9 @@ body {
    rather than as more cast cards. */
 .choices {
   display: grid;
-  /* Nine situations between two wide ones (the new app on top, the part
-     still being built at the bottom): three by three on a desk, two across
-     on a tablet, one on a phone. */
+  /* Nine situations between two wide ones (the new app on top, the newest
+     part at the bottom): three by three on a desk, two across on a tablet,
+     one on a phone. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 0;
@@ -1165,18 +1178,6 @@ body {
   border-color: rgba(255, 204, 51, 0.55);
 }
 
-/* A part that is still being built closes the list: the same width as the
-   opening card, so the three-by-three block stays whole, on a dashed rule
-   and with no link, because there is nothing to pick yet. */
-.choice--soon {
-  border-style: dashed;
-  border-color: var(--weld-cream-40);
-  background-color: transparent;
-}
-
-.choice__pick .chip--next {
-  align-self: center;
-}
 
 .choice__if {
   margin: 0;
