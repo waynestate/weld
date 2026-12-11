@@ -63,7 +63,7 @@
     try {
       var v = window.localStorage.getItem(KEY);
       return SYSTEMS.indexOf(v) !== -1 ? v : "";
-    } catch (e) {
+    } catch {
       return "";
     }
   }
@@ -97,7 +97,7 @@
       });
     }
     if (announce) {
-      try { window.localStorage.setItem(KEY, os); } catch (e) { /* private mode: the choice lasts this visit */ }
+      try { window.localStorage.setItem(KEY, os); } catch { /* private mode: the choice lasts this visit */ }
     }
   }
 
@@ -156,8 +156,8 @@
       area.style.opacity = "0";
       document.body.appendChild(area);
       area.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      var ok;
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
       area.remove();
       if (ok) { resolve(); } else { reject(new Error("copy refused")); }
     });
@@ -216,7 +216,7 @@
     /* A deep link lands mid-page: everything above it is already welded. */
     if (location.hash) {
       var target = null;
-      try { target = document.querySelector(location.hash); } catch (e) { target = null; }
+      try { target = document.querySelector(location.hash); } catch { target = null; }
       Array.prototype.some.call(trips, function (t) {
         t.classList.add("is-laid");
         return t === target;
