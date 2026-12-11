@@ -1093,7 +1093,7 @@ body {
 }
 
 /* Under 600px the header takes two rows, as on the front page: the helmet,
-   WELD and the chip on top, the four doors across underneath as 44px tall tap
+   WELD and the chip on top, the doors across underneath as 44px tall tap
    targets. */
 @media (max-width: 599px) {
   .site-header__row {
@@ -1115,6 +1115,18 @@ body {
 
   .site-nav a {
     min-height: 44px;
+  }
+}
+
+/* Five doors with Start here need about 365px on one line, so on the
+   narrowest phones they sit in two rows of three, edge to edge. */
+@media (max-width: 420px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    row-gap: 0;
   }
 }
 

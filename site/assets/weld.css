@@ -1656,9 +1656,9 @@ a.choice__name:hover {
 
 /* Under 600px the nav links grow to 44px tall tap targets, and the header
    takes two rows: the helmet, WELD and the chip on top (never squeezed, so
-   the chip cannot ride over the name), the five doors across underneath.
-   Five doors fit on one line at 320px only with half the gap, so the gap
-   shrinks there (space-between still spreads them on wider phones). */
+   the chip cannot ride over the name), the six doors across underneath.
+   On the narrowest phones six doors do not fit on one line, so they sit in
+   two rows of three (see the 440px rule below). */
 @media (max-width: 599px) {
   .site-header .wsu-container {
     flex-wrap: wrap;
@@ -1683,6 +1683,18 @@ a.choice__name:hover {
 
   .site-nav a {
     min-height: 44px;
+  }
+}
+
+/* Six doors (Start here joined the menu) need about 390px on one line, so on
+   the narrowest phones they sit in two rows of three, edge to edge. */
+@media (max-width: 440px) {
+  .site-nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    column-gap: 0.5rem;
+    row-gap: 0;
   }
 }
 
