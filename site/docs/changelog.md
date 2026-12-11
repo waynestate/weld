@@ -12,6 +12,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Site: the cast catches up with the latest tags (`composer cast` from a fresh `git ls-remote`, checked 2026-12-10): CREED 0.1.15, Sourdough 1.2.2 and Squire 0.13.3 in the weld log, on the cast cards and in the README list.
 - Site: PEREGRINE is out (0.1.0) and welded in. Its README cast tile links to its repository on git.wayne.edu (it was a bare image, so it could not be clicked), and the README lists its agent docs. On the front page the chooser's last card picks it with a link to peregrine.apps.wayne.edu (no more dashed "in development" card), its weld log row is an ordinary one (0.1.0, Pilot, Site and Docs) in place of "Tacked", and its bench card links its site with a "0.1.0, internal" chip. "What is welded in" lists it among the parts beside WELD. `bin/cast-versions.php` now reads its tag like every other part's.
 - Changed: PEREGRINE's cast mark is now the rounded tile rendered from its traced app icon (`site/assets/marks/peregrine.png`, and the README cast tile where there is one), so it sits in the cast like its neighbors instead of as a square. Same falcon, better posture.
