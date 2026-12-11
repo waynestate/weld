@@ -34,7 +34,7 @@ weld-site's `start-here` job reads every command block on the page and runs the 
 | `data-ci="file"` | write the block's text to `data-ci-file` |
 | `data-ci="hold"` | not run in CI; `data-ci-why` says why (a container engine, a person's own sign-in, another system) |
 
-The system is the nearest `data-os` (`windows`, `macos`, `linux`, or several, space separated); a block with none is for every system. A journey's `data-ci-cd` is where CI starts it, and `data-ci-needs` names a git.wayne.edu repository CI must be able to read for that journey to run (it is held, loudly, when it cannot). A `pre` without `data-ci` fails the job, so a new command cannot slip in unchecked.
+The system is the nearest `data-os` (`windows`, `macos`, `linux`, or several, space separated); a block with none is for every system. A journey's `data-ci-cd` is where CI starts it, and `data-ci-needs` names a git.wayne.edu repository CI must be able to read for that journey to run (it is held, loudly, when it cannot). Journeys 2 and 3 need Playbook, because an app's `composer install` clones it; journey 4 needs PEREGRINE. CI reads them with its job token, so each of those projects lists weld-site in its job token allowlist (Settings, CI/CD, Job token permissions). A `pre` without `data-ci` fails the job, so a new command cannot slip in unchecked.
 
 The job lives in weld-site (its start-here script and pipeline), because weld-site is what serves the page. WELD's own checks cover the page as a page: the accessibility gate (light and dark, 320 and 1280 px) and the agent-ready Markdown twin.
 

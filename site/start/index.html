@@ -39,7 +39,8 @@
     data-ci="hold"   not run in CI; data-ci-why says why, and the clean-room walks run it instead
   The operating system is the nearest data-os (windows, macos, linux; none means every system). A journey's
   data-ci-cd is where CI starts it, under the job's home folder. A journey's data-ci-needs is a git.wayne.edu
-  repository that CI must be able to read for its commands to run; without it, the journey is held, loudly.
+  repository that CI must be able to read for its commands to run (an app's composer install clones Playbook);
+  without it, the journey is held, loudly.
   Change a command here and CI runs the new one; add one without data-ci and CI fails.
 -->
 
@@ -203,7 +204,7 @@ systemctl --user enable --now podman.socket</code></pre>
           <p>Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.</p>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>git config --global credential.helper 'cache --timeout=28800'
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own sign-in; CI asks the same question of its job token before journeys 2 and 3 (data-ci-needs)"><code>git config --global credential.helper 'cache --timeout=28800'
 git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
           </div>
           <div class="cmd" data-os="windows macos">
@@ -255,7 +256,7 @@ parity version</code></pre>
   </section>
 
   <!-- ============================================================ journey 2 -->
-  <section class="trip" id="first-app" aria-labelledby="first-app-title" data-ci-cd=".">
+  <section class="trip" id="first-app" aria-labelledby="first-app-title" data-ci-cd="." data-ci-needs="https://git.wayne.edu/enterprise-apps/playbook.git">
     <div class="wsu-container trip__grid">
       <div class="trip__body">
       <header class="trip__head">
@@ -322,7 +323,7 @@ parity down</code></pre>
   <!-- ============================================================ journey 3 -->
   <!-- CI has no old app of yours, so it runs this journey in the app journey 2 baked:
        a fresh app still gets a plan (its PHP floor is 8.3, and the policy reaches 8.5). -->
-  <section class="trip" id="upgrade" aria-labelledby="upgrade-title" data-ci-cd="my-app">
+  <section class="trip" id="upgrade" aria-labelledby="upgrade-title" data-ci-cd="my-app" data-ci-needs="https://git.wayne.edu/enterprise-apps/playbook.git">
     <div class="wsu-container trip__grid">
       <div class="trip__body">
       <header class="trip__head">
