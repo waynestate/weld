@@ -192,7 +192,13 @@ brew install --cask podman-desktop</code></pre>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux: Debian 13, Ubuntu 24.04 or newer</b></p>
 <pre class="cmd__code language-bash" data-ci="run"><code>sudo apt-get update
-sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl composer git unzip curl xz-utils</code></pre>
+sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git unzip curl xz-utils</code></pre>
+            <p class="cmd__note">Composer comes from getcomposer.org, not apt: the distributions ship an older Composer than the stack's checks accept (2.11 or newer). The checksum line must say <code>OK</code>.</p>
+<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar
+curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
+sha256sum -c composer.phar.sha256sum
+sudo install -m 755 composer.phar /usr/local/bin/composer
+rm composer.phar composer.phar.sha256sum</code></pre>
 <pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>sudo apt-get install -y podman docker-compose-v2
 systemctl --user enable --now podman.socket</code></pre>
             <p class="cmd__note">Older releases ship a PHP older than 8.3; Fedora and RHEL use <code>dnf</code> with the same package names.</p>

@@ -59,7 +59,17 @@ brew install --cask podman-desktop
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl composer git unzip curl xz-utils
+sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git unzip curl xz-utils
+```
+
+Composer comes from getcomposer.org, not apt: the distributions ship an older Composer than the stack's checks accept (2.11 or newer). The checksum line must say `OK`.
+
+```bash
+curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar
+curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
+sha256sum -c composer.phar.sha256sum
+sudo install -m 755 composer.phar /usr/local/bin/composer
+rm composer.phar composer.phar.sha256sum
 ```
 
 ```bash
