@@ -84,7 +84,7 @@ npm ci
 ```
 
 `create-project` installs the newest tagged release, and `main` can be ahead of it (the [CHANGELOG](https://github.com/waynestate/weld/blob/HEAD/CHANGELOG.md)
-lists what is unreleased). The newest tag is 0.4.0; 0.1.3 (2026-11-06) was the first where WayneUI draws the app.
+lists what is unreleased). The newest tag is 0.5.0; 0.1.3 (2026-11-06) was the first where WayneUI draws the app.
 Clone when you want `main`.
 
 Or clone it, if you want the history too, and it is yours to rename:
@@ -707,7 +707,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     ### WELD
     All of the above
     You are here: Laravel 13 with Inertia 3 and Vue, every joint above already made. Clone it and rename it.
-    Release 0.4.0
+    Release 0.5.0
     Inspection: In use
     [Docs for WELD](https://weld.apps.wayne.edu/docs/index.html) [Changes in WELD](https://weld.apps.wayne.edu/docs/changelog.html)
 16. Joint 15
@@ -1100,6 +1100,8 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+### 0.5.0 (2026-12-11) [#](https://weld.apps.wayne.edu/docs/changelog.html#0-5-0-2026-12-11)
+
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Docs: the README ("Run it locally"), the Quick start and Install each say once, where the engine is first named, that Parity works with Docker or Podman: the commands keep saying `docker compose`, and with Podman the same command runs as `podman compose` (or through Podman Desktop's Docker compatibility, which makes `docker` work). Content only.
 - Docs: the Parity install in the README and the Quick start downloads the installer, reads it, and runs it, instead of piping it to the shell. Content only.
@@ -1481,7 +1483,7 @@ Green means all of those pass; on GitLab the regen gate blocks on new drift, and
 
 ### Releasing [#](https://weld.apps.wayne.edu/docs/contributing.html#releasing)
 
-WELD is tagged (0.1.0 through 0.4.0 so far). To cut the next release:
+WELD is tagged (0.1.0 through 0.5.0 so far). To cut the next release:
 
 1. Move the lines under `## Unreleased` in `CHANGELOG.md` to a new `## X.Y.Z (YYYY-MM-DD)` heading.
 2. All the checks above green locally, then both pipelines green for that commit.
@@ -3355,7 +3357,7 @@ The CHANGELOG lists notable changes to WELD, newest first. Pending work sits und
 
 ### What a release does [#](https://weld.apps.wayne.edu/docs/upgrading.html#what-a-release-does)
 
-WELD is tagged (0.1.0 through 0.4.0 so far). A release:
+WELD is tagged (0.1.0 through 0.5.0 so far). A release:
 
 1. Moves the lines under `## Unreleased` in `CHANGELOG.md` to a new `## X.Y.Z (YYYY-MM-DD)` heading.
 2. Needs all the checks green locally, then both pipelines green for that commit.

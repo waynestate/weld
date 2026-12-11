@@ -4,6 +4,8 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+## 0.5.0 (2026-12-11)
+
 - Site: `assets/stack-env.js` knows PEREGRINE, so a pre-production page links PEREGRINE's pre-production site and a dev page links its local `site/` folder. Until now the falcon flew every preview straight to production.
 - Docs: the README ("Run it locally"), the Quick start and Install each say once, where the engine is first named, that Parity works with Docker or Podman: the commands keep saying `docker compose`, and with Podman the same command runs as `podman compose` (or through Podman Desktop's Docker compatibility, which makes `docker` work). Content only.
 - Docs: the Parity install in the README and the Quick start downloads the installer, reads it, and runs it, instead of piping it to the shell. Content only.
