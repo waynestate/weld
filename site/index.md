@@ -142,8 +142,8 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Pinstripe
    The code style
    Presets for Pint, PHPStan with Larastan, Rector, ESLint and Prettier; 0.3.0 bans SQL joined from strings. On Packagist and npm; WELD wears both halves.
-   Release 0.4.0
-   Inspection: In use
+   Release 1.0.0
+   Inspection: Stable
    [Site of Pinstripe](https://pinstripe.apps.wayne.edu/) [Docs for Pinstripe](https://pinstripe.apps.wayne.edu/docs/)
 5. Joint 04
    ### Preflight
@@ -170,7 +170,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Sourdough
    The starter
    Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.
-   Release 1.2.2
+   Release 1.2.3
    Inspection: Stable
    [Site of Sourdough](https://sourdough.apps.wayne.edu/) [Docs for Sourdough](https://sourdough.apps.wayne.edu/docs/)
 9. Joint 08
@@ -226,11 +226,11 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     ### PEREGRINE
     The press
     Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Its code stays inside Wayne State for now.
-    Release 0.1.0
+    Release 0.1.2
     Inspection: Pilot
     [Site of PEREGRINE](https://peregrine.apps.wayne.edu/) [Docs for PEREGRINE](https://peregrine.apps.wayne.edu/docs/)
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 10, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 11, 2026.
 
 ## The journey
 
@@ -352,7 +352,7 @@ $
 
 ### [Pinstripe](https://pinstripe.apps.wayne.edu/)
 
-0.4.0 Creases | Sharp
+1.0.0 Creases | Sharp
 
 The code style presets, now banning SQL joined from strings. WELD requires 0.4 and runs Pint and PHPStan at level 8 straight from its Laravel preset, banned calls and all, and ESLint and Prettier straight from its npm presets, accessibility rules and all.
 
@@ -467,7 +467,7 @@ $
 
 ### [Sourdough](https://sourdough.apps.wayne.edu/)
 
-1.2.2 Rise | Daily
+1.2.3 Rise | Daily
 
 `sourdough new` makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run `sourdough adopt` on an app it did not make so `sourdough feed` keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.
 
