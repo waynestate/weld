@@ -15,7 +15,7 @@ This page gets you a working copy of WELD: what it needs, the two ways to get it
 - PHP `^8.3`
 - Laravel `^13.29`
 - Node 22 or newer, for `npm ci` (`.nvmrc` says 22; `engines` in `package.json` says `>=22`)
-- Docker, for the local stack: Docker Engine with the Compose v2 plugin (Docker Desktop includes it). Check it with `docker compose version`; Parity runs that exact command. On a Linux host with Docker 27 or older and no plugin, that command fails: install the `docker-compose-plugin` package.
+- Docker, for the local stack: Docker Engine with the Compose v2 plugin (Docker Desktop includes it). Check it with `docker compose version`; Parity runs that exact command. On a Linux host with Docker 27 or older and no plugin, that command fails: install the `docker-compose-plugin` package. Parity works with Docker or Podman. The commands here say `docker compose`; with Podman, run the same command as `podman compose` (or turn on Podman Desktop's Docker compatibility, which makes `docker` work).
 - [Parity](https://parity.apps.wayne.edu/), which runs the app locally on Citadel's own PHP image
 
 Note

@@ -10,6 +10,10 @@
           "path": "index"
         },
         {
+          "title": "Getting access",
+          "path": "getting-access"
+        },
+        {
           "title": "Install",
           "path": "install"
         },

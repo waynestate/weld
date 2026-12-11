@@ -9,8 +9,9 @@ This page is the reference for every command a WELD app runs: the `bin/weld` sub
 
 ## The bin/weld subcommands
 
-`bin/weld.ps1` and `bin/weld.sh` are thin pointers for one release (the stack's D-087), and the next release deletes
-them. The app runs locally with Parity (the stack's D-082): see [Run it like Citadel](../guides/quick-start.md#run-it-like-citadel).
+`bin/weld.ps1` and `bin/weld.sh` are thin pointers, kept for people who typed them from older docs (the stack's
+D-087); Parity and `composer` are the commands to use. The app runs locally with Parity (the stack's D-082): see
+[Run it like Citadel](../guides/quick-start.md#run-it-like-citadel).
 `test` and `doctor` still run here, in the app container; `up`, `down` and `logs` print the Parity commands that
 replace them and exit 2, so a script cannot mistake the pointer for a running app.
 
