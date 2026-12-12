@@ -108,7 +108,9 @@
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
-        ]
+        ],
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "boost-update": "Refresh Laravel Boost's guidelines and skills (php artisan boost:update). Skipped when Boost is not set up here: no boost.json naming an agent yet, or a composer --no-dev install.",
@@ -123,7 +125,9 @@
         "docs:practices-check": "Fail when a guide's practice lines drift from BEST_PRACTICES.md; writes nothing.",
         "getting-access": "Rewrite the marked Getting access block in README.md (and in each DIR given, for a sibling clone) from docs/getting-access.md.",
         "getting-access:check": "Fail when the Getting access block in README.md (or a DIR's README.md, when given) drifts from docs/getting-access.md; writes nothing.",
-        "lint:gitlab": "Write Pint's findings as GitLab Code Quality JSON to pint-codequality.json ([] when clean), for the merge request widget."
+        "lint:gitlab": "Write Pint's findings as GitLab Code Quality JSON to pint-codequality.json ([] when clean), for the merge request widget.",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "extra": {
         "laravel": {
