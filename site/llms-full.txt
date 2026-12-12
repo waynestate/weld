@@ -36,7 +36,7 @@ Megazord, except it comes with a deploy script and nobody has to shout to make i
 - Drawbridge: https://drawbridge.apps.wayne.edu/llms.txt
 - PEREGRINE: https://peregrine.apps.wayne.edu/llms.txt
 
-**Current versions** (checked 2026-12-11): CREED 0.1.15, PROCTOR 1.0.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.5, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.2, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
+**Current versions** (checked 2026-12-12): CREED 0.1.15, PROCTOR 1.1.0, Preflight 0.15.0, SESAME 0.11.1, HELMET 1.6.0, Squire 0.13.5, Pinstripe 1.0.0, ADVISOR 1.0.3, Parity 1.0.2, WayneUI 2.0.8. These are the latest releases, not what this repo pins: CI and `deploy/.squire.json` hold those.
 
 ADVISOR's `policy_lookup` answers what is current at any time; the list above is a snapshot for agents that cannot reach it.
 
@@ -655,7 +655,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### PROCTOR
    The grader
    Checks an app against CREED from the command line and gives the deploy gate its go or no-go. 0.15 warns when an app has migrations its pipeline never runs against MySQL 5.6.
-   Release 1.0.0
+   Release 1.1.0
    Inspection: Stable
    [Site of PROCTOR](https://proctor.apps.wayne.edu/) [Docs for PROCTOR](https://proctor.apps.wayne.edu/docs/)
 4. Joint 03
@@ -690,7 +690,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Sourdough
    The starter
    Bakes all five app shapes with sign-in, headers, checks, CI and the deploy kit already in, and saves each bake's plan in the app. It adopts an app it did not make, so feed can keep it current, and 0.4.0 puts Pinstripe 0.3 in every shape.
-   Release 1.2.4
+   Release 1.2.5
    Inspection: Stable
    [Site of Sourdough](https://sourdough.apps.wayne.edu/) [Docs for Sourdough](https://sourdough.apps.wayne.edu/docs/)
 9. Joint 08
@@ -750,7 +750,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     Inspection: Pilot
     [Site of PEREGRINE](https://peregrine.apps.wayne.edu/) [Docs for PEREGRINE](https://peregrine.apps.wayne.edu/docs/)
 
-Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 11, 2026.
+Stable: released at 1.0 or later. In use: a 0.x release that WELD or the apps Sourdough bakes already run on. Pilot: built and tested, and not yet in front of a real app. Each release is the latest tag on that project's main branch, checked on December 12, 2026.
 
 ### The journey
 
@@ -839,7 +839,7 @@ $
 
 #### [PROCTOR](https://proctor.apps.wayne.edu/)
 
-1.0.0 Strictness | Kind
+1.1.0 Strictness | Kind
 
 In WELD it's `composer proctor`. In CI, warnings pass and failures block.
 
@@ -987,7 +987,7 @@ $
 
 #### [Sourdough](https://sourdough.apps.wayne.edu/)
 
-1.2.4 Rise | Daily
+1.2.5 Rise | Daily
 
 `sourdough new` makes a new app with SESAME, HELMET, Pinstripe, PROCTOR and Preflight already in place. Use it when you'd rather shape the app yourself, or run `sourdough adopt` on an app it did not make so `sourdough feed` keeps it current. It bakes all five app shapes, this one included; WELD is the Inertia and Vue loaf, already sliced.
 
@@ -1132,6 +1132,7 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Fixed: the nightly `regen-gate` failed on two new Sourdough 1.2.5 files, `.squire.json` (the bake's own Squire kit record) and `public/robots.txt` (Sourdough's crawler-blocking template; WELD keeps Laravel's allow-all file). Both are intended drift and are now recorded in `.sourdough/regen-baseline.json`. The README "Current versions" line and the front page weld log follow the latest tags (PROCTOR 1.1.0, Sourdough 1.2.5).
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
 - Added: the Start here page (`site/start/index.html`, served at `/start/`): four journeys for someone new to the stack, each ending in something real. Get in (the `enterprise-apps` group, then PHP, Composer, Git, a container engine, Sourdough and Parity; on Linux Composer comes from getcomposer.org, checked by sha256, because apt's is older than CREED's 2.11 minimum, which the first start-here run caught), your first app (`sourdough new`, `composer serve` signed in as the fake user, `composer ci`, Parity), upgrade an old app (the Booster PHAR, checked by sha256, then `detect`, `plan`, `run --dry-run`) and write it up (PEREGRINE and Typst). Commands for Windows, macOS and Linux behind one switch, a copy button on every block, who to ask by role, and a "This did not work" link on each journey. Each command block says how CI runs it (`data-ci`), and weld-site's new `start-here` job runs every Linux one in a clean Debian container (journeys 2 and 3 when its job token can read Playbook, journey 4 when it can read PEREGRINE; held by name otherwise); the page says plainly that Windows is not walked yet and macOS is unproven. Its own `assets/start.css` and `assets/start.js` on WayneUI 2.0.8, light and dark, with a bead laid along the route only when motion is allowed.
 - Added: `site/start/weld-start-here.pdf`, the page as a PEREGRINE `user-guide` PDF (PDF/UA-1), rendered from its Markdown twin by `bin/start-here-pdf.php` (`composer start-here:pdf`). `resources/start-here-pdf.json` records what it was rendered from, and `composer start-here:pdf-check` joins `composer ci`, so the PDF cannot fall behind the page.
