@@ -8,10 +8,10 @@
 <meta name="description" content="The configuration a WELD app reads: the environment variables, their defaults and where they live.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="configuration.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -51,329 +51,329 @@
 </thead>
 <tbody>
 <tr>
-<td><code>APP_NAME</code></td>
-<td><code>WELD</code></td>
-<td>Renamed when you clone and rename; <code>VITE_APP_NAME</code> follows it through <code>${APP_NAME}</code>.</td>
+<td data-label="Name"><code>APP_NAME</code></td>
+<td data-label="Default"><code>WELD</code></td>
+<td data-label="Notes">Renamed when you clone and rename; <code>VITE_APP_NAME</code> follows it through <code>${APP_NAME}</code>.</td>
 </tr>
 <tr>
-<td><code>APP_ENV</code></td>
-<td><code>production</code></td>
-<td>Safe for a server as it stands; for local work set <code>local</code> in your own <code>.env</code> (README, Run it locally).</td>
+<td data-label="Name"><code>APP_ENV</code></td>
+<td data-label="Default"><code>production</code></td>
+<td data-label="Notes">Safe for a server as it stands; for local work set <code>local</code> in your own <code>.env</code> (README, Run it locally).</td>
 </tr>
 <tr>
-<td><code>APP_KEY</code></td>
-<td><code>(empty)</code></td>
-<td>Generate it with <code>php artisan key:generate</code>; <code>weld:doctor</code> checks the app key.</td>
+<td data-label="Name"><code>APP_KEY</code></td>
+<td data-label="Default"><code>(empty)</code></td>
+<td data-label="Notes">Generate it with <code>php artisan key:<wbr>generate</code>; <code>weld:doctor</code> checks the app key.</td>
 </tr>
 <tr>
-<td><code>APP_DEBUG</code></td>
-<td><code>false</code></td>
-<td>The safe server default; set <code>true</code> in your own <code>.env</code> for local work (W26).</td>
+<td data-label="Name"><code>APP_DEBUG</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Notes">The safe server default; set <code>true</code> in your own <code>.env</code> for local work (W26).</td>
 </tr>
 <tr>
-<td><code>APP_URL</code></td>
-<td><code>http://localhost</code></td>
-<td>Set it to the real host (W17); Laravel trusts subdomains of <code>APP_URL</code> unless <code>subdomains: false</code>.</td>
+<td data-label="Name"><code>APP_URL</code></td>
+<td data-label="Default"><code>http://<wbr>localhost</code></td>
+<td data-label="Notes">Set it to the real host (W17); Laravel trusts subdomains of <code>APP_URL</code> unless <code>subdomains: false</code>.</td>
 </tr>
 <tr>
-<td><code>APP_LOCALE</code></td>
-<td><code>en</code></td>
-<td></td>
+<td data-label="Name"><code>APP_LOCALE</code></td>
+<td data-label="Default"><code>en</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>APP_FALLBACK_LOCALE</code></td>
-<td><code>en</code></td>
-<td></td>
+<td data-label="Name"><code>APP_FALLBACK_LOCALE</code></td>
+<td data-label="Default"><code>en</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>APP_FAKER_LOCALE</code></td>
-<td><code>en_US</code></td>
-<td></td>
+<td data-label="Name"><code>APP_FAKER_LOCALE</code></td>
+<td data-label="Default"><code>en_US</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>APP_MAINTENANCE_DRIVER</code></td>
-<td><code>file</code></td>
-<td></td>
+<td data-label="Name"><code>APP_MAINTENANCE_DRIVER</code></td>
+<td data-label="Default"><code>file</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>APP_MAINTENANCE_STORE</code></td>
-<td><code>database (commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>APP_MAINTENANCE_STORE</code></td>
+<td data-label="Default"><code>database (commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>PHP_CLI_SERVER_WORKERS</code></td>
-<td><code>4</code></td>
-<td></td>
+<td data-label="Name"><code>PHP_CLI_SERVER_WORKERS</code></td>
+<td data-label="Default"><code>4</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>BCRYPT_ROUNDS</code></td>
-<td><code>12</code></td>
-<td></td>
+<td data-label="Name"><code>BCRYPT_ROUNDS</code></td>
+<td data-label="Default"><code>12</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>LOG_CHANNEL</code></td>
-<td><code>stderr</code></td>
-<td>Everything goes to <code>php://stderr</code>; nothing under <code>storage/logs</code> (W14).</td>
+<td data-label="Name"><code>LOG_CHANNEL</code></td>
+<td data-label="Default"><code>stderr</code></td>
+<td data-label="Notes">Everything goes to <code>php://stderr</code>; nothing under <code>storage/logs</code> (W14).</td>
 </tr>
 <tr>
-<td><code>LOG_STACK</code></td>
-<td><code>single</code></td>
-<td></td>
+<td data-label="Name"><code>LOG_STACK</code></td>
+<td data-label="Default"><code>single</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>LOG_DEPRECATIONS_CHANNEL</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>LOG_DEPRECATIONS_CHANNEL</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>LOG_LEVEL</code></td>
-<td><code>debug</code></td>
-<td></td>
+<td data-label="Name"><code>LOG_LEVEL</code></td>
+<td data-label="Default"><code>debug</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>DB_CONNECTION</code></td>
-<td><code>sqlite</code></td>
-<td>Local development uses SQLite.</td>
+<td data-label="Name"><code>DB_CONNECTION</code></td>
+<td data-label="Default"><code>sqlite</code></td>
+<td data-label="Notes">Local development uses SQLite.</td>
 </tr>
 <tr>
-<td><code>DB_HOST</code></td>
-<td><code>127.0.0.1 (commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>DB_HOST</code></td>
+<td data-label="Default"><code>127.0.0.1 (commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>DB_PORT</code></td>
-<td><code>3306 (commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>DB_PORT</code></td>
+<td data-label="Default"><code>3306 (commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>DB_DATABASE</code></td>
-<td><code>laravel (commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>DB_DATABASE</code></td>
+<td data-label="Default"><code>laravel (commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>DB_USERNAME</code></td>
-<td><code>root (commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>DB_USERNAME</code></td>
+<td data-label="Default"><code>root (commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>DB_PASSWORD</code></td>
-<td><code>(empty, commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>DB_PASSWORD</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>ORACLE_USERNAME</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>Leave empty if the app does not use Oracle; nothing connects until set. On a server, set it in the app's environment settings, never in a file in git.</td>
+<td data-label="Name"><code>ORACLE_USERNAME</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">Leave empty if the app does not use Oracle; nothing connects until set. On a server, set it in the app's environment settings, never in a file in git.</td>
 </tr>
 <tr>
-<td><code>ORACLE_PASSWORD</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>As <code>ORACLE_USERNAME</code>; on a server, set it in the app's environment settings, never in a file in git.</td>
+<td data-label="Name"><code>ORACLE_PASSWORD</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">As <code>ORACLE_USERNAME</code>; on a server, set it in the app's environment settings, never in a file in git.</td>
 </tr>
 <tr>
-<td><code>ORACLE_TNS</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>An Easy Connect string (<code>host:port/service</code>) or a full descriptor; set this or the host, port and service trio.</td>
+<td data-label="Name"><code>ORACLE_TNS</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">An Easy Connect string (<code>host:<wbr>port/<wbr>service</code>) or a full descriptor; set this or the host, port and service trio.</td>
 </tr>
 <tr>
-<td><code>ORACLE_HOST</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>Set with <code>ORACLE_PORT</code> and <code>ORACLE_SERVICE_NAME</code> as the alternative to <code>ORACLE_TNS</code>.</td>
+<td data-label="Name"><code>ORACLE_HOST</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">Set with <code>ORACLE_PORT</code> and <code>ORACLE_<wbr>SERVICE_<wbr>NAME</code> as the alternative to <code>ORACLE_TNS</code>.</td>
 </tr>
 <tr>
-<td><code>ORACLE_PORT</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>Part of the host, port and service alternative to <code>ORACLE_TNS</code>.</td>
+<td data-label="Name"><code>ORACLE_PORT</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">Part of the host, port and service alternative to <code>ORACLE_TNS</code>.</td>
 </tr>
 <tr>
-<td><code>ORACLE_SERVICE_NAME</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>Part of the host, port and service alternative to <code>ORACLE_TNS</code>.</td>
+<td data-label="Name"><code>ORACLE_SERVICE_NAME</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">Part of the host, port and service alternative to <code>ORACLE_TNS</code>.</td>
 </tr>
 <tr>
-<td><code>SESSION_DRIVER</code></td>
-<td><code>database</code></td>
-<td>A shared store, even for one replica (W15).</td>
+<td data-label="Name"><code>SESSION_DRIVER</code></td>
+<td data-label="Default"><code>database</code></td>
+<td data-label="Notes">A shared store, even for one replica (W15).</td>
 </tr>
 <tr>
-<td><code>SESSION_LIFETIME</code></td>
-<td><code>120</code></td>
-<td></td>
+<td data-label="Name"><code>SESSION_LIFETIME</code></td>
+<td data-label="Default"><code>120</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>SESSION_ENCRYPT</code></td>
-<td><code>false</code></td>
-<td></td>
+<td data-label="Name"><code>SESSION_ENCRYPT</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>SESSION_PATH</code></td>
-<td><code>/</code></td>
-<td></td>
+<td data-label="Name"><code>SESSION_PATH</code></td>
+<td data-label="Default"><code>/</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>SESSION_DOMAIN</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>SESSION_DOMAIN</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>TRUSTED_PROXIES</code></td>
-<td><code>172.18.0.1</code></td>
-<td>Which proxies Laravel trusts for <code>X-Forwarded-Proto</code> and the client address. Unset keeps <code>172.18.0.1</code> (Citadel's proxy); set but empty trusts none; <code>*</code> trusts every proxy; or a comma-separated list of IPs and CIDR ranges. Off Citadel, set your own proxy here and put the same list in <code>HELMET_PROXIES</code>.</td>
+<td data-label="Name"><code>TRUSTED_PROXIES</code></td>
+<td data-label="Default"><code>172.18.0.1</code></td>
+<td data-label="Notes">Which proxies Laravel trusts for <code>X-Forwarded-Proto</code> and the client address. Unset keeps <code>172.18.0.1</code> (Citadel's proxy); set but empty trusts none; <code>*</code> trusts every proxy; or a comma-separated list of IPs and CIDR ranges. Off Citadel, set your own proxy here and put the same list in <code>HELMET_PROXIES</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_PROXIES</code></td>
-<td><code>172.18.0.1</code></td>
-<td>The address HA-Proxy connects from; the same list as <code>trustProxies</code> in <code>bootstrap/app.php</code>. Empty trusts nothing. A platform preset fills the list instead; when both are set, <code>HELMET_PROXIES</code> wins, and an unknown preset name throws at boot.</td>
+<td data-label="Name"><code>HELMET_PROXIES</code></td>
+<td data-label="Default"><code>172.18.0.1</code></td>
+<td data-label="Notes">The address HA-Proxy connects from; the same list as <code>trustProxies</code> in <code>bootstrap/<wbr>app.<wbr>php</code>. Empty trusts nothing. A platform preset fills the list instead; when both are set, <code>HELMET_PROXIES</code> wins, and an unknown preset name throws at boot.</td>
 </tr>
 <tr>
-<td><code>HELMET_PRESET</code></td>
-<td><code>citadel (commented out)</code></td>
-<td>Picks a platform preset; HELMET ships two, <code>citadel</code> and <code>docker</code>. An unknown preset name throws at boot. When both it and <code>HELMET_PROXIES</code> are set, <code>HELMET_PROXIES</code> wins.</td>
+<td data-label="Name"><code>HELMET_PRESET</code></td>
+<td data-label="Default"><code>citadel (commented out)</code></td>
+<td data-label="Notes">Picks a platform preset; HELMET ships two, <code>citadel</code> and <code>docker</code>. An unknown preset name throws at boot. When both it and <code>HELMET_PROXIES</code> are set, <code>HELMET_PROXIES</code> wins.</td>
 </tr>
 <tr>
-<td><code>SESAME_DRIVER</code></td>
-<td><code>(unset)</code></td>
-<td>SESAME owns sign-in. Unset, <code>config/sesame.php</code> falls back to <code>cas</code>. The <code>fake</code> driver signs in without an identity provider, for local work only: it needs <code>APP_ENV=local</code> and <code>SESAME_FAKE_ALLOWED=true</code>, and refuses to boot otherwise. Production sets <code>SESAME_DRIVER=cas</code> plus <code>SESAME_CAS_BASE_URL</code>.</td>
+<td data-label="Name"><code>SESAME_DRIVER</code></td>
+<td data-label="Default"><code>(unset)</code></td>
+<td data-label="Notes">SESAME owns sign-in. Unset, <code>config/<wbr>sesame.<wbr>php</code> falls back to <code>cas</code>. The <code>fake</code> driver signs in without an identity provider, for local work only: it needs <code>APP_ENV=local</code> and <code>SESAME_<wbr>FAKE_<wbr>ALLOWED=true</code>, and refuses to boot otherwise. Production sets <code>SESAME_<wbr>DRIVER=cas</code> plus <code>SESAME_<wbr>CAS_<wbr>BASE_<wbr>URL</code>.</td>
 </tr>
 <tr>
-<td><code>SESAME_FAKE_ALLOWED</code></td>
-<td><code>(empty)</code></td>
-<td>Local only: the <code>fake</code> driver needs this set to <code>true</code> with <code>APP_ENV=local</code>; it refuses to boot otherwise.</td>
+<td data-label="Name"><code>SESAME_FAKE_ALLOWED</code></td>
+<td data-label="Default"><code>(empty)</code></td>
+<td data-label="Notes">Local only: the <code>fake</code> driver needs this set to <code>true</code> with <code>APP_ENV=local</code>; it refuses to boot otherwise.</td>
 </tr>
 <tr>
-<td><code>SESAME_FAKE_USERNAME</code></td>
-<td><code>jdoe (commented out)</code></td>
-<td>The identity the <code>fake</code> driver returns, for local work.</td>
+<td data-label="Name"><code>SESAME_FAKE_USERNAME</code></td>
+<td data-label="Default"><code>jdoe (commented out)</code></td>
+<td data-label="Notes">The identity the <code>fake</code> driver returns, for local work.</td>
 </tr>
 <tr>
-<td><code>SESAME_CAS_BASE_URL</code></td>
-<td><code>(empty, commented out)</code></td>
-<td>Set with <code>SESAME_DRIVER=cas</code> in production.</td>
+<td data-label="Name"><code>SESAME_CAS_BASE_URL</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes">Set with <code>SESAME_<wbr>DRIVER=cas</code> in production.</td>
 </tr>
 <tr>
-<td><code>SESAME_CAS_SERVICE_URL</code></td>
-<td><code>(empty, commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>SESAME_CAS_SERVICE_URL</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>BROADCAST_CONNECTION</code></td>
-<td><code>log</code></td>
-<td></td>
+<td data-label="Name"><code>BROADCAST_CONNECTION</code></td>
+<td data-label="Default"><code>log</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>FILESYSTEM_DISK</code></td>
-<td><code>local</code></td>
-<td></td>
+<td data-label="Name"><code>FILESYSTEM_DISK</code></td>
+<td data-label="Default"><code>local</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>QUEUE_CONNECTION</code></td>
-<td><code>database</code></td>
-<td>Run the queue worker where the platform allows one (W18).</td>
+<td data-label="Name"><code>QUEUE_CONNECTION</code></td>
+<td data-label="Default"><code>database</code></td>
+<td data-label="Notes">Run the queue worker where the platform allows one (W18).</td>
 </tr>
 <tr>
-<td><code>CACHE_STORE</code></td>
-<td><code>database</code></td>
-<td>A shared cache, even for one replica (W15).</td>
+<td data-label="Name"><code>CACHE_STORE</code></td>
+<td data-label="Default"><code>database</code></td>
+<td data-label="Notes">A shared cache, even for one replica (W15).</td>
 </tr>
 <tr>
-<td><code>CACHE_PREFIX</code></td>
-<td><code>(empty, commented out)</code></td>
-<td></td>
+<td data-label="Name"><code>CACHE_PREFIX</code></td>
+<td data-label="Default"><code>(empty, commented out)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MEMCACHED_HOST</code></td>
-<td><code>127.0.0.1</code></td>
-<td></td>
+<td data-label="Name"><code>MEMCACHED_HOST</code></td>
+<td data-label="Default"><code>127.0.0.1</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>REDIS_CLIENT</code></td>
-<td><code>phpredis</code></td>
-<td></td>
+<td data-label="Name"><code>REDIS_CLIENT</code></td>
+<td data-label="Default"><code>phpredis</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>REDIS_HOST</code></td>
-<td><code>127.0.0.1</code></td>
-<td></td>
+<td data-label="Name"><code>REDIS_HOST</code></td>
+<td data-label="Default"><code>127.0.0.1</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>REDIS_PASSWORD</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>REDIS_PASSWORD</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>REDIS_PORT</code></td>
-<td><code>6379</code></td>
-<td></td>
+<td data-label="Name"><code>REDIS_PORT</code></td>
+<td data-label="Default"><code>6379</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_MAILER</code></td>
-<td><code>log</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_MAILER</code></td>
+<td data-label="Default"><code>log</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_SCHEME</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_SCHEME</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_HOST</code></td>
-<td><code>127.0.0.1</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_HOST</code></td>
+<td data-label="Default"><code>127.0.0.1</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_PORT</code></td>
-<td><code>2525</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_PORT</code></td>
+<td data-label="Default"><code>2525</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_USERNAME</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_USERNAME</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_PASSWORD</code></td>
-<td><code>null</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_PASSWORD</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_FROM_ADDRESS</code></td>
-<td><code>hello@example.com</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_FROM_ADDRESS</code></td>
+<td data-label="Default"><code>hello@example.<wbr>com</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>MAIL_FROM_NAME</code></td>
-<td><code>${APP_NAME}</code></td>
-<td></td>
+<td data-label="Name"><code>MAIL_FROM_NAME</code></td>
+<td data-label="Default"><code>${APP_NAME}</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>AWS_ACCESS_KEY_ID</code></td>
-<td><code>(empty)</code></td>
-<td></td>
+<td data-label="Name"><code>AWS_ACCESS_KEY_ID</code></td>
+<td data-label="Default"><code>(empty)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>AWS_SECRET_ACCESS_KEY</code></td>
-<td><code>(empty)</code></td>
-<td></td>
+<td data-label="Name"><code>AWS_SECRET_ACCESS_KEY</code></td>
+<td data-label="Default"><code>(empty)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>AWS_DEFAULT_REGION</code></td>
-<td><code>us-east-1</code></td>
-<td></td>
+<td data-label="Name"><code>AWS_DEFAULT_REGION</code></td>
+<td data-label="Default"><code>us-east-1</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>AWS_BUCKET</code></td>
-<td><code>(empty)</code></td>
-<td></td>
+<td data-label="Name"><code>AWS_BUCKET</code></td>
+<td data-label="Default"><code>(empty)</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>AWS_USE_PATH_STYLE_ENDPOINT</code></td>
-<td><code>false</code></td>
-<td></td>
+<td data-label="Name"><code>AWS_USE_PATH_STYLE_ENDPOINT</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Notes"></td>
 </tr>
 <tr>
-<td><code>VITE_APP_NAME</code></td>
-<td><code>${APP_NAME}</code></td>
-<td>Follows <code>APP_NAME</code> through <code>${APP_NAME}</code>.</td>
+<td data-label="Name"><code>VITE_APP_NAME</code></td>
+<td data-label="Default"><code>${APP_NAME}</code></td>
+<td data-label="Notes">Follows <code>APP_NAME</code> through <code>${APP_NAME}</code>.</td>
 </tr>
 </tbody>
 </table></div>

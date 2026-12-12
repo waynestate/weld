@@ -8,10 +8,10 @@
 <meta name="description" content="Every file a new WELD app gets, who owns it and what it is for, generated from the files git tracks so it cannot drift.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="file-map.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,240 +62,240 @@ still identical to the template take Sourdough's updates through <code>sourdough
 </thead>
 <tbody>
 <tr>
-<td><code>.ai/guidelines/wayne-state.md</code></td>
-<td>Wayne State's conventions, which Laravel Boost folds into every coding agent's instructions.</td>
+<td data-label="Path"><code>.ai/<wbr>guidelines/<wbr>wayne-state.<wbr>md</code></td>
+<td data-label="What it is for">Wayne State's conventions, which Laravel Boost folds into every coding agent's instructions.</td>
 </tr>
 <tr>
-<td><code>.ai/rules/</code></td>
-<td>Project rules for coding agents: Boost's index, migrations and routes. Commit them, and add your own here.</td>
+<td data-label="Path"><code>.ai/rules/</code></td>
+<td data-label="What it is for">Project rules for coding agents: Boost's index, migrations and routes. Commit them, and add your own here.</td>
 </tr>
 <tr>
-<td><code>.editorconfig</code></td>
-<td>Editor settings from Laravel's skeleton: indentation, line endings, final newlines.</td>
+<td data-label="Path"><code>.editorconfig</code></td>
+<td data-label="What it is for">Editor settings from Laravel's skeleton: indentation, line endings, final newlines.</td>
 </tr>
 <tr>
-<td><code>.env.example</code></td>
-<td>Every environment variable the app reads, with safe server defaults. Copy it to <code>.env</code>, which git never takes.</td>
+<td data-label="Path"><code>.env.example</code></td>
+<td data-label="What it is for">Every environment variable the app reads, with safe server defaults. Copy it to <code>.env</code>, which git never takes.</td>
 </tr>
 <tr>
-<td><code>.gitattributes</code></td>
-<td>LF line endings everywhere, diff drivers, and the <code>export-ignore</code> lines that decide what <code>composer create-project</code> leaves out.</td>
+<td data-label="Path"><code>.gitattributes</code></td>
+<td data-label="What it is for">LF line endings everywhere, diff drivers, and the <code>export-ignore</code> lines that decide what <code>composer create-project</code> leaves out.</td>
 </tr>
 <tr>
-<td><code>.gitignore</code></td>
-<td>What git never takes: <code>vendor/</code>, <code>node_modules/</code>, <code>.env</code>, and what Boost and ADVISOR write, <code>.mcp.json</code> included.</td>
+<td data-label="Path"><code>.gitignore</code></td>
+<td data-label="What it is for">What git never takes: <code>vendor/</code>, <code>node_modules/</code>, <code>.env</code>, and what Boost and ADVISOR write, <code>.mcp.json</code> included.</td>
 </tr>
 <tr>
-<td><code>.gitlab-ci.yml</code></td>
-<td>The GitLab pipeline: Preflight's components plus WELD's own jobs (composer ci, PROCTOR, Ziggy, the regen gate, the front end).</td>
+<td data-label="Path"><code>.gitlab-ci.yml</code></td>
+<td data-label="What it is for">The GitLab pipeline: Preflight's components plus WELD's own jobs (composer ci, PROCTOR, Ziggy, the regen gate, the front end).</td>
 </tr>
 <tr>
-<td><code>.nvmrc</code></td>
-<td>The Node version the front-end build expects.</td>
+<td data-label="Path"><code>.nvmrc</code></td>
+<td data-label="What it is for">The Node version the front-end build expects.</td>
 </tr>
 <tr>
-<td><code>.prettierignore</code></td>
-<td>What Prettier leaves alone: the generated Ziggy files, the Blade page and the cache.</td>
+<td data-label="Path"><code>.prettierignore</code></td>
+<td data-label="What it is for">What Prettier leaves alone: the generated Ziggy files, the Blade page and the cache.</td>
 </tr>
 <tr>
-<td><code>app/Console/Commands/OracleCheck.php</code></td>
-<td><code>php artisan oracle:check</code>: runs Squire's plain-language Oracle connection check and passes its exit code through.</td>
+<td data-label="Path"><code>app/<wbr>Console/<wbr>Commands/<wbr>OracleCheck.<wbr>php</code></td>
+<td data-label="What it is for"><code>php artisan oracle:<wbr>check</code>: runs Squire's plain-language Oracle connection check and passes its exit code through.</td>
 </tr>
 <tr>
-<td><code>app/Health/</code></td>
-<td>HELMET's readiness checks behind <code>/ready</code>: the database, the cache and the scheduler heartbeat.</td>
+<td data-label="Path"><code>app/Health/</code></td>
+<td data-label="What it is for">HELMET's readiness checks behind <code>/ready</code>: the database, the cache and the scheduler heartbeat.</td>
 </tr>
 <tr>
-<td><code>app/Http/Controllers/Controller.php</code></td>
-<td>The base controller from Laravel's skeleton.</td>
+<td data-label="Path"><code>app/<wbr>Http/<wbr>Controllers/<wbr>Controller.<wbr>php</code></td>
+<td data-label="What it is for">The base controller from Laravel's skeleton.</td>
 </tr>
 <tr>
-<td><code>app/Http/Middleware/HandleInertiaRequests.php</code></td>
-<td>What every Inertia page gets: the app name and SESAME's signed-in user.</td>
+<td data-label="Path"><code>app/<wbr>Http/<wbr>Middleware/<wbr>HandleInertiaReq<wbr>uests.<wbr>php</code></td>
+<td data-label="What it is for">What every Inertia page gets: the app name and SESAME's signed-in user.</td>
 </tr>
 <tr>
-<td><code>app/Models/User.php</code></td>
-<td>The user model that SESAME's resolver finds or creates at sign-in.</td>
+<td data-label="Path"><code>app/<wbr>Models/<wbr>User.<wbr>php</code></td>
+<td data-label="What it is for">The user model that SESAME's resolver finds or creates at sign-in.</td>
 </tr>
 <tr>
-<td><code>app/Providers/AppServiceProvider.php</code></td>
-<td>Boot-time guards: no test key and no debug page in production, and 191-character string columns for Citadel's MySQL 5.6.</td>
+<td data-label="Path"><code>app/<wbr>Providers/<wbr>AppServiceProvider.<wbr>php</code></td>
+<td data-label="What it is for">Boot-time guards: no test key and no debug page in production, and 191-character string columns for Citadel's MySQL 5.6.</td>
 </tr>
 <tr>
-<td><code>app/Sesame/UserResolver.php</code></td>
-<td>The app's side of a SESAME sign-in: turns a verified identity into a user.</td>
+<td data-label="Path"><code>app/<wbr>Sesame/<wbr>UserResolver.<wbr>php</code></td>
+<td data-label="What it is for">The app's side of a SESAME sign-in: turns a verified identity into a user.</td>
 </tr>
 <tr>
-<td><code>app/Support/DummyAppKey.php</code></td>
-<td>Refuses the tests' throwaway <code>APP_KEY</code> in production.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>DummyAppKey.<wbr>php</code></td>
+<td data-label="What it is for">Refuses the tests' throwaway <code>APP_KEY</code> in production.</td>
 </tr>
 <tr>
-<td><code>app/Support/OracleErrors.php</code></td>
-<td>Plain sentences for the Oracle errors that trip new developers, safe to write to the log.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>OracleErrors.<wbr>php</code></td>
+<td data-label="What it is for">Plain sentences for the Oracle errors that trip new developers, safe to write to the log.</td>
 </tr>
 <tr>
-<td><code>app/Support/ProductionDebug.php</code></td>
-<td>Refuses <code>APP_DEBUG</code> in production.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>ProductionDebug.<wbr>php</code></td>
+<td data-label="What it is for">Refuses <code>APP_DEBUG</code> in production.</td>
 </tr>
 <tr>
-<td><code>artisan</code></td>
-<td>Laravel's command line: <code>php artisan</code>.</td>
+<td data-label="Path"><code>artisan</code></td>
+<td data-label="What it is for">Laravel's command line: <code>php artisan</code>.</td>
 </tr>
 <tr>
-<td><code>bootstrap/app.php</code></td>
-<td>Builds the app: routes, <code>/up</code> and HELMET's <code>/ready</code>, the middleware, and the trusted proxies.</td>
+<td data-label="Path"><code>bootstrap/<wbr>app.<wbr>php</code></td>
+<td data-label="What it is for">Builds the app: routes, <code>/up</code> and HELMET's <code>/ready</code>, the middleware, and the trusted proxies.</td>
 </tr>
 <tr>
-<td><code>bootstrap/cache/.gitignore</code></td>
-<td>Keeps Laravel's cache folder in git, empty.</td>
+<td data-label="Path"><code>bootstrap/<wbr>cache/.gitignore</code></td>
+<td data-label="What it is for">Keeps Laravel's cache folder in git, empty.</td>
 </tr>
 <tr>
-<td><code>bootstrap/providers.php</code></td>
-<td>The service providers the app registers.</td>
+<td data-label="Path"><code>bootstrap/<wbr>providers.<wbr>php</code></td>
+<td data-label="What it is for">The service providers the app registers.</td>
 </tr>
 <tr>
-<td><code>composer.json</code></td>
-<td>The PHP dependencies and the Composer scripts, <code>composer ci</code> among them. Rename the package here when you make it yours.</td>
+<td data-label="Path"><code>composer.json</code></td>
+<td data-label="What it is for">The PHP dependencies and the Composer scripts, <code>composer ci</code> among them. Rename the package here when you make it yours.</td>
 </tr>
 <tr>
-<td><code>config/</code></td>
-<td>Laravel's configuration plus the stack's (<code>helmet.php</code>, <code>sesame.php</code>, <code>home.php</code>, <code>worker.php</code>, <code>ziggy.php</code>). Values come from <code>.env</code>.</td>
+<td data-label="Path"><code>config/</code></td>
+<td data-label="What it is for">Laravel's configuration plus the stack's (<code>helmet.php</code>, <code>sesame.php</code>, <code>home.php</code>, <code>worker.php</code>, <code>ziggy.php</code>). Values come from <code>.env</code>.</td>
 </tr>
 <tr>
-<td><code>database/</code></td>
-<td>The migrations (users, cache, jobs, usernames), the user factory and the seeder.</td>
+<td data-label="Path"><code>database/</code></td>
+<td data-label="What it is for">The migrations (users, cache, jobs, usernames), the user factory and the seeder.</td>
 </tr>
 <tr>
-<td><code>eslint.config.js</code></td>
-<td>ESLint for the Vue and TypeScript code on Pinstripe's preset; it bans a second component library beside WayneUI.</td>
+<td data-label="Path"><code>eslint.<wbr>config.<wbr>js</code></td>
+<td data-label="What it is for">ESLint for the Vue and TypeScript code on Pinstripe's preset; it bans a second component library beside WayneUI.</td>
 </tr>
 <tr>
-<td><code>package.json</code></td>
-<td>The front-end dependencies (WayneUI, Inertia, Vue, Vite) and the npm scripts.</td>
+<td data-label="Path"><code>package.json</code></td>
+<td data-label="What it is for">The front-end dependencies (WayneUI, Inertia, Vue, Vite) and the npm scripts.</td>
 </tr>
 <tr>
-<td><code>phpstan.neon</code></td>
-<td>PHPStan at level 8 through Pinstripe's preset, over <code>app/</code>, <code>bootstrap/</code>, <code>routes/</code> and <code>database/</code>.</td>
+<td data-label="Path"><code>phpstan.neon</code></td>
+<td data-label="What it is for">PHPStan at level 8 through Pinstripe's preset, over <code>app/</code>, <code>bootstrap/</code>, <code>routes/</code> and <code>database/</code>.</td>
 </tr>
 <tr>
-<td><code>phpunit.xml</code></td>
-<td>The test suite's settings: the throwaway test key and the deprecation gate.</td>
+<td data-label="Path"><code>phpunit.xml</code></td>
+<td data-label="What it is for">The test suite's settings: the throwaway test key and the deprecation gate.</td>
 </tr>
 <tr>
-<td><code>pint.json</code></td>
-<td>Pint's code style (the Laravel preset) and what it skips.</td>
+<td data-label="Path"><code>pint.json</code></td>
+<td data-label="What it is for">Pint's code style (the Laravel preset) and what it skips.</td>
 </tr>
 <tr>
-<td><code>public/.htaccess</code></td>
-<td>Apache's rewrite of every request to the front controller.</td>
+<td data-label="Path"><code>public/.htaccess</code></td>
+<td data-label="What it is for">Apache's rewrite of every request to the front controller.</td>
 </tr>
 <tr>
-<td><code>public/favicon.ico</code></td>
-<td>The browser tab icon. Replace it with your app's.</td>
+<td data-label="Path"><code>public/<wbr>favicon.<wbr>ico</code></td>
+<td data-label="What it is for">The browser tab icon. Replace it with your app's.</td>
 </tr>
 <tr>
-<td><code>public/index.php</code></td>
-<td>The front controller every request enters through.</td>
+<td data-label="Path"><code>public/<wbr>index.<wbr>php</code></td>
+<td data-label="What it is for">The front controller every request enters through.</td>
 </tr>
 <tr>
-<td><code>public/robots.txt</code></td>
-<td>What crawlers may index.</td>
+<td data-label="Path"><code>public/<wbr>robots.<wbr>txt</code></td>
+<td data-label="What it is for">What crawlers may index.</td>
 </tr>
 <tr>
-<td><code>resources/css/app.css</code></td>
-<td>The stylesheet: WayneUI's CSS, then the app's own few rules.</td>
+<td data-label="Path"><code>resources/<wbr>css/<wbr>app.<wbr>css</code></td>
+<td data-label="What it is for">The stylesheet: WayneUI's CSS, then the app's own few rules.</td>
 </tr>
 <tr>
-<td><code>resources/js/app.ts</code></td>
-<td>The front end's entry: starts Inertia and Vue with WayneUI.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>app.<wbr>ts</code></td>
+<td data-label="What it is for">The front end's entry: starts Inertia and Vue with WayneUI.</td>
 </tr>
 <tr>
-<td><code>resources/js/components/</code></td>
-<td>The app shell's parts: header, sidebar, footer and the account menu.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>components/</code></td>
+<td data-label="What it is for">The app shell's parts: header, sidebar, footer and the account menu.</td>
 </tr>
 <tr>
-<td><code>resources/js/composables/</code></td>
-<td>Small Vue helpers: light and dark appearance, initials for the avatar.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>composables/</code></td>
+<td data-label="What it is for">Small Vue helpers: light and dark appearance, initials for the avatar.</td>
 </tr>
 <tr>
-<td><code>resources/js/env.d.ts</code></td>
-<td>TypeScript types for Vite's environment variables.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>env.<wbr>d.<wbr>ts</code></td>
+<td data-label="What it is for">TypeScript types for Vite's environment variables.</td>
 </tr>
 <tr>
-<td><code>resources/js/layouts/app/AppSidebarLayout.vue</code></td>
-<td>The sidebar layout: WayneUI's app shell with the navigation down the side.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>layouts/<wbr>app/<wbr>AppSidebarLayout.<wbr>vue</code></td>
+<td data-label="What it is for">The sidebar layout: WayneUI's app shell with the navigation down the side.</td>
 </tr>
 <tr>
-<td><code>resources/js/layouts/AppLayout.vue</code></td>
-<td>The layout every signed-in page sits in; it picks the sidebar shell.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>layouts/<wbr>AppLayout.<wbr>vue</code></td>
+<td data-label="What it is for">The layout every signed-in page sits in; it picks the sidebar shell.</td>
 </tr>
 <tr>
-<td><code>resources/js/navigation.ts</code></td>
-<td>The sidebar's links. Add your pages here.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>navigation.<wbr>ts</code></td>
+<td data-label="What it is for">The sidebar's links. Add your pages here.</td>
 </tr>
 <tr>
-<td><code>resources/js/pages/Dashboard.vue</code></td>
-<td>The signed-in landing page.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>pages/<wbr>Dashboard.<wbr>vue</code></td>
+<td data-label="What it is for">The signed-in landing page.</td>
 </tr>
 <tr>
-<td><code>resources/js/types/</code></td>
-<td>Shared TypeScript types: the signed-in user, navigation items, the shared page props and Ziggy's route types.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>types/</code></td>
+<td data-label="What it is for">Shared TypeScript types: the signed-in user, navigation items, the shared page props and Ziggy's route types.</td>
 </tr>
 <tr>
-<td><code>resources/js/ziggy-value.d.ts</code></td>
-<td>Types the Ziggy value that <code>resources/js/ziggy-value.js</code> hands over.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>ziggy-value.<wbr>d.<wbr>ts</code></td>
+<td data-label="What it is for">Types the Ziggy value that <code>resources/<wbr>js/<wbr>ziggy-value.<wbr>js</code> hands over.</td>
 </tr>
 <tr>
-<td><code>resources/js/ziggy-value.js</code></td>
-<td>A one-line re-export of the generated Ziggy route list, which <code>resources/js/app.ts</code> imports.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>ziggy-value.<wbr>js</code></td>
+<td data-label="What it is for">A one-line re-export of the generated Ziggy route list, which <code>resources/<wbr>js/<wbr>app.<wbr>ts</code> imports.</td>
 </tr>
 <tr>
-<td><code>resources/js/ziggy.d.ts</code></td>
-<td>The route names as TypeScript types, generated by <code>composer ziggy</code>. Commit it after a route change.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>ziggy.<wbr>d.<wbr>ts</code></td>
+<td data-label="What it is for">The route names as TypeScript types, generated by <code>composer ziggy</code>. Commit it after a route change.</td>
 </tr>
 <tr>
-<td><code>resources/js/ziggy.js</code></td>
-<td>The route list the front end's <code>route()</code> reads, generated by <code>composer ziggy</code>. Commit it after a route change.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>ziggy.<wbr>js</code></td>
+<td data-label="What it is for">The route list the front end's <code>route()</code> reads, generated by <code>composer ziggy</code>. Commit it after a route change.</td>
 </tr>
 <tr>
-<td><code>resources/views/app.blade.php</code></td>
-<td>The one HTML page Inertia renders into, titled from <code>APP_NAME</code>.</td>
+<td data-label="Path"><code>resources/<wbr>views/<wbr>app.<wbr>blade.<wbr>php</code></td>
+<td data-label="What it is for">The one HTML page Inertia renders into, titled from <code>APP_NAME</code>.</td>
 </tr>
 <tr>
-<td><code>routes/console.php</code></td>
-<td>The schedule: the scheduler's heartbeat each minute, and a short queue worker run where there is no worker process (Citadel).</td>
+<td data-label="Path"><code>routes/<wbr>console.<wbr>php</code></td>
+<td data-label="What it is for">The schedule: the scheduler's heartbeat each minute, and a short queue worker run where there is no worker process (Citadel).</td>
 </tr>
 <tr>
-<td><code>routes/web.php</code></td>
-<td>The app's pages, signed in behind SESAME's <code>auth.sesame</code> middleware.</td>
+<td data-label="Path"><code>routes/web.php</code></td>
+<td data-label="What it is for">The app's pages, signed in behind SESAME's <code>auth.sesame</code> middleware.</td>
 </tr>
 <tr>
-<td><code>storage/</code></td>
-<td>The folders Laravel writes to (logs, cache, sessions, compiled views), kept in git, empty, by their <code>.gitignore</code> files.</td>
+<td data-label="Path"><code>storage/</code></td>
+<td data-label="What it is for">The folders Laravel writes to (logs, cache, sessions, compiled views), kept in git, empty, by their <code>.gitignore</code> files.</td>
 </tr>
 <tr>
-<td><code>stubs/</code></td>
-<td>The job stubs <code>php artisan make:job</code> uses, with the stack's timeout and retry defaults.</td>
+<td data-label="Path"><code>stubs/</code></td>
+<td data-label="What it is for">The job stubs <code>php artisan make:<wbr>job</code> uses, with the stack's timeout and retry defaults.</td>
 </tr>
 <tr>
-<td><code>tests/Pest.php</code></td>
-<td>Pest's setup: which tests boot the framework.</td>
+<td data-label="Path"><code>tests/Pest.php</code></td>
+<td data-label="What it is for">Pest's setup: which tests boot the framework.</td>
 </tr>
 <tr>
-<td><code>tests/Support/</code></td>
-<td>Test helpers: read <code>.env.example</code> when there is no <code>.env</code>, and hand deprecations back to PHPUnit so the gate sees them.</td>
+<td data-label="Path"><code>tests/Support/</code></td>
+<td data-label="What it is for">Test helpers: read <code>.env.example</code> when there is no <code>.env</code>, and hand deprecations back to PHPUnit so the gate sees them.</td>
 </tr>
 <tr>
-<td><code>tests/TestCase.php</code></td>
-<td>The base class for the tests that boot Laravel.</td>
+<td data-label="Path"><code>tests/<wbr>TestCase.<wbr>php</code></td>
+<td data-label="What it is for">The base class for the tests that boot Laravel.</td>
 </tr>
 <tr>
-<td><code>tsconfig.json</code></td>
-<td>TypeScript settings for the front end.</td>
+<td data-label="Path"><code>tsconfig.json</code></td>
+<td data-label="What it is for">TypeScript settings for the front end.</td>
 </tr>
 <tr>
-<td><code>vite.config.ts</code></td>
-<td>Vite: the Laravel and Vue plugins and the build.</td>
+<td data-label="Path"><code>vite.config.ts</code></td>
+<td data-label="What it is for">Vite: the Laravel and Vue plugins and the build.</td>
 </tr>
 </tbody>
 </table></div>
@@ -313,64 +313,64 @@ first commit; Sourdough's feed never touches a file its template does not ship.<
 </thead>
 <tbody>
 <tr>
-<td><code>app/Console/Commands/DoctorCommand.php</code></td>
-<td><code>php artisan weld:doctor</code>: one line each for the app key, storage, the database and migrations.</td>
+<td data-label="Path"><code>app/<wbr>Console/<wbr>Commands/<wbr>DoctorCommand.<wbr>php</code></td>
+<td data-label="What it is for"><code>php artisan weld:<wbr>doctor</code>: one line each for the app key, storage, the database and migrations.</td>
 </tr>
 <tr>
-<td><code>app/Http/Controllers/Settings/ProfileController.php</code></td>
-<td>The profile settings page: show it, save it, delete the account.</td>
+<td data-label="Path"><code>app/<wbr>Http/<wbr>Controllers/<wbr>Settings/<wbr>ProfileController.<wbr>php</code></td>
+<td data-label="What it is for">The profile settings page: show it, save it, delete the account.</td>
 </tr>
 <tr>
-<td><code>app/Http/Requests/Settings/ProfileUpdateRequest.php</code></td>
-<td>Validation for the profile form.</td>
+<td data-label="Path"><code>app/<wbr>Http/<wbr>Requests/<wbr>Settings/<wbr>ProfileUpdateReq<wbr>uest.<wbr>php</code></td>
+<td data-label="What it is for">Validation for the profile form.</td>
 </tr>
 <tr>
-<td><code>composer.lock</code></td>
-<td>The exact PHP package versions every install gets. Commit it.</td>
+<td data-label="Path"><code>composer.lock</code></td>
+<td data-label="What it is for">The exact PHP package versions every install gets. Commit it.</td>
 </tr>
 <tr>
-<td><code>package-lock.json</code></td>
-<td>The exact npm package versions, with their integrity hashes. Commit it.</td>
+<td data-label="Path"><code>package-lock.<wbr>json</code></td>
+<td data-label="What it is for">The exact npm package versions, with their integrity hashes. Commit it.</td>
 </tr>
 <tr>
-<td><code>public/logo.svg</code></td>
-<td>Laravel's logo, left from the Vue starter kit; no page uses it. Replace it or delete it.</td>
+<td data-label="Path"><code>public/logo.svg</code></td>
+<td data-label="What it is for">Laravel's logo, left from the Vue starter kit; no page uses it. Replace it or delete it.</td>
 </tr>
 <tr>
-<td><code>renovate.json</code></td>
-<td>Renovate's settings for dependency update merge requests.</td>
+<td data-label="Path"><code>renovate.json</code></td>
+<td data-label="What it is for">Renovate's settings for dependency update merge requests.</td>
 </tr>
 <tr>
-<td><code>resources/js/components/DeleteUser.vue</code></td>
-<td>The delete-account section of the profile page, with its confirmation dialog.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>components/<wbr>DeleteUser.<wbr>vue</code></td>
+<td data-label="What it is for">The delete-account section of the profile page, with its confirmation dialog.</td>
 </tr>
 <tr>
-<td><code>resources/js/layouts/app/AppHeaderLayout.vue</code></td>
-<td>The header-only shell: links in the app bar, no sidebar. Point <code>resources/js/layouts/AppLayout.vue</code> at it to switch.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>layouts/<wbr>app/<wbr>AppHeaderLayout.<wbr>vue</code></td>
+<td data-label="What it is for">The header-only shell: links in the app bar, no sidebar. Point <code>resources/<wbr>js/<wbr>layouts/<wbr>AppLayout.<wbr>vue</code> at it to switch.</td>
 </tr>
 <tr>
-<td><code>resources/js/layouts/settings/Layout.vue</code></td>
-<td>The settings pages' layout, with their own side navigation.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>layouts/<wbr>settings/<wbr>Layout.<wbr>vue</code></td>
+<td data-label="What it is for">The settings pages' layout, with their own side navigation.</td>
 </tr>
 <tr>
-<td><code>resources/js/pages/settings/</code></td>
-<td>The settings pages: profile and appearance.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>pages/<wbr>settings/</code></td>
+<td data-label="What it is for">The settings pages: profile and appearance.</td>
 </tr>
 <tr>
-<td><code>resources/js/pages/Welcome.vue</code></td>
-<td>The public home page, before sign-in.</td>
+<td data-label="Path"><code>resources/<wbr>js/<wbr>pages/<wbr>Welcome.<wbr>vue</code></td>
+<td data-label="What it is for">The public home page, before sign-in.</td>
 </tr>
 <tr>
-<td><code>routes/settings.php</code></td>
-<td>The settings routes, signed in: profile and appearance.</td>
+<td data-label="Path"><code>routes/<wbr>settings.<wbr>php</code></td>
+<td data-label="What it is for">The settings routes, signed in: profile and appearance.</td>
 </tr>
 <tr>
-<td><code>tests/Feature/</code></td>
-<td>Feature tests: routes, sign-in, headers, health checks and the stack's wiring. A few guard WELD's own files and go when you strip them; Making WELD yours lists them.</td>
+<td data-label="Path"><code>tests/Feature/</code></td>
+<td data-label="What it is for">Feature tests: routes, sign-in, headers, health checks and the stack's wiring. A few guard WELD's own files and go when you strip them; Making WELD yours lists them.</td>
 </tr>
 <tr>
-<td><code>tests/Unit/</code></td>
-<td>Unit tests, many of them for WELD's own tooling and CI wiring, which go with that tooling when you strip it.</td>
+<td data-label="Path"><code>tests/Unit/</code></td>
+<td data-label="What it is for">Unit tests, many of them for WELD's own tooling and CI wiring, which go with that tooling when you strip it.</td>
 </tr>
 </tbody>
 </table></div>
@@ -389,68 +389,68 @@ through HELMET's front controller.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>.npmrc</code></td>
-<td>npm settings from Squire's Vue kit: no install scripts, an audit on every install, and a minimum release age.</td>
+<td data-label="Path"><code>.npmrc</code></td>
+<td data-label="What it is for">npm settings from Squire's Vue kit: no install scripts, an audit on every install, and a minimum release age.</td>
 </tr>
 <tr>
-<td><code>bin/agent-ready.php</code></td>
-<td>Squire's agent-ready kit: the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> in <code>site/</code> (<code>composer site:agent-ready</code>).</td>
+<td data-label="Path"><code>bin/<wbr>agent-ready.<wbr>php</code></td>
+<td data-label="What it is for">Squire's agent-ready kit: the Markdown twins, <code>llms.txt</code>, <code>llms-full.txt</code>, <code>robots.txt</code> and <code>sitemap.xml</code> in <code>site/</code> (<code>composer site:<wbr>agent-ready</code>).</td>
 </tr>
 <tr>
-<td><code>bin/docs-site.php</code></td>
-<td>Squire's docs builder, the same bytes in every stack repo: builds <code>site/docs/</code> from <code>docs/</code> (<code>composer docs</code>) and fills this page's tables.</td>
+<td data-label="Path"><code>bin/<wbr>docs-site.<wbr>php</code></td>
+<td data-label="What it is for">Squire's docs builder, the same bytes in every stack repo: builds <code>site/docs/</code> from <code>docs/</code> (<code>composer docs</code>) and fills this page's tables.</td>
 </tr>
 <tr>
-<td><code>deploy/.gitattributes</code></td>
-<td>LF for every file Citadel runs, CRLF for PowerShell and batch files, Windows checkouts included.</td>
+<td data-label="Path"><code>deploy/.gitattributes</code></td>
+<td data-label="What it is for">LF for every file Citadel runs, CRLF for PowerShell and batch files, Windows checkouts included.</td>
 </tr>
 <tr>
-<td><code>deploy/.gitignore</code></td>
-<td>What the deploy layer keeps out of git.</td>
+<td data-label="Path"><code>deploy/.gitignore</code></td>
+<td data-label="What it is for">What the deploy layer keeps out of git.</td>
 </tr>
 <tr>
-<td><code>deploy/.squire.json</code></td>
-<td>The kit version that wrote <code>deploy/</code> and a hash for each file it pins; <code>squire init --check</code> reads it to report drift.</td>
+<td data-label="Path"><code>deploy/.squire.<wbr>json</code></td>
+<td data-label="What it is for">The kit version that wrote <code>deploy/</code> and a hash for each file it pins; <code>squire init --check</code> reads it to report drift.</td>
 </tr>
 <tr>
-<td><code>deploy/.squire/</code></td>
-<td>The kit's image files: the Citadel and portable Dockerfiles, Apache and PHP settings, and the fallback base.</td>
+<td data-label="Path"><code>deploy/.squire/</code></td>
+<td data-label="What it is for">The kit's image files: the Citadel and portable Dockerfiles, Apache and PHP settings, and the fallback base.</td>
 </tr>
 <tr>
-<td><code>deploy/build.sh</code></td>
-<td>Image-level tools, run once while Citadel builds the image, before the code is there.</td>
+<td data-label="Path"><code>deploy/build.sh</code></td>
+<td data-label="What it is for">Image-level tools, run once while Citadel builds the image, before the code is there.</td>
 </tr>
 <tr>
-<td><code>deploy/composer.json</code></td>
-<td>The front page deploy layer's own PHP dependencies (HELMET, CREED, PROCTOR).</td>
+<td data-label="Path"><code>deploy/<wbr>composer.<wbr>json</code></td>
+<td data-label="What it is for">The front page deploy layer's own PHP dependencies (HELMET, CREED, PROCTOR).</td>
 </tr>
 <tr>
-<td><code>deploy/composer.lock</code></td>
-<td>The deploy layer's exact package versions.</td>
+<td data-label="Path"><code>deploy/<wbr>composer.<wbr>lock</code></td>
+<td data-label="What it is for">The deploy layer's exact package versions.</td>
 </tr>
 <tr>
-<td><code>deploy/deployments/</code></td>
-<td>One-time steps Citadel runs once per file name when the container starts; the first runs the release script.</td>
+<td data-label="Path"><code>deploy/<wbr>deployments/</code></td>
+<td data-label="What it is for">One-time steps Citadel runs once per file name when the container starts; the first runs the release script.</td>
 </tr>
 <tr>
-<td><code>deploy/health.php</code></td>
-<td>Citadel's health check, with no framework boot and no artisan.</td>
+<td data-label="Path"><code>deploy/<wbr>health.<wbr>php</code></td>
+<td data-label="What it is for">Citadel's health check, with no framework boot and no artisan.</td>
 </tr>
 <tr>
-<td><code>deploy/oracle-check.php</code></td>
-<td>The plain-language Oracle connection check that <code>php artisan oracle:check</code> runs.</td>
+<td data-label="Path"><code>deploy/<wbr>oracle-check.<wbr>php</code></td>
+<td data-label="What it is for">The plain-language Oracle connection check that <code>php artisan oracle:<wbr>check</code> runs.</td>
 </tr>
 <tr>
-<td><code>deploy/parity.json</code></td>
-<td>Parity's settings for running the deploy layer on your computer, on Citadel's own image.</td>
+<td data-label="Path"><code>deploy/<wbr>parity.<wbr>json</code></td>
+<td data-label="What it is for">Parity's settings for running the deploy layer on your computer, on Citadel's own image.</td>
 </tr>
 <tr>
-<td><code>deploy/public/</code></td>
-<td>The front page's web root: HELMET's front controller, the <code>/up</code> health endpoint and the rewrite rules.</td>
+<td data-label="Path"><code>deploy/public/</code></td>
+<td data-label="What it is for">The front page's web root: HELMET's front controller, the <code>/up</code> health endpoint and the rewrite rules.</td>
 </tr>
 <tr>
-<td><code>deploy/scripts/</code></td>
-<td>The release script: safe to run twice, run by the first-release hook and by a Quick Update.</td>
+<td data-label="Path"><code>deploy/scripts/</code></td>
+<td data-label="What it is for">The release script: safe to run twice, run by the first-release hook and by a Quick Update.</td>
 </tr>
 </tbody>
 </table></div>
@@ -468,8 +468,8 @@ each Preflight release, never by hand.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>tools/a11y/</code></td>
-<td>Preflight's accessibility checker (axe in a real Chromium), copied in and pinned byte for byte by <code>tests/Unit/A11yCheckerPinTest.php</code>.</td>
+<td data-label="Path"><code>tools/a11y/</code></td>
+<td data-label="What it is for">Preflight's accessibility checker (axe in a real Chromium), copied in and pinned byte for byte by <code>tests/<wbr>Unit/<wbr>A11yCheckerPinTest.<wbr>php</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -488,140 +488,140 @@ says which, and which checks and tests have to go with them.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>.git-blame-ignore-revs</code></td>
-<td>Whole-file reformat commits that <code>git blame</code> looks past.</td>
+<td data-label="Path"><code>.git-blame-ignore-revs</code></td>
+<td data-label="What it is for">Whole-file reformat commits that <code>git blame</code> looks past.</td>
 </tr>
 <tr>
-<td><code>.github/</code></td>
-<td>The GitHub mirror's CI: Preflight's reusable workflow running <code>composer ci</code>, the regen gate and the front end.</td>
+<td data-label="Path"><code>.github/</code></td>
+<td data-label="What it is for">The GitHub mirror's CI: Preflight's reusable workflow running <code>composer ci</code>, the regen gate and the front end.</td>
 </tr>
 <tr>
-<td><code>.gitlab/</code></td>
-<td>The <code>first-day</code> issue template, where every &quot;This did not work&quot; link on Start here lands.</td>
+<td data-label="Path"><code>.gitlab/</code></td>
+<td data-label="What it is for">The <code>first-day</code> issue template, where every &quot;This did not work&quot; link on Start here lands.</td>
 </tr>
 <tr>
-<td><code>.sourdough/</code></td>
-<td>The regen gate's data: WELD's product file list, the drift already accepted, and a dated report.</td>
+<td data-label="Path"><code>.sourdough/</code></td>
+<td data-label="What it is for">The regen gate's data: WELD's product file list, the drift already accepted, and a dated report.</td>
 </tr>
 <tr>
-<td><code>agent-ready.json</code></td>
-<td>Settings for Squire's agent-ready kit: which folder is the site and which README it reads.</td>
+<td data-label="Path"><code>agent-ready.<wbr>json</code></td>
+<td data-label="What it is for">Settings for Squire's agent-ready kit: which folder is the site and which README it reads.</td>
 </tr>
 <tr>
-<td><code>app/Support/FileMap.php</code></td>
-<td>The logic behind this page: matches every tracked file to one entry of <code>docs/file-map.json</code>.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>FileMap.<wbr>php</code></td>
+<td data-label="What it is for">The logic behind this page: matches every tracked file to one entry of <code>docs/<wbr>file-map.<wbr>json</code>.</td>
 </tr>
 <tr>
-<td><code>app/Support/PracticesSync.php</code></td>
-<td>The logic behind <code>composer docs:practices</code>: copies each practice's lines from <code>BEST_PRACTICES.md</code> into the guides.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>PracticesSync.<wbr>php</code></td>
+<td data-label="What it is for">The logic behind <code>composer docs:<wbr>practices</code>: copies each practice's lines from <code>BEST_<wbr>PRACTICES.<wbr>md</code> into the guides.</td>
 </tr>
 <tr>
-<td><code>app/Support/RegenCheck.php</code></td>
-<td>The logic behind the regen gate: compares WELD with a fresh Sourdough bake by SHA-256.</td>
+<td data-label="Path"><code>app/<wbr>Support/<wbr>RegenCheck.<wbr>php</code></td>
+<td data-label="What it is for">The logic behind the regen gate: compares WELD with a fresh Sourdough bake by SHA-256.</td>
 </tr>
 <tr>
-<td><code>BEST_PRACTICES.md</code></td>
-<td>WELD's numbered practices (W1 and on), each tagged with how the stack holds it; the guides repeat them.</td>
+<td data-label="Path"><code>BEST_<wbr>PRACTICES.<wbr>md</code></td>
+<td data-label="What it is for">WELD's numbered practices (W1 and on), each tagged with how the stack holds it; the guides repeat them.</td>
 </tr>
 <tr>
-<td><code>bin/cast-versions.php</code></td>
-<td>Refreshes the cast's version labels on the front page and in the README from each part's latest tag (<code>composer cast</code>).</td>
+<td data-label="Path"><code>bin/<wbr>cast-versions.<wbr>php</code></td>
+<td data-label="What it is for">Refreshes the cast's version labels on the front page and in the README from each part's latest tag (<code>composer cast</code>).</td>
 </tr>
 <tr>
-<td><code>bin/file-map.php</code></td>
-<td>Builds this page's tables from the files git tracks and <code>docs/file-map.json</code>, and fails when the two disagree.</td>
+<td data-label="Path"><code>bin/<wbr>file-map.<wbr>php</code></td>
+<td data-label="What it is for">Builds this page's tables from the files git tracks and <code>docs/<wbr>file-map.<wbr>json</code>, and fails when the two disagree.</td>
 </tr>
 <tr>
-<td><code>bin/getting-access.php</code></td>
-<td>Keeps the README's Getting access block in step with its docs page (<code>composer getting-access</code>).</td>
+<td data-label="Path"><code>bin/<wbr>getting-access.<wbr>php</code></td>
+<td data-label="What it is for">Keeps the README's Getting access block in step with its docs page (<code>composer getting-access</code>).</td>
 </tr>
 <tr>
-<td><code>bin/regen-check.php</code></td>
-<td>The regen gate: is WELD still Sourdough's Inertia shape? Fails only on new drift.</td>
+<td data-label="Path"><code>bin/<wbr>regen-check.<wbr>php</code></td>
+<td data-label="What it is for">The regen gate: is WELD still Sourdough's Inertia shape? Fails only on new drift.</td>
 </tr>
 <tr>
-<td><code>bin/start-here-pdf.php</code></td>
-<td>Renders the Start here page as a PDF with PEREGRINE, and checks the PDF is current.</td>
+<td data-label="Path"><code>bin/<wbr>start-here-pdf.<wbr>php</code></td>
+<td data-label="What it is for">Renders the Start here page as a PDF with PEREGRINE, and checks the PDF is current.</td>
 </tr>
 <tr>
-<td><code>bin/sync-practices.php</code></td>
-<td>Rewrites the practice lines in the guides from <code>BEST_PRACTICES.md</code> (<code>composer docs:practices</code>).</td>
+<td data-label="Path"><code>bin/<wbr>sync-practices.<wbr>php</code></td>
+<td data-label="What it is for">Rewrites the practice lines in the guides from <code>BEST_<wbr>PRACTICES.<wbr>md</code> (<code>composer docs:<wbr>practices</code>).</td>
 </tr>
 <tr>
-<td><code>bin/weld.ps1</code></td>
-<td>Windows: <code>test</code> and <code>doctor</code> in the app container; <code>up</code>, <code>down</code> and <code>logs</code> print the Parity commands that replaced them.</td>
+<td data-label="Path"><code>bin/weld.ps1</code></td>
+<td data-label="What it is for">Windows: <code>test</code> and <code>doctor</code> in the app container; <code>up</code>, <code>down</code> and <code>logs</code> print the Parity commands that replaced them.</td>
 </tr>
 <tr>
-<td><code>bin/weld.sh</code></td>
-<td>macOS and Linux: <code>test</code> and <code>doctor</code> in the app container; <code>up</code>, <code>down</code> and <code>logs</code> print the Parity commands that replaced them.</td>
+<td data-label="Path"><code>bin/weld.sh</code></td>
+<td data-label="What it is for">macOS and Linux: <code>test</code> and <code>doctor</code> in the app container; <code>up</code>, <code>down</code> and <code>logs</code> print the Parity commands that replaced them.</td>
 </tr>
 <tr>
-<td><code>CHANGELOG.md</code></td>
-<td>WELD's changes, newest first. Clone only: <code>composer create-project</code> leaves it out.</td>
+<td data-label="Path"><code>CHANGELOG.md</code></td>
+<td data-label="What it is for">WELD's changes, newest first. Clone only: <code>composer create-project</code> leaves it out.</td>
 </tr>
 <tr>
-<td><code>compose.oracle.yaml</code></td>
-<td>An overlay that runs the app in an image with the Oracle driver (oci8).</td>
+<td data-label="Path"><code>compose.<wbr>oracle.<wbr>yaml</code></td>
+<td data-label="What it is for">An overlay that runs the app in an image with the Oracle driver (oci8).</td>
 </tr>
 <tr>
-<td><code>compose.yaml</code></td>
-<td>The local stack: the app service (PHP and Composer, in the pinned Composer image) and Vite. Keep it: <code>bin/weld</code> and the Docker form of <code>.mcp.json</code> run through its app service.</td>
+<td data-label="Path"><code>compose.yaml</code></td>
+<td data-label="What it is for">The local stack: the app service (PHP and Composer, in the pinned Composer image) and Vite. Keep it: <code>bin/weld</code> and the Docker form of <code>.mcp.json</code> run through its app service.</td>
 </tr>
 <tr>
-<td><code>docs/</code></td>
-<td>The docs site's source: pages, nav, theme and screenshots. <code>composer docs</code> builds it into <code>site/docs/</code>.</td>
+<td data-label="Path"><code>docs/</code></td>
+<td data-label="What it is for">The docs site's source: pages, nav, theme and screenshots. <code>composer docs</code> builds it into <code>site/docs/</code>.</td>
 </tr>
 <tr>
-<td><code>docs/file-map.json</code></td>
-<td>This page's source: one entry per file or folder, with its owner and one line.</td>
+<td data-label="Path"><code>docs/<wbr>file-map.<wbr>json</code></td>
+<td data-label="What it is for">This page's source: one entry per file or folder, with its owner and one line.</td>
 </tr>
 <tr>
-<td><code>docs/readme/</code></td>
-<td>The README's art: hero, journey, badges and cast tiles, made by <code>scripts/readme-art/</code>. Clone only: <code>composer create-project</code> leaves them out.</td>
+<td data-label="Path"><code>docs/readme/</code></td>
+<td data-label="What it is for">The README's art: hero, journey, badges and cast tiles, made by <code>scripts/<wbr>readme-art/</code>. Clone only: <code>composer create-project</code> leaves them out.</td>
 </tr>
 <tr>
-<td><code>LICENSE</code></td>
-<td>The MIT license. Keep it or choose your own.</td>
+<td data-label="Path"><code>LICENSE</code></td>
+<td data-label="What it is for">The MIT license. Keep it or choose your own.</td>
 </tr>
 <tr>
-<td><code>MAINTAINING.md</code></td>
-<td>How WELD is built, tested, kept current and released.</td>
+<td data-label="Path"><code>MAINTAINING.md</code></td>
+<td data-label="What it is for">How WELD is built, tested, kept current and released.</td>
 </tr>
 <tr>
-<td><code>README.md</code></td>
-<td>WELD's front door on GitHub and git.wayne.edu. Write your app's own. Clone only: <code>composer create-project</code> leaves it out.</td>
+<td data-label="Path"><code>README.md</code></td>
+<td data-label="What it is for">WELD's front door on GitHub and git.wayne.edu. Write your app's own. Clone only: <code>composer create-project</code> leaves it out.</td>
 </tr>
 <tr>
-<td><code>resources/start-here-pdf.json</code></td>
-<td>What the Start here PDF was rendered from, by SHA-256, so <code>composer start-here:pdf-check</code> can tell it is current.</td>
+<td data-label="Path"><code>resources/<wbr>start-here-pdf.<wbr>json</code></td>
+<td data-label="What it is for">What the Start here PDF was rendered from, by SHA-256, so <code>composer start-here:<wbr>pdf-check</code> can tell it is current.</td>
 </tr>
 <tr>
-<td><code>scripts/a11y.ps1</code></td>
-<td>Windows: the front page's accessibility gate in Docker, the way CI runs it.</td>
+<td data-label="Path"><code>scripts/<wbr>a11y.<wbr>ps1</code></td>
+<td data-label="What it is for">Windows: the front page's accessibility gate in Docker, the way CI runs it.</td>
 </tr>
 <tr>
-<td><code>scripts/a11y.sh</code></td>
-<td>macOS and Linux: the front page's accessibility gate in Docker, the way CI runs it.</td>
+<td data-label="Path"><code>scripts/a11y.sh</code></td>
+<td data-label="What it is for">macOS and Linux: the front page's accessibility gate in Docker, the way CI runs it.</td>
 </tr>
 <tr>
-<td><code>scripts/readme-art/</code></td>
-<td>The generator for the README's art. Clone only: <code>composer create-project</code> leaves them out.</td>
+<td data-label="Path"><code>scripts/<wbr>readme-art/</code></td>
+<td data-label="What it is for">The generator for the README's art. Clone only: <code>composer create-project</code> leaves them out.</td>
 </tr>
 <tr>
-<td><code>SECURITY.md</code></td>
-<td>How to report a vulnerability privately.</td>
+<td data-label="Path"><code>SECURITY.md</code></td>
+<td data-label="What it is for">How to report a vulnerability privately.</td>
 </tr>
 <tr>
-<td><code>site/</code></td>
-<td>The front page at weld.apps.wayne.edu: the page, Start here, brand files, screenshots and the agent-ready files.</td>
+<td data-label="Path"><code>site/</code></td>
+<td data-label="What it is for">The front page at weld.apps.wayne.edu: the page, Start here, brand files, screenshots and the agent-ready files.</td>
 </tr>
 <tr>
-<td><code>site/docs/</code></td>
-<td>The built docs site. Never edit it by hand: <code>composer docs</code> writes it from <code>docs/</code>.</td>
+<td data-label="Path"><code>site/docs/</code></td>
+<td data-label="What it is for">The built docs site. Never edit it by hand: <code>composer docs</code> writes it from <code>docs/</code>.</td>
 </tr>
 <tr>
-<td><code>tests/fixtures/</code></td>
-<td>Saved tag lists for the cast-versions tests.</td>
+<td data-label="Path"><code>tests/fixtures/</code></td>
+<td data-label="What it is for">Saved tag lists for the cast-versions tests.</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="The commands a WELD app runs: the composer scripts, the artisan commands, and the bin/weld pointers to Parity.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="commands.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,24 +55,24 @@ replace them and exit 2, so a script cannot mistake the pointer for a running ap
 </thead>
 <tbody>
 <tr>
-<td><code>test</code></td>
-<td>Run <code>composer ci</code> in the app container</td>
+<td data-label="Command"><code>test</code></td>
+<td data-label="What it does">Run <code>composer ci</code> in the app container</td>
 </tr>
 <tr>
-<td><code>doctor</code></td>
-<td>Run <code>php artisan weld:doctor</code> in the app container</td>
+<td data-label="Command"><code>doctor</code></td>
+<td data-label="What it does">Run <code>php artisan weld:<wbr>doctor</code> in the app container</td>
 </tr>
 <tr>
-<td><code>up</code></td>
-<td>Print <code>parity init --mysql</code> (first time only), <code>parity up</code> and <code>parity test</code>, then exit 2</td>
+<td data-label="Command"><code>up</code></td>
+<td data-label="What it does">Print <code>parity init --mysql</code> (first time only), <code>parity up</code> and <code>parity test</code>, then exit 2</td>
 </tr>
 <tr>
-<td><code>down</code></td>
-<td>Print <code>parity down</code> (<code>parity down --volumes</code> empties the database), then exit 2</td>
+<td data-label="Command"><code>down</code></td>
+<td data-label="What it does">Print <code>parity down</code> (<code>parity down --volumes</code> empties the database), then exit 2</td>
 </tr>
 <tr>
-<td><code>logs</code></td>
-<td>Print <code>parity logs -f</code>, then exit 2</td>
+<td data-label="Command"><code>logs</code></td>
+<td data-label="What it does">Print <code>parity logs -f</code>, then exit 2</td>
 </tr>
 </tbody>
 </table></div>
@@ -102,56 +102,56 @@ parity down
 </thead>
 <tbody>
 <tr>
-<td><code>composer test</code></td>
-<td>Pest, running the PHPUnit class tests and the Pest tests side by side</td>
+<td data-label="Script"><code>composer test</code></td>
+<td data-label="What it does">Pest, running the PHPUnit class tests and the Pest tests side by side</td>
 </tr>
 <tr>
-<td><code>composer lint</code></td>
-<td>Run Pint as a check (<code>pint --test</code>)</td>
+<td data-label="Script"><code>composer lint</code></td>
+<td data-label="What it does">Run Pint as a check (<code>pint --test</code>)</td>
 </tr>
 <tr>
-<td><code>composer lint:gitlab</code></td>
-<td>Write Pint's findings as GitLab Code Quality JSON to <code>pint-codequality.json</code> (<code>[]</code> when clean); the <code>composer-ci</code> job runs it so findings show in the merge request</td>
+<td data-label="Script"><code>composer lint:<wbr>gitlab</code></td>
+<td data-label="What it does">Write Pint's findings as GitLab Code Quality JSON to <code>pint-codequality.<wbr>json</code> (<code>[]</code> when clean); the <code>composer-ci</code> job runs it so findings show in the merge request</td>
 </tr>
 <tr>
-<td><code>composer fix</code></td>
-<td>Apply Pint fixes (<code>pint</code>)</td>
+<td data-label="Script"><code>composer fix</code></td>
+<td data-label="What it does">Apply Pint fixes (<code>pint</code>)</td>
 </tr>
 <tr>
-<td><code>composer analyse</code></td>
-<td>Run PHPStan analysis (<code>phpstan analyse --memory-limit=1G</code>) with Pinstripe's Laravel preset: level 8, Larastan and the banned calls, SQL joined from strings among them</td>
+<td data-label="Script"><code>composer analyse</code></td>
+<td data-label="What it does">Run PHPStan analysis (<code>phpstan analyse --memory-limit=1G</code>) with Pinstripe's Laravel preset: level 8, Larastan and the banned calls, SQL joined from strings among them</td>
 </tr>
 <tr>
-<td><code>composer proctor</code></td>
-<td>PROCTOR against CREED's policy</td>
+<td data-label="Script"><code>composer proctor</code></td>
+<td data-label="What it does">PROCTOR against CREED's policy</td>
 </tr>
 <tr>
-<td><code>composer ziggy</code></td>
-<td>Confirm the Ziggy routes are current: <code>composer ziggy</code>, then <code>git diff --exit-code resources/js/ziggy.*</code></td>
+<td data-label="Script"><code>composer ziggy</code></td>
+<td data-label="What it does">Confirm the Ziggy routes are current: <code>composer ziggy</code>, then <code>git diff --exit-code resources/<wbr>js/<wbr>ziggy.*</code></td>
 </tr>
 <tr>
-<td><code>composer regen-check</code></td>
-<td>Compare a freshly generated Sourdough Inertia app with WELD by SHA-256 and fail only on new drift versus <code>.sourdough/regen-baseline.json</code>; pass <code>--generated &lt;dir&gt;</code> (and optionally <code>--write-baseline</code>) through</td>
+<td data-label="Script"><code>composer regen-check</code></td>
+<td data-label="What it does">Compare a freshly generated Sourdough Inertia app with WELD by SHA-256 and fail only on new drift versus <code>.sourdough/<wbr>regen-baseline.<wbr>json</code>; pass <code>--generated &lt;dir&gt;</code> (and optionally <code>--write-baseline</code>) through</td>
 </tr>
 <tr>
-<td><code>composer ci</code></td>
-<td>Runs <code>composer validate --strict</code>, the tests, Pint, PHPStan, the agent-ready and docs checks and <code>composer audit</code>; it does not run PROCTOR, Ziggy or the JS lint</td>
+<td data-label="Script"><code>composer ci</code></td>
+<td data-label="What it does">Runs <code>composer validate --strict</code>, the tests, Pint, PHPStan, the agent-ready and docs checks and <code>composer audit</code>; it does not run PROCTOR, Ziggy or the JS lint</td>
 </tr>
 <tr>
-<td><code>composer site:agent-ready</code></td>
-<td>Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit)</td>
+<td data-label="Script"><code>composer site:<wbr>agent-ready</code></td>
+<td data-label="What it does">Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit)</td>
 </tr>
 <tr>
-<td><code>composer site:agent-ready-check</code></td>
-<td>Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here</td>
+<td data-label="Script"><code>composer site:<wbr>agent-ready-check</code></td>
+<td data-label="What it does">Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here</td>
 </tr>
 <tr>
-<td><code>composer docs</code></td>
-<td>Write site/docs/ from docs/ with the shared docs builder, and generate docs/changelog.md from CHANGELOG.md</td>
+<td data-label="Script"><code>composer docs</code></td>
+<td data-label="What it does">Write site/docs/ from docs/ with the shared docs builder, and generate docs/changelog.md from CHANGELOG.md</td>
 </tr>
 <tr>
-<td><code>composer docs:check</code></td>
-<td>Fail when the committed docs site is stale or the docs carry findings; writes nothing</td>
+<td data-label="Script"><code>composer docs:<wbr>check</code></td>
+<td data-label="What it does">Fail when the committed docs site is stale or the docs carry findings; writes nothing</td>
 </tr>
 </tbody>
 </table></div>

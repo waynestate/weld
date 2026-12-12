@@ -8,10 +8,10 @@
 <meta name="description" content="Starting an app from WELD: renaming the parts that still say WELD, stripping WELD&#039;s product files so composer ci keeps passing, and adopting Sourdough so feed keeps working.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="making-weld-yours.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -50,28 +50,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.env</code></td>
-<td><code>APP_NAME</code> (<code>.env.example:1</code>). <code>VITE_APP_NAME</code> follows on its own: <code>.env.example:94</code> sets it from <code>${APP_NAME}</code>.</td>
+<td data-label="Where"><code>.env</code></td>
+<td data-label="What to change"><code>APP_NAME</code> (<code>.env.example:1</code>). <code>VITE_APP_NAME</code> follows on its own: <code>.env.example:94</code> sets it from <code>${APP_NAME}</code>.</td>
 </tr>
 <tr>
-<td><code>composer.json</code></td>
-<td><code>name</code> (<code>:3</code>), <code>description</code> (<code>:5</code>), <code>homepage</code> (<code>:6</code>) and <code>support</code> (<code>:7-10</code>)</td>
+<td data-label="Where"><code>composer.json</code></td>
+<td data-label="What to change"><code>name</code> (<code>:3</code>), <code>description</code> (<code>:5</code>), <code>homepage</code> (<code>:6</code>) and <code>support</code> (<code>:7-10</code>)</td>
 </tr>
 <tr>
-<td><code>package.json</code></td>
-<td><code>name</code> (<code>:2</code>)</td>
+<td data-label="Where"><code>package.json</code></td>
+<td data-label="What to change"><code>name</code> (<code>:2</code>)</td>
 </tr>
 <tr>
-<td>Site title</td>
-<td><code>resources/views/app.blade.php:30</code> reads <code>config('app.name')</code>, which is <code>APP_NAME</code> (<code>config/app.php:16</code>); the literal <code>WELD</code> there is only the fallback for when the variable is unset</td>
+<td data-label="Where">Site title</td>
+<td data-label="What to change"><code>resources/<wbr>views/<wbr>app.<wbr>blade.<wbr>php:<wbr>30</code> reads <code>config('app.<wbr>name')</code>, which is <code>APP_NAME</code> (<code>config/<wbr>app.<wbr>php:<wbr>16</code>); the literal <code>WELD</code> there is only the fallback for when the variable is unset</td>
 </tr>
 <tr>
-<td>Header brand</td>
-<td><code>resources/js/components/AppHeader.vue:23</code> falls back to <code>WELD</code> when <code>VITE_APP_NAME</code> is unset</td>
+<td data-label="Where">Header brand</td>
+<td data-label="What to change"><code>resources/<wbr>js/<wbr>components/<wbr>AppHeader.<wbr>vue:<wbr>23</code> falls back to <code>WELD</code> when <code>VITE_APP_NAME</code> is unset</td>
 </tr>
 <tr>
-<td>Git remote</td>
-<td><code>git remote set-url origin &lt;your repo&gt;</code></td>
+<td data-label="Where">Git remote</td>
+<td data-label="What to change"><code>git remote set-url origin &lt;your repo&gt;</code></td>
 </tr>
 </tbody>
 </table></div>

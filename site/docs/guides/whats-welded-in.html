@@ -8,10 +8,10 @@
 <meta name="description" content="The parts welded into WELD and what each does in the app, plus the five adjacent parts of the stack and when an app reaches for them.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="whats-welded-in.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -50,44 +50,44 @@
 </thead>
 <tbody>
 <tr>
-<td>WayneUI</td>
-<td>The interface: Wayne State's design system, 2.0.8 from npm, pinned exactly. Its app bar, sidebar drawer, cards, forms and dialog draw every page, in light and dark, and ESLint keeps any other component kit out (<a rel="noopener" href="https://wayneui.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">WayneUI</td>
+<td data-label="What it does in WELD">The interface: Wayne State's design system, 2.0.8 from npm, pinned exactly. Its app bar, sidebar drawer, cards, forms and dialog draw every page, in light and dark, and ESLint keeps any other component kit out (<a rel="noopener" href="https://wayneui.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>CREED</td>
-<td>The written standards and <code>policy.json</code>: supported PHP, Laravel and Node versions (<a rel="noopener" href="https://creed.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">CREED</td>
+<td data-label="What it does in WELD">The written standards and <code>policy.json</code>: supported PHP, Laravel and Node versions (<a rel="noopener" href="https://creed.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>Pinstripe</td>
-<td>The coding standard, 0.4 in <code>require-dev</code>: PHPStan includes its Laravel preset (level 8 with Larastan, and the banned calls, SQL joined from strings among them) and Pint runs its Laravel preset. ESLint and Prettier run its npm presets (<code>@waynestate/pinstripe</code> <code>^0.4</code>), accessibility rules included (<a rel="noopener" href="https://pinstripe.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">Pinstripe</td>
+<td data-label="What it does in WELD">The coding standard, 0.4 in <code>require-dev</code>: PHPStan includes its Laravel preset (level 8 with Larastan, and the banned calls, SQL joined from strings among them) and Pint runs its Laravel preset. ESLint and Prettier run its npm presets (<code>@waynestate/<wbr>pinstripe</code> <code>^0.4</code>), accessibility rules included (<a rel="noopener" href="https://pinstripe.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>Preflight</td>
-<td>The CI pipeline, from GitLab CI/CD components pinned at 0.15.0: tests on PHP 8.3, 8.4, 8.5 and 8.6, audit, PROCTOR, accessibility, SBOM, secret detection, the MySQL 5.6 migrate job and portability (<a rel="noopener" href="https://preflight.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">Preflight</td>
+<td data-label="What it does in WELD">The CI pipeline, from GitLab CI/CD components pinned at 0.15.0: tests on PHP 8.3, 8.4, 8.5 and 8.6, audit, PROCTOR, accessibility, SBOM, secret detection, the MySQL 5.6 migrate job and portability (<a rel="noopener" href="https://preflight.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>PROCTOR</td>
-<td>The checks, run in CI and as the deploy gate (<a rel="noopener" href="https://proctor.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">PROCTOR</td>
+<td data-label="What it does in WELD">The checks, run in CI and as the deploy gate (<a rel="noopener" href="https://proctor.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>SESAME</td>
-<td>Sign-in: CAS, Entra ID (OpenID Connect) and the auth gateway driver, and app-native sessions (<a rel="noopener" href="https://sesame.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">SESAME</td>
+<td data-label="What it does in WELD">Sign-in: CAS, Entra ID (OpenID Connect) and the auth gateway driver, and app-native sessions (<a rel="noopener" href="https://sesame.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>HELMET</td>
-<td>The baseline runtime: security headers and CSP, sessions, trusted proxies, <code>/up</code> and the <code>/ready</code> readiness route (<a rel="noopener" href="https://helmet.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">HELMET</td>
+<td data-label="What it does in WELD">The baseline runtime: security headers and CSP, sessions, trusted proxies, <code>/up</code> and the <code>/ready</code> readiness route (<a rel="noopener" href="https://helmet.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>ADVISOR</td>
-<td>The stack's read-only MCP server for coding agents, in <code>require-dev</code> (<a rel="noopener" href="https://advisor.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">ADVISOR</td>
+<td data-label="What it does in WELD">The stack's read-only MCP server for coding agents, in <code>require-dev</code> (<a rel="noopener" href="https://advisor.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>Squire</td>
-<td>The deploy kit in <code>deploy/</code>, at 0.13.1: the Citadel image, an idempotent release script and one portable image for other hosts (<a rel="noopener" href="https://squire.apps.wayne.edu/llms.txt">agent docs</a>)</td>
+<td data-label="Part">Squire</td>
+<td data-label="What it does in WELD">The deploy kit in <code>deploy/</code>, at 0.13.1: the Citadel image, an idempotent release script and one portable image for other hosts (<a rel="noopener" href="https://squire.apps.wayne.edu/llms.txt">agent docs</a>)</td>
 </tr>
 <tr>
-<td>Ziggy</td>
-<td>Route names as URLs: the route list ships inside the Vite bundle, so <code>route()</code> works in Vue templates and scripts without an inline script</td>
+<td data-label="Part">Ziggy</td>
+<td data-label="What it does in WELD">Route names as URLs: the route list ships inside the Vite bundle, so <code>route()</code> works in Vue templates and scripts without an inline script</td>
 </tr>
 </tbody>
 </table></div>

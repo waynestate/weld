@@ -4,6 +4,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased
 
+- Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Fixed: `git archive` and the Composer package export now drop only the root `README.md` and `CHANGELOG.md`. The unanchored `.gitattributes` patterns also dropped `deploy/.squire/README.md`, which Squire needs; `tests/Unit/ExportIgnoreTest.php` holds the line.
 
 - Fixed: the nightly `regen-gate` failed on two new Sourdough 1.2.5 files, `.squire.json` (the bake's own Squire kit record) and `public/robots.txt` (Sourdough's crawler-blocking template; WELD keeps Laravel's allow-all file). Both are intended drift and are now recorded in `.sourdough/regen-baseline.json`. The README "Current versions" line and the front page weld log follow the latest tags (PROCTOR 1.1.0, Sourdough 1.2.5).

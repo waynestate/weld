@@ -1132,6 +1132,7 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Fixed: `git archive` and the Composer package export now drop only the root `README.md` and `CHANGELOG.md`. The unanchored `.gitattributes` patterns also dropped `deploy/.squire/README.md`, which Squire needs; `tests/Unit/ExportIgnoreTest.php` holds the line.
 - Fixed: the nightly `regen-gate` failed on two new Sourdough 1.2.5 files, `.squire.json` (the bake's own Squire kit record) and `public/robots.txt` (Sourdough's crawler-blocking template; WELD keeps Laravel's allow-all file). Both are intended drift and are now recorded in `.sourdough/regen-baseline.json`. The README "Current versions" line and the front page weld log follow the latest tags (PROCTOR 1.1.0, Sourdough 1.2.5).
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.

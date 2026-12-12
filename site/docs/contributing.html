@@ -8,10 +8,10 @@
 <meta name="description" content="How to contribute to WELD: the canonical repository, the mirrors, the checks and the release path.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/weld.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="contributing.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -69,20 +69,20 @@ the Parity commands now (the stack's D-087).</p>
 </thead>
 <tbody>
 <tr>
-<td>PROCTOR against CREED's policy</td>
-<td><code>composer proctor</code></td>
+<td data-label="Check">PROCTOR against CREED's policy</td>
+<td data-label="Command"><code>composer proctor</code></td>
 </tr>
 <tr>
-<td>Ziggy routes are current</td>
-<td><code>composer ziggy</code>, then <code>git diff --exit-code resources/js/ziggy.*</code></td>
+<td data-label="Check">Ziggy routes are current</td>
+<td data-label="Command"><code>composer ziggy</code>, then <code>git diff --exit-code resources/<wbr>js/<wbr>ziggy.*</code></td>
 </tr>
 <tr>
-<td>JS lint, format and types</td>
-<td><code>npm run lint</code> (pure check, includes the WayneUI-only import rule), <code>npm run fix</code> (apply fixes), <code>npm run format:check</code>, <code>npm run typecheck</code></td>
+<td data-label="Check">JS lint, format and types</td>
+<td data-label="Command"><code>npm run lint</code> (pure check, includes the WayneUI-only import rule), <code>npm run fix</code> (apply fixes), <code>npm run format:<wbr>check</code>, <code>npm run typecheck</code></td>
 </tr>
 <tr>
-<td>Production assets</td>
-<td><code>npm run build</code></td>
+<td data-label="Check">Production assets</td>
+<td data-label="Command"><code>npm run build</code></td>
 </tr>
 </tbody>
 </table></div>

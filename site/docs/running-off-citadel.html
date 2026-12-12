@@ -8,10 +8,10 @@
 <meta name="description" content="The per-platform contract for running WELD off Citadel: how traffic reaches the app, where logs go, what may be written, which user runs it, how the platform knows it is alive, and what to run after every deploy.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css">
-<link rel="stylesheet" href="../docs/theme/weld.css">
+<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="running-off-citadel.md">
-<script src="../assets/docs.js" defer></script>
+<script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -63,36 +63,36 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </thead>
 <tbody>
 <tr>
-<td>Config</td>
-<td>Environment only. No <code>.env</code> in the image; <code>env()</code> calls live in <code>config/</code> (W9). Set <code>APP_URL</code> to the real host (W17) and keep <code>APP_DEBUG=false</code> in production (W26).</td>
+<td data-label="Concern">Config</td>
+<td data-label="Contract">Environment only. No <code>.env</code> in the image; <code>env()</code> calls live in <code>config/</code> (W9). Set <code>APP_URL</code> to the real host (W17) and keep <code>APP_DEBUG=false</code> in production (W26).</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>LOG_CHANNEL=stderr</code> (<code>.env.example:18</code>). Everything goes to <code>php://stderr</code>; nothing under <code>storage/logs</code> (W14).</td>
+<td data-label="Concern">Logs</td>
+<td data-label="Contract"><code>LOG_<wbr>CHANNEL=stderr</code> (<code>.env.example:18</code>). Everything goes to <code>php://stderr</code>; nothing under <code>storage/logs</code> (W14).</td>
 </tr>
 <tr>
-<td>Writable paths</td>
-<td><code>storage/</code> and <code>bootstrap/cache/</code> only, plus <code>/tmp</code> (W14).</td>
+<td data-label="Concern">Writable paths</td>
+<td data-label="Contract"><code>storage/</code> and <code>bootstrap/<wbr>cache/</code> only, plus <code>/tmp</code> (W14).</td>
 </tr>
 <tr>
-<td>Sessions and cache</td>
-<td>A shared store, even for one replica: <code>SESSION_DRIVER=database</code> (<code>.env.example:30</code>) and <code>CACHE_STORE=database</code> (<code>.env.example:40</code>), because every deploy overlaps old and new containers (W15).</td>
+<td data-label="Concern">Sessions and cache</td>
+<td data-label="Contract">A shared store, even for one replica: <code>SESSION_<wbr>DRIVER=database</code> (<code>.env.example:30</code>) and <code>CACHE_<wbr>STORE=database</code> (<code>.env.example:40</code>), because every deploy overlaps old and new containers (W15).</td>
 </tr>
 <tr>
-<td>User</td>
-<td>Non-root. The portable image declares <code>USER 10001:0</code> and never depends on a <code>www-data</code> entry; any UID in group 0 runs it (W13).</td>
+<td data-label="Concern">User</td>
+<td data-label="Contract">Non-root. The portable image declares <code>USER 10001:0</code> and never depends on a <code>www-data</code> entry; any UID in group 0 runs it (W13).</td>
 </tr>
 <tr>
-<td>Processes</td>
-<td>One image, four roles by <code>SQUIRE_ROLE</code>: <code>web</code> (Apache on 8080), <code>worker</code> (<code>queue:work --tries=3 --max-time=3600 --sleep=3</code>), <code>scheduler</code> (<code>schedule:work</code>, with <code>QUEUE_WORKER_MODE=none</code>) and <code>migrate</code> (once per release) (W8, W24).</td>
+<td data-label="Concern">Processes</td>
+<td data-label="Contract">One image, four roles by <code>SQUIRE_ROLE</code>: <code>web</code> (Apache on 8080), <code>worker</code> (<code>queue:<wbr>work --tries=3 --max-time=3600 --sleep=3</code>), <code>scheduler</code> (<code>schedule:work</code>, with <code>QUEUE_<wbr>WORKER_<wbr>MODE=none</code>) and <code>migrate</code> (once per release) (W8, W24).</td>
 </tr>
 <tr>
-<td>Health</td>
-<td><code>/up</code>, registered in <code>bootstrap/app.php</code>: 200 when the framework boots, and it never checks the database, so a database blip cannot kill every replica (W11).</td>
+<td data-label="Concern">Health</td>
+<td data-label="Contract"><code>/up</code>, registered in <code>bootstrap/<wbr>app.<wbr>php</code>: 200 when the framework boots, and it never checks the database, so a database blip cannot kill every replica (W11).</td>
 </tr>
 <tr>
-<td>After every deploy</td>
-<td>Run <code>php artisan weld:doctor</code> in the app container. One PASS, WARN or FAIL line per check; exit code 1 when anything FAILs, so it works as a gate.</td>
+<td data-label="Concern">After every deploy</td>
+<td data-label="Contract">Run <code>php artisan weld:<wbr>doctor</code> in the app container. One PASS, WARN or FAIL line per check; exit code 1 when anything FAILs, so it works as a gate.</td>
 </tr>
 </tbody>
 </table></div>
@@ -106,36 +106,36 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </thead>
 <tbody>
 <tr>
-<td>Traffic</td>
-<td>One container per app, behind Citadel's front-end proxy (HA-Proxy).</td>
+<td data-label="Concern">Traffic</td>
+<td data-label="How it works">One container per app, behind Citadel's front-end proxy (HA-Proxy).</td>
 </tr>
 <tr>
-<td>Trusted proxies</td>
-<td><code>HELMET_PRESET=citadel</code>: trust only the proxy in front, never <code>*</code> (W17).</td>
+<td data-label="Concern">Trusted proxies</td>
+<td data-label="How it works"><code>HELMET_<wbr>PRESET=citadel</code>: trust only the proxy in front, never <code>*</code> (W17).</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>php://stderr</code>, captured by the platform. File logging is the one case where a path is tolerated here: legacy apps wrote <code>storage/logs/laravel.log</code> <strong>(check)</strong>. The portable baseline keeps <code>storage/logs</code> empty (W14).</td>
+<td data-label="Concern">Logs</td>
+<td data-label="How it works"><code>php://stderr</code>, captured by the platform. File logging is the one case where a path is tolerated here: legacy apps wrote <code>storage/<wbr>logs/<wbr>laravel.<wbr>log</code> <strong>(check)</strong>. The portable baseline keeps <code>storage/logs</code> empty (W14).</td>
 </tr>
 <tr>
-<td>Writable paths</td>
-<td><code>storage/</code>, <code>bootstrap/cache/</code>.</td>
+<td data-label="Concern">Writable paths</td>
+<td data-label="How it works"><code>storage/</code>, <code>bootstrap/<wbr>cache/</code>.</td>
 </tr>
 <tr>
-<td>User</td>
-<td>Set by the Citadel image <strong>(check)</strong>.</td>
+<td data-label="Concern">User</td>
+<td data-label="How it works">Set by the Citadel image <strong>(check)</strong>.</td>
 </tr>
 <tr>
-<td>Health</td>
-<td><code>/up</code>.</td>
+<td data-label="Concern">Health</td>
+<td data-label="How it works"><code>/up</code>.</td>
 </tr>
 <tr>
-<td>Queue</td>
-<td>No queue workers on Citadel. <code>QUEUE_WORKER_MODE=scheduler</code> (the <code>.env.example</code> default) schedules a short <code>queue:work --stop-when-empty --max-time=50 --tries=3</code> every minute (W19).</td>
+<td data-label="Concern">Queue</td>
+<td data-label="How it works">No queue workers on Citadel. <code>QUEUE_<wbr>WORKER_<wbr>MODE=scheduler</code> (the <code>.env.example</code> default) schedules a short <code>queue:<wbr>work --stop-when-empty --max-time=50 --tries=3</code> every minute (W19).</td>
 </tr>
 <tr>
-<td>After deploy</td>
-<td><code>php artisan weld:doctor</code> in the app container.</td>
+<td data-label="Concern">After deploy</td>
+<td data-label="How it works"><code>php artisan weld:<wbr>doctor</code> in the app container.</td>
 </tr>
 </tbody>
 </table></div>
@@ -149,36 +149,36 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </thead>
 <tbody>
 <tr>
-<td>Traffic</td>
-<td>The OpenShift router fronts the route and forwards to the pod.</td>
+<td data-label="Concern">Traffic</td>
+<td data-label="How it works">The OpenShift router fronts the route and forwards to the pod.</td>
 </tr>
 <tr>
-<td>Trusted proxies</td>
-<td><code>HELMET_PROXIES=&lt;router address&gt;</code>, and the same address in TRUSTED_PROXIES: trust the router only (W17). There is no <code>openshift</code> preset; setting one throws.</td>
+<td data-label="Concern">Trusted proxies</td>
+<td data-label="How it works"><code>HELMET_<wbr>PROXIES=&lt;router address&gt;</code>, and the same address in TRUSTED_PROXIES: trust the router only (W17). There is no <code>openshift</code> preset; setting one throws.</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>php://stderr</code>; read them with <code>oc logs</code>.</td>
+<td data-label="Concern">Logs</td>
+<td data-label="How it works"><code>php://stderr</code>; read them with <code>oc logs</code>.</td>
 </tr>
 <tr>
-<td>Writable paths</td>
-<td><code>storage/</code>, <code>bootstrap/cache/</code>.</td>
+<td data-label="Concern">Writable paths</td>
+<td data-label="How it works"><code>storage/</code>, <code>bootstrap/<wbr>cache/</code>.</td>
 </tr>
 <tr>
-<td>User</td>
-<td>OpenShift assigns a random UID in group 0 with capabilities dropped (W13). The portable image already made <code>storage/</code>, <code>bootstrap/cache/</code> and Apache's folders group-owned and group-writable (<code>chgrp -R 0</code>, <code>chmod -R g=u</code>), so it runs as that UID unchanged.</td>
+<td data-label="Concern">User</td>
+<td data-label="How it works">OpenShift assigns a random UID in group 0 with capabilities dropped (W13). The portable image already made <code>storage/</code>, <code>bootstrap/<wbr>cache/</code> and Apache's folders group-owned and group-writable (<code>chgrp -R 0</code>, <code>chmod -R g=u</code>), so it runs as that UID unchanged.</td>
 </tr>
 <tr>
-<td>Processes</td>
-<td>A Deployment each for <code>web</code> (<code>SQUIRE_ROLE=web</code>, container port 8080) and <code>worker</code>, one replica of <code>scheduler</code>, and a Job (or a pre-deploy hook) for <code>migrate</code> (W8).</td>
+<td data-label="Concern">Processes</td>
+<td data-label="How it works">A Deployment each for <code>web</code> (<code>SQUIRE_ROLE=web</code>, container port 8080) and <code>worker</code>, one replica of <code>scheduler</code>, and a Job (or a pre-deploy hook) for <code>migrate</code> (W8).</td>
 </tr>
 <tr>
-<td>Health</td>
-<td>Liveness probe: HTTP GET <code>/up</code> on 8080. It answers for any <code>Host</code> over plain HTTP, before trusted hosts, sessions and auth (W11).</td>
+<td data-label="Concern">Health</td>
+<td data-label="How it works">Liveness probe: HTTP GET <code>/up</code> on 8080. It answers for any <code>Host</code> over plain HTTP, before trusted hosts, sessions and auth (W11).</td>
 </tr>
 <tr>
-<td>After deploy</td>
-<td><code>oc exec deploy/&lt;app&gt; -- php artisan weld:doctor</code>.</td>
+<td data-label="Concern">After deploy</td>
+<td data-label="How it works"><code>oc exec deploy/<wbr>&lt;app&gt; -- php artisan weld:<wbr>doctor</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -192,36 +192,36 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </thead>
 <tbody>
 <tr>
-<td>Traffic</td>
-<td>Coolify's Traefik instance fronts the app and routes by domain.</td>
+<td data-label="Concern">Traffic</td>
+<td data-label="How it works">Coolify's Traefik instance fronts the app and routes by domain.</td>
 </tr>
 <tr>
-<td>Trusted proxies</td>
-<td><code>HELMET_PROXIES=&lt;Traefik container address&gt;</code>, and the same address in TRUSTED_PROXIES (W17). There is no <code>coolify</code> preset; setting one throws.</td>
+<td data-label="Concern">Trusted proxies</td>
+<td data-label="How it works"><code>HELMET_<wbr>PROXIES=&lt;Traefik container address&gt;</code>, and the same address in TRUSTED_PROXIES (W17). There is no <code>coolify</code> preset; setting one throws.</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>php://stderr</code>; Coolify shows the container logs.</td>
+<td data-label="Concern">Logs</td>
+<td data-label="How it works"><code>php://stderr</code>; Coolify shows the container logs.</td>
 </tr>
 <tr>
-<td>Writable paths</td>
-<td><code>storage/</code>, <code>bootstrap/cache/</code>, on a persistent volume so they survive redeploys.</td>
+<td data-label="Concern">Writable paths</td>
+<td data-label="How it works"><code>storage/</code>, <code>bootstrap/<wbr>cache/</code>, on a persistent volume so they survive redeploys.</td>
 </tr>
 <tr>
-<td>User</td>
-<td>Whatever the image declares: <code>10001:0</code> for the portable image (W13).</td>
+<td data-label="Concern">User</td>
+<td data-label="How it works">Whatever the image declares: <code>10001:0</code> for the portable image (W13).</td>
 </tr>
 <tr>
-<td>Processes</td>
-<td>Deploy the portable image's Dockerfile, or run the app through Parity: <code>parity up</code>, <code>parity test</code>, <code>parity down</code> from the committed <code>deploy/parity.json</code> (W8).</td>
+<td data-label="Concern">Processes</td>
+<td data-label="How it works">Deploy the portable image's Dockerfile, or run the app through Parity: <code>parity up</code>, <code>parity test</code>, <code>parity down</code> from the committed <code>deploy/<wbr>parity.<wbr>json</code> (W8).</td>
 </tr>
 <tr>
-<td>Health</td>
-<td>A Dockerfile <code>HEALTHCHECK</code> takes precedence over the dashboard check (W12). The portable image's runs <code>squire-entrypoint health</code>: <code>health.php</code> asks the web role's <code>/up</code>, and the other roles are healthy while they run. A dashboard check instead needs <code>curl</code> or <code>wget</code> in the image. Traefik stops routing to an unhealthy container.</td>
+<td data-label="Concern">Health</td>
+<td data-label="How it works">A Dockerfile <code>HEALTHCHECK</code> takes precedence over the dashboard check (W12). The portable image's runs <code>squire-entrypoint health</code>: <code>health.php</code> asks the web role's <code>/up</code>, and the other roles are healthy while they run. A dashboard check instead needs <code>curl</code> or <code>wget</code> in the image. Traefik stops routing to an unhealthy container.</td>
 </tr>
 <tr>
-<td>After deploy</td>
-<td>Exec into the app container and run <code>php artisan weld:doctor</code>.</td>
+<td data-label="Concern">After deploy</td>
+<td data-label="How it works">Exec into the app container and run <code>php artisan weld:<wbr>doctor</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -235,32 +235,32 @@ Laravel's own proxy list has its own variable: set TRUSTED_PROXIES to the same a
 </thead>
 <tbody>
 <tr>
-<td>Traffic</td>
-<td>Direct to the container, or your own reverse proxy in front. With no proxy, trust no forwarded headers: <code>HELMET_PRESET=docker</code> <strong>(check)</strong> (W17).</td>
+<td data-label="Concern">Traffic</td>
+<td data-label="How it works">Direct to the container, or your own reverse proxy in front. With no proxy, trust no forwarded headers: <code>HELMET_<wbr>PRESET=docker</code> <strong>(check)</strong> (W17).</td>
 </tr>
 <tr>
-<td>Logs</td>
-<td><code>php://stderr</code>, and Apache's logs to stdout and stderr; follow them with <code>docker compose logs -f web worker scheduler</code>.</td>
+<td data-label="Concern">Logs</td>
+<td data-label="How it works"><code>php://stderr</code>, and Apache's logs to stdout and stderr; follow them with <code>docker compose logs -f web worker scheduler</code>.</td>
 </tr>
 <tr>
-<td>Writable paths</td>
-<td>Mount <code>storage/</code> and <code>bootstrap/cache/</code> as volumes so data survives the container.</td>
+<td data-label="Concern">Writable paths</td>
+<td data-label="How it works">Mount <code>storage/</code> and <code>bootstrap/<wbr>cache/</code> as volumes so data survives the container.</td>
 </tr>
 <tr>
-<td>User</td>
-<td>Non-root <code>USER</code> in the image (W13); try OpenShift's way with <code>SQUIRE_PORTABLE_USER=1000123:0</code>.</td>
+<td data-label="Concern">User</td>
+<td data-label="How it works">Non-root <code>USER</code> in the image (W13); try OpenShift's way with <code>SQUIRE_<wbr>PORTABLE_<wbr>USER=1000123:<wbr>0</code>.</td>
 </tr>
 <tr>
-<td>Processes</td>
-<td>The <code>migrate</code>, <code>web</code>, <code>worker</code> and <code>scheduler</code> services, one image, through Parity (W8).</td>
+<td data-label="Concern">Processes</td>
+<td data-label="How it works">The <code>migrate</code>, <code>web</code>, <code>worker</code> and <code>scheduler</code> services, one image, through Parity (W8).</td>
 </tr>
 <tr>
-<td>Health</td>
-<td><code>HEALTHCHECK</code> in the image (W12).</td>
+<td data-label="Concern">Health</td>
+<td data-label="How it works"><code>HEALTHCHECK</code> in the image (W12).</td>
 </tr>
 <tr>
-<td>After deploy</td>
-<td><code>docker compose exec app php artisan weld:doctor</code>.</td>
+<td data-label="Concern">After deploy</td>
+<td data-label="How it works"><code>docker compose exec app php artisan weld:<wbr>doctor</code>.</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="What is on the bench today: the state of every part welded into WELD.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="status.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,68 +54,68 @@ For what each part does in WELD, see <a href="../guides/whats-welded-in.html">Wh
 </thead>
 <tbody>
 <tr>
-<td><code>composer.json</code></td>
-<td><code>waynestate/weld</code>, requires PHP <code>^8.3</code>, and the lock file resolves for 8.3.0</td>
+<td data-label="Item"><code>composer.json</code></td>
+<td data-label="Value"><code>waynestate/weld</code>, requires PHP <code>^8.3</code>, and the lock file resolves for 8.3.0</td>
 </tr>
 <tr>
-<td>Framework</td>
-<td>Laravel 13 with Inertia 3 and Vue 3</td>
+<td data-label="Item">Framework</td>
+<td data-label="Value">Laravel 13 with Inertia 3 and Vue 3</td>
 </tr>
 <tr>
-<td><code>.env.example</code></td>
-<td>sets <code>APP_NAME=WELD</code>, <code>LOG_CHANNEL=stderr</code> and <code>SESSION_DRIVER=database</code></td>
+<td data-label="Item"><code>.env.example</code></td>
+<td data-label="Value">sets <code>APP_NAME=WELD</code>, <code>LOG_<wbr>CHANNEL=stderr</code> and <code>SESSION_<wbr>DRIVER=database</code></td>
 </tr>
 <tr>
-<td>Index length</td>
-<td><code>Schema::defaultStringLength(191)</code> keeps index keys under Citadel's MySQL 5.6 767-byte cap</td>
+<td data-label="Item">Index length</td>
+<td data-label="Value"><code>Schema::<wbr>defaultStringLen<wbr>gth(191)</code> keeps index keys under Citadel's MySQL 5.6 767-byte cap</td>
 </tr>
 <tr>
-<td><code>.gitattributes</code></td>
-<td>sets <code>* text=auto eol=lf</code></td>
+<td data-label="Item"><code>.gitattributes</code></td>
+<td data-label="Value">sets <code>* text=auto eol=lf</code></td>
 </tr>
 <tr>
-<td>CI contract</td>
-<td><code>composer ci</code> runs validate, tests, Pint, PHPStan level 8, the agent-ready check, the practices sync check, the docs check and audit, the same command on GitLab and GitHub</td>
+<td data-label="Item">CI contract</td>
+<td data-label="Value"><code>composer ci</code> runs validate, tests, Pint, PHPStan level 8, the agent-ready check, the practices sync check, the docs check and audit, the same command on GitLab and GitHub</td>
 </tr>
 <tr>
-<td>CI jobs</td>
-<td>on GitLab, Preflight 0.15.0 adds the PHP 8.3, 8.4, 8.5 and 8.6 test matrix, the audit, PROCTOR, the accessibility gate over <code>site/</code> and over the app's own pages, an SBOM, secret detection, the MySQL 5.6 migrate job (<code>php artisan migrate</code> against a real 5.6.51) and the portability job, which builds the portable image and boots it the way OpenShift would; the <code>frontend</code> job runs ESLint and Prettier</td>
+<td data-label="Item">CI jobs</td>
+<td data-label="Value">on GitLab, Preflight 0.15.0 adds the PHP 8.3, 8.4, 8.5 and 8.6 test matrix, the audit, PROCTOR, the accessibility gate over <code>site/</code> and over the app's own pages, an SBOM, secret detection, the MySQL 5.6 migrate job (<code>php artisan migrate</code> against a real 5.6.51) and the portability job, which builds the portable image and boots it the way OpenShift would; the <code>frontend</code> job runs ESLint and Prettier</td>
 </tr>
 <tr>
-<td>WayneUI</td>
-<td>an npm dependency at 2.0.8; it draws every page of the app and the site</td>
+<td data-label="Item">WayneUI</td>
+<td data-label="Value">an npm dependency at 2.0.8; it draws every page of the app and the site</td>
 </tr>
 <tr>
-<td>HELMET</td>
-<td>runs its security headers and CSP middleware in the global chain, so every response carries the baseline; the Vite build takes the per-request nonce; trusted proxies come from <code>TRUSTED_PROXIES</code> (<code>bootstrap/app.php</code>); <code>/up</code> stays Laravel's built-in liveness route and <code>/ready</code> is HELMET's readiness route, checking the database, the cache and the scheduler heartbeat</td>
+<td data-label="Item">HELMET</td>
+<td data-label="Value">runs its security headers and CSP middleware in the global chain, so every response carries the baseline; the Vite build takes the per-request nonce; trusted proxies come from <code>TRUSTED_PROXIES</code> (<code>bootstrap/<wbr>app.<wbr>php</code>); <code>/up</code> stays Laravel's built-in liveness route and <code>/ready</code> is HELMET's readiness route, checking the database, the cache and the scheduler heartbeat</td>
 </tr>
 <tr>
-<td>SESAME</td>
-<td>owns sign-in at <code>/login</code> and <code>/logout</code>; the fake driver stands in for the identity provider locally, and CAS is an env change away</td>
+<td data-label="Item">SESAME</td>
+<td data-label="Value">owns sign-in at <code>/login</code> and <code>/logout</code>; the fake driver stands in for the identity provider locally, and CAS is an env change away</td>
 </tr>
 <tr>
-<td>PROCTOR</td>
-<td>measures WELD against CREED's <code>policy.json</code> as a CI job (<code>composer proctor</code>): warnings pass, failures block</td>
+<td data-label="Item">PROCTOR</td>
+<td data-label="Value">measures WELD against CREED's <code>policy.json</code> as a CI job (<code>composer proctor</code>): warnings pass, failures block</td>
 </tr>
 <tr>
-<td>ADVISOR</td>
-<td>in <code>require-dev</code>; <code>php vendor/bin/advisor install --client=claude --write</code> points a coding agent at the stack's read-only MCP server</td>
+<td data-label="Item">ADVISOR</td>
+<td data-label="Value">in <code>require-dev</code>; <code>php vendor/<wbr>bin/<wbr>advisor install --client=claude --write</code> points a coding agent at the stack's read-only MCP server</td>
 </tr>
 <tr>
-<td>Squire</td>
-<td>the deploy kit in <code>deploy/</code> at 0.13.1: the Citadel image, an idempotent release script and one portable image for other hosts</td>
+<td data-label="Item">Squire</td>
+<td data-label="Value">the deploy kit in <code>deploy/</code> at 0.13.1: the Citadel image, an idempotent release script and one portable image for other hosts</td>
 </tr>
 <tr>
-<td>Pinstripe</td>
-<td><code>waynestate/pinstripe</code> <code>^0.4</code> in <code>require-dev</code>. <code>phpstan.neon</code> includes its <code>phpstan/laravel.neon</code> and adds only WELD's paths, so the level, the ignore rules and the banned calls (<code>eval()</code>, <code>dd()</code>, TLS checks turned off, SQL joined from strings) come from the package; WELD's own code passes them with no new ignore and no baseline. <code>pint.json</code> is Pinstripe's <code>pint/laravel.json</code> plus two recorded excludes (Squire's <code>deploy/</code> kit and <code>bin/docs-site.php</code>), and <code>tests/Unit/PinstripeWiringTest.php</code> fails on any other drift. <code>composer-ci</code> saves Pint's findings as a Code Quality report (<code>composer lint:gitlab</code>). ESLint and Prettier run on <code>@waynestate/pinstripe</code> <code>^0.4</code> from npm: see <a href="#pinstripe-s-npm-half">Pinstripe's npm half</a></td>
+<td data-label="Item">Pinstripe</td>
+<td data-label="Value"><code>waynestate/<wbr>pinstripe</code> <code>^0.4</code> in <code>require-dev</code>. <code>phpstan.neon</code> includes its <code>phpstan/<wbr>laravel.<wbr>neon</code> and adds only WELD's paths, so the level, the ignore rules and the banned calls (<code>eval()</code>, <code>dd()</code>, TLS checks turned off, SQL joined from strings) come from the package; WELD's own code passes them with no new ignore and no baseline. <code>pint.json</code> is Pinstripe's <code>pint/<wbr>laravel.<wbr>json</code> plus two recorded excludes (Squire's <code>deploy/</code> kit and <code>bin/<wbr>docs-site.<wbr>php</code>), and <code>tests/<wbr>Unit/<wbr>PinstripeWiringTest.<wbr>php</code> fails on any other drift. <code>composer-ci</code> saves Pint's findings as a Code Quality report (<code>composer lint:<wbr>gitlab</code>). ESLint and Prettier run on <code>@waynestate/<wbr>pinstripe</code> <code>^0.4</code> from npm: see <a href="#pinstripe-s-npm-half">Pinstripe's npm half</a></td>
 </tr>
 <tr>
-<td>Password auth</td>
-<td>the starter kit's password auth (register, login, password reset, two-factor) is removed on purpose; the door is SESAME's</td>
+<td data-label="Item">Password auth</td>
+<td data-label="Value">the starter kit's password auth (register, login, password reset, two-factor) is removed on purpose; the door is SESAME's</td>
 </tr>
 <tr>
-<td>License</td>
-<td>MIT</td>
+<td data-label="Item">License</td>
+<td data-label="Value">MIT</td>
 </tr>
 </tbody>
 </table></div>

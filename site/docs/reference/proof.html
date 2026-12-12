@@ -8,10 +8,10 @@
 <meta name="description" content="WELD made into a new app from a clean folder on 2026-11-06, both documented ways, with every gate it ships run locally and timed, plus one small Wayne State app ported onto it: what held, what broke, what was fixed, and what it does not prove.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="proof.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -55,53 +55,53 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer ci</code> (Pest, Pint, PHPStan level 8, agent-ready, docs site, audit)</td>
-<td>2026-11-19</td>
-<td><code>7a224de</code> plus the 0.3.0 regen</td>
-<td>Pass: 223 tests (1046 assertions); Pint clean; no PHPStan errors; no advisories</td>
-<td>not timed</td>
+<td data-label="Check"><code>composer ci</code> (Pest, Pint, PHPStan level 8, agent-ready, docs site, audit)</td>
+<td data-label="Date">2026-11-19</td>
+<td data-label="Commit"><code>7a224de</code> plus the 0.3.0 regen</td>
+<td data-label="Result">Pass: 223 tests (1046 assertions); Pint clean; no PHPStan errors; no advisories</td>
+<td data-label="Duration">not timed</td>
 </tr>
 <tr>
-<td><code>composer proctor</code></td>
-<td>2026-11-19</td>
-<td><code>7a224de</code> plus the 0.3.0 regen</td>
-<td>Pass, 5 warnings: the PHP 8.3 floor (security-only support until 2027-12-31), three <code>node-eol</code> and <code>robots-txt</code></td>
-<td>not timed</td>
+<td data-label="Check"><code>composer proctor</code></td>
+<td data-label="Date">2026-11-19</td>
+<td data-label="Commit"><code>7a224de</code> plus the 0.3.0 regen</td>
+<td data-label="Result">Pass, 5 warnings: the PHP 8.3 floor (security-only support until 2027-12-31), three <code>node-eol</code> and <code>robots-txt</code></td>
+<td data-label="Duration">not timed</td>
 </tr>
 <tr>
-<td><code>ziggy</code> job</td>
-<td>2026-11-10</td>
-<td><code>9bda984</code></td>
-<td>Pass: the regenerated <code>ziggy.js</code> and <code>ziggy.d.ts</code> match the committed ones byte for byte</td>
-<td>6 s</td>
+<td data-label="Check"><code>ziggy</code> job</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit"><code>9bda984</code></td>
+<td data-label="Result">Pass: the regenerated <code>ziggy.js</code> and <code>ziggy.d.ts</code> match the committed ones byte for byte</td>
+<td data-label="Duration">6 s</td>
 </tr>
 <tr>
-<td><code>frontend</code> job (ESLint, Prettier, vue-tsc, Vite)</td>
-<td>2026-11-10</td>
-<td><code>9bda984</code></td>
-<td>Pass: lint, format and types clean; 618 modules built</td>
-<td>11 s</td>
+<td data-label="Check"><code>frontend</code> job (ESLint, Prettier, vue-tsc, Vite)</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit"><code>9bda984</code></td>
+<td data-label="Result">Pass: lint, format and types clean; 618 modules built</td>
+<td data-label="Duration">11 s</td>
 </tr>
 <tr>
-<td>Accessibility gate (axe-core, WCAG 2.2 AA)</td>
-<td>2026-11-10</td>
-<td><code>9bda984</code></td>
-<td>Pass: 24 pages, 96 page checks, 0 violations, light and dark at 320 px and 1280 px</td>
-<td>56 s</td>
+<td data-label="Check">Accessibility gate (axe-core, WCAG 2.2 AA)</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit"><code>9bda984</code></td>
+<td data-label="Result">Pass: 24 pages, 96 page checks, 0 violations, light and dark at 320 px and 1280 px</td>
+<td data-label="Duration">56 s</td>
 </tr>
 <tr>
-<td>Regen gate (a fresh <code>sourdough new --inertia</code> compared with WELD)</td>
-<td>2026-11-10</td>
-<td><code>9bda984</code></td>
-<td>Pass: no new drift against Sourdough main <code>f4f3736</code>; every differing or missing path is in the baseline</td>
-<td>33 s</td>
+<td data-label="Check">Regen gate (a fresh <code>sourdough new --inertia</code> compared with WELD)</td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit"><code>9bda984</code></td>
+<td data-label="Result">Pass: no new drift against Sourdough main <code>f4f3736</code>; every differing or missing path is in the baseline</td>
+<td data-label="Duration">33 s</td>
 </tr>
 <tr>
-<td><code>weld:doctor</code></td>
-<td>2026-11-10</td>
-<td><code>9bda984</code></td>
-<td>Pass: 4 PASS (app key, storage, database, migrations), after <code>bin/weld.sh up</code> brought the stack up from nothing in 179 s</td>
-<td>7 s</td>
+<td data-label="Check"><code>weld:doctor</code></td>
+<td data-label="Date">2026-11-10</td>
+<td data-label="Commit"><code>9bda984</code></td>
+<td data-label="Result">Pass: 4 PASS (app key, storage, database, migrations), after <code>bin/weld.sh up</code> brought the stack up from nothing in 179 s</td>
+<td data-label="Duration">7 s</td>
 </tr>
 </tbody>
 </table></div>
@@ -134,64 +134,64 @@
 </thead>
 <tbody>
 <tr>
-<td><code>git clone</code></td>
-<td>2 s</td>
-<td><code>main</code> at <code>6da94b9</code></td>
+<td data-label="Step"><code>git clone</code></td>
+<td data-label="Time">2 s</td>
+<td data-label="Result"><code>main</code> at <code>6da94b9</code></td>
 </tr>
 <tr>
-<td><code>bin\weld.ps1 up</code>, first time</td>
-<td>238 s</td>
-<td>Up: Composer and npm installs, the app and Vite started, key generated, migrations run</td>
+<td data-label="Step"><code>bin\weld.ps1 up</code>, first time</td>
+<td data-label="Time">238 s</td>
+<td data-label="Result">Up: Composer and npm installs, the app and Vite started, key generated, migrations run</td>
 </tr>
 <tr>
-<td>Open <code>http://localhost:8000</code></td>
-<td></td>
-<td><strong>Blank page.</strong> Only HELMET's <code>local</code> ribbon drew. Fixed the same night, below</td>
+<td data-label="Step">Open <code>http://localhost:8000</code></td>
+<td data-label="Time"></td>
+<td data-label="Result"><strong>Blank page.</strong> Only HELMET's <code>local</code> ribbon drew. Fixed the same night, below</td>
 </tr>
 <tr>
-<td>The pages, after the fix</td>
-<td>10 to 20 s for the first load, then instant</td>
-<td>Welcome, dashboard, profile and appearance all drawn by WayneUI; SESAME's fake driver signed in as the fake user</td>
+<td data-label="Step">The pages, after the fix</td>
+<td data-label="Time">10 to 20 s for the first load, then instant</td>
+<td data-label="Result">Welcome, dashboard, profile and appearance all drawn by WayneUI; SESAME's fake driver signed in as the fake user</td>
 </tr>
 <tr>
-<td><code>bin\weld.ps1 doctor</code></td>
-<td>6 s</td>
-<td>4 PASS: app key, storage, database, migrations</td>
+<td data-label="Step"><code>bin\weld.ps1 doctor</code></td>
+<td data-label="Time">6 s</td>
+<td data-label="Result">4 PASS: app key, storage, database, migrations</td>
 </tr>
 <tr>
-<td><code>bin\weld.ps1 test</code> (<code>composer ci</code>)</td>
-<td>153 s</td>
-<td>Pass: 85 tests (2 marked risky), Pint, PHPStan level 8, docs and agent-ready current, no advisories</td>
+<td data-label="Step"><code>bin\weld.ps1 test</code> (<code>composer ci</code>)</td>
+<td data-label="Time">153 s</td>
+<td data-label="Result">Pass: 85 tests (2 marked risky), Pint, PHPStan level 8, docs and agent-ready current, no advisories</td>
 </tr>
 <tr>
-<td><code>composer proctor</code></td>
-<td>6 s</td>
-<td>Pass, 1 warning (the PHP 8.3 floor is in security-only support)</td>
+<td data-label="Step"><code>composer proctor</code></td>
+<td data-label="Time">6 s</td>
+<td data-label="Result">Pass, 1 warning (the PHP 8.3 floor is in security-only support)</td>
 </tr>
 <tr>
-<td><code>frontend</code> job</td>
-<td>72 s</td>
-<td>Pass</td>
+<td data-label="Step"><code>frontend</code> job</td>
+<td data-label="Time">72 s</td>
+<td data-label="Result">Pass</td>
 </tr>
 <tr>
-<td><code>ziggy</code> job</td>
-<td>7 s</td>
-<td>Pass: the committed route list matches</td>
+<td data-label="Step"><code>ziggy</code> job</td>
+<td data-label="Time">7 s</td>
+<td data-label="Result">Pass: the committed route list matches</td>
 </tr>
 <tr>
-<td>Regen gate</td>
-<td>15 s</td>
-<td>Fails with 3 paths of new drift; the GitLab job blocks on new drift. Below</td>
+<td data-label="Step">Regen gate</td>
+<td data-label="Time">15 s</td>
+<td data-label="Result">Fails with 3 paths of new drift; the GitLab job blocks on new drift. Below</td>
 </tr>
 <tr>
-<td>Accessibility gate</td>
-<td>65 s</td>
-<td><strong>0 violations</strong> in 16 page checks; 26 to 29 rules passed on each page</td>
+<td data-label="Step">Accessibility gate</td>
+<td data-label="Time">65 s</td>
+<td data-label="Result"><strong>0 violations</strong> in 16 page checks; 26 to 29 rules passed on each page</td>
 </tr>
 <tr>
-<td>A second <code>bin\weld.ps1 up</code></td>
-<td>188 s</td>
-<td><strong>Emptied the local database.</strong> Fixed the same night, below</td>
+<td data-label="Step">A second <code>bin\weld.ps1 up</code></td>
+<td data-label="Time">188 s</td>
+<td data-label="Result"><strong>Emptied the local database.</strong> Fixed the same night, below</td>
 </tr>
 </tbody>
 </table></div>
@@ -207,24 +207,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer create-project waynestate/weld</code></td>
-<td>156 s</td>
-<td>Installed <strong>0.1.2</strong>, the newest tag (2026-11-03): 67 commits behind <code>main</code>, from before WayneUI drew the app</td>
+<td data-label="Step"><code>composer create-project waynestate/weld</code></td>
+<td data-label="Time">156 s</td>
+<td data-label="Result">Installed <strong>0.1.2</strong>, the newest tag (2026-11-03): 67 commits behind <code>main</code>, from before WayneUI drew the app</td>
 </tr>
 <tr>
-<td><code>npm ci</code></td>
-<td>14 s</td>
-<td>Pass</td>
+<td data-label="Step"><code>npm ci</code></td>
+<td data-label="Time">14 s</td>
+<td data-label="Result">Pass</td>
 </tr>
 <tr>
-<td><code>bin\weld.ps1 up</code></td>
-<td>159 s</td>
-<td>Up; the same blank page</td>
+<td data-label="Step"><code>bin\weld.ps1 up</code></td>
+<td data-label="Time">159 s</td>
+<td data-label="Result">Up; the same blank page</td>
 </tr>
 <tr>
-<td><code>bin\weld.ps1 test</code></td>
-<td></td>
-<td><strong>Fails.</strong> PROCTOR's <code>composer-audit</code> check found 7 advisories in Symfony components locked in 0.1.2, published after the tag, and one trusted-proxy test failed. <code>main</code> passes both</td>
+<td data-label="Step"><code>bin\weld.ps1 test</code></td>
+<td data-label="Time"></td>
+<td data-label="Result"><strong>Fails.</strong> PROCTOR's <code>composer-audit</code> check found 7 advisories in Symfony components locked in 0.1.2, published after the tag, and one trusted-proxy test failed. <code>main</code> passes both</td>
 </tr>
 </tbody>
 </table></div>
@@ -249,28 +249,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Size</td>
-<td>369 lines added across 16 files, including the tests and the regenerated route list</td>
+<td data-label="What">Size</td>
+<td data-label="Result">369 lines added across 16 files, including the tests and the regenerated route list</td>
 </tr>
 <tr>
-<td>Time</td>
-<td>11 minutes 20 seconds of wall clock for the agent that wrote it, from first file to last check; a person new to Laravel will take longer</td>
+<td data-label="What">Time</td>
+<td data-label="Result">11 minutes 20 seconds of wall clock for the agent that wrote it, from first file to last check; a person new to Laravel will take longer</td>
 </tr>
 <tr>
-<td><code>composer ci</code></td>
-<td>Pass first time apart from formatting: Pint fixed 2 style issues, Prettier 1 file. PHPStan level 8 passed the new code as written</td>
+<td data-label="What"><code>composer ci</code></td>
+<td data-label="Result">Pass first time apart from formatting: Pint fixed 2 style issues, Prettier 1 file. PHPStan level 8 passed the new code as written</td>
 </tr>
 <tr>
-<td><code>composer proctor</code></td>
-<td>Pass, the same single warning</td>
+<td data-label="What"><code>composer proctor</code></td>
+<td data-label="Result">Pass, the same single warning</td>
 </tr>
 <tr>
-<td><code>frontend</code> job</td>
-<td>Pass after Prettier</td>
+<td data-label="What"><code>frontend</code> job</td>
+<td data-label="Result">Pass after Prettier</td>
 </tr>
 <tr>
-<td>Accessibility gate on the new page</td>
-<td>0 violations at both widths and both schemes; 31 to 32 rules passed</td>
+<td data-label="What">Accessibility gate on the new page</td>
+<td data-label="Result">0 violations at both widths and both schemes; 31 to 32 rules passed</td>
 </tr>
 </tbody>
 </table></div>

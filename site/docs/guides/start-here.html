@@ -8,10 +8,10 @@
 <meta name="description" content="How the Start here page is built, how CI runs every command on it, and how its PEREGRINE PDF stays in step.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/weld.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
 <link rel="alternate" type="text/markdown" href="start-here.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -72,20 +72,20 @@ page ships. Each block says how it is run:</p>
 </thead>
 <tbody>
 <tr>
-<td><code>data-ci=&quot;run&quot;</code></td>
-<td>run as written, stopping on the first failure</td>
+<td data-label="Attribute"><code>data-ci=&quot;run&quot;</code></td>
+<td data-label="Meaning">run as written, stopping on the first failure</td>
 </tr>
 <tr>
-<td><code>data-ci=&quot;serve&quot;</code></td>
-<td>start it in the background, then fetch <code>data-ci-url</code> and expect each <code>data-ci-expect</code> text (separated by <code>|</code>)</td>
+<td data-label="Attribute"><code>data-ci=&quot;serve&quot;</code></td>
+<td data-label="Meaning">start it in the background, then fetch <code>data-ci-url</code> and expect each <code>data-ci-expect</code> text (separated by <code>|</code>)</td>
 </tr>
 <tr>
-<td><code>data-ci=&quot;file&quot;</code></td>
-<td>write the block's text to <code>data-ci-file</code></td>
+<td data-label="Attribute"><code>data-ci=&quot;file&quot;</code></td>
+<td data-label="Meaning">write the block's text to <code>data-ci-file</code></td>
 </tr>
 <tr>
-<td><code>data-ci=&quot;hold&quot;</code></td>
-<td>not run in CI; <code>data-ci-why</code> says why (a container engine, a person's own sign-in, another system)</td>
+<td data-label="Attribute"><code>data-ci=&quot;hold&quot;</code></td>
+<td data-label="Meaning">not run in CI; <code>data-ci-why</code> says why (a container engine, a person's own sign-in, another system)</td>
 </tr>
 </tbody>
 </table></div>
