@@ -105,6 +105,10 @@ Pint skips `deploy/`. That folder is the stack's shared front-page deploy layer 
   run all the checks above, and commit the lock file.
 - When Laravel, Inertia or Vue release, Booster's hops are the way to move; WELD is a good first test for them.
 - After route changes, regenerate Ziggy and commit the result.
+- When you add, move or delete a file, keep the File map current: give a new file an entry in `docs/file-map.json`
+  (the file, or a folder above it ending in `/`, with an owner and one line), drop an entry that no longer covers
+  anything, then run `composer docs` and `composer site:agent-ready`. `composer docs:check` names every file the map
+  misses; `php bin/file-map.php` lists them without building the docs.
 - When Sourdough changes what it generates, the regen gate flags the new drift in CI. Fix it here or upstream in
   Sourdough; if the drift is accepted as intended, record it with `--write-baseline` and commit
   `.sourdough/regen-baseline.json`.

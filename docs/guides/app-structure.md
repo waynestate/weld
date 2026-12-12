@@ -112,6 +112,7 @@ Laravel's `expectsJson()` is true when the first type in `Accept` is JSON (`.../
 
 ## Related
 
+- [File map](../reference/file-map.md): every file in the app, by owner, one line each
 - [The container contract](./container-contract.md)
 - [Queues and scheduling](./queues-and-scheduling.md)
 - [Running WELD off Citadel](../running-off-citadel.md)

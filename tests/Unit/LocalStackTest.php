@@ -23,7 +23,8 @@ it('carries none of the old up and down implementation', function () use ($root)
     foreach (['bin/weld.sh', 'bin/weld.ps1'] as $path) {
         $script = (string) file_get_contents($root.'/'.$path);
 
-        foreach (['database.sqlite', 'key:generate', 'public/hot', 'advisor', 'npm ci', 'compose up', 'compose down'] as $gone) {
+        // .mcp.json is ADVISOR's to write (AdvisorMcpConfigTest), never the pointers'.
+        foreach (['database.sqlite', 'key:generate', 'public/hot', 'advisor', '.mcp.json', 'npm ci', 'compose up', 'compose down'] as $gone) {
             expect($script)->not->toContain($gone, $path.' still carries '.$gone);
         }
     }

@@ -3,5 +3,36 @@
     "css": "theme/weld.css",
     "header": "_header.html"
   },
-  "blocks": {}
+  "blocks": {
+    "file-map-sourdough": {
+      "type": "json-table",
+      "run": "php bin/file-map.php --owner sourdough",
+      "path": "rows",
+      "columns": [["Path", "path", "code"], ["What it is for", "what"]]
+    },
+    "file-map-app": {
+      "type": "json-table",
+      "run": "php bin/file-map.php --owner app",
+      "path": "rows",
+      "columns": [["Path", "path", "code"], ["What it is for", "what"]]
+    },
+    "file-map-squire": {
+      "type": "json-table",
+      "run": "php bin/file-map.php --owner squire",
+      "path": "rows",
+      "columns": [["Path", "path", "code"], ["What it is for", "what"]]
+    },
+    "file-map-preflight": {
+      "type": "json-table",
+      "run": "php bin/file-map.php --owner preflight",
+      "path": "rows",
+      "columns": [["Path", "path", "code"], ["What it is for", "what"]]
+    },
+    "file-map-weld": {
+      "type": "json-table",
+      "run": "php bin/file-map.php --owner weld",
+      "path": "rows",
+      "columns": [["Path", "path", "code"], ["What it is for", "what"]]
+    }
+  }
 }
