@@ -72,12 +72,27 @@ sudo install -m 755 composer.phar /usr/local/bin/composer
 rm composer.phar composer.phar.sha256sum
 ```
 
+Podman and Compose do come from apt, but Compose's package has a different name on each. Run the line for yours.
+
+**Debian 13:**
+
+```bash
+sudo apt-get install -y podman docker-compose
+```
+
+**Ubuntu 24.04 or newer:**
+
 ```bash
 sudo apt-get install -y podman docker-compose-v2
+```
+
+**Then, on both,** turn on Podman's socket, which Parity talks to:
+
+```bash
 systemctl --user enable --now podman.socket
 ```
 
-Older releases ship a PHP older than 8.3; Fedora and RHEL use `dnf` with the same package names.
+Older releases ship a PHP older than 8.3. On Fedora, use `dnf` with Debian 13's names, but `xz` for `xz-utils`. On RHEL, get Compose from Docker's own repository, where it is `docker-compose-plugin`.
 
 ### 3. Sign in to git.wayne.edu once
 
@@ -188,6 +203,8 @@ Tests, code style, PHPStan, the standards check and a security audit, in the one
 ```shell
 composer ci
 ```
+
+On a new app, one `WARN php-floor` line (PHP 8.3 gets security fixes only, until 2027-12-31) and a few `INFO raw-oci` lines are expected; the checks are still green.
 
 ### 4. Run it like Citadel
 
