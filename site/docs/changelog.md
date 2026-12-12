@@ -12,6 +12,7 @@ Notable changes to WELD, newest first.
 
 ## Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Fixed: Start here, journey 1, gives Debian 13 and Ubuntu their own line for Podman and Compose. Compose v2 is `docker-compose` on Debian 13 and `docker-compose-v2` on Ubuntu 24.04 and newer, and the one line the page had stopped on Debian with "Unable to locate package". CI now runs the Debian line too, and the note for Fedora and RHEL names the right packages there (`docker-compose` and `xz` on Fedora, `docker-compose-plugin` from Docker's repository on RHEL). Journey 2 says that a new app's one `WARN php-floor` line and few `INFO raw-oci` lines from `composer ci` are expected.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Fixed: `git archive` and the Composer package export now drop only the root `README.md` and `CHANGELOG.md`. The unanchored `.gitattributes` patterns also dropped `deploy/.squire/README.md`, which Squire needs; `tests/Unit/ExportIgnoreTest.php` holds the line.
 - Fixed: the nightly `regen-gate` failed on two new Sourdough 1.2.5 files, `.squire.json` (the bake's own Squire kit record) and `public/robots.txt` (Sourdough's crawler-blocking template; WELD keeps Laravel's allow-all file). Both are intended drift and are now recorded in `.sourdough/regen-baseline.json`. The README "Current versions" line and the front page weld log follow the latest tags (PROCTOR 1.1.0, Sourdough 1.2.5).

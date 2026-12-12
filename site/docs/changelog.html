@@ -44,6 +44,9 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Fixed: Start here, journey 1, gives Debian 13 and Ubuntu their own line for Podman and Compose. Compose v2 is <code>docker-compose</code> on Debian 13 and <code>docker-compose-v2</code> on Ubuntu 24.04 and newer, and the one line the page had stopped on Debian with &quot;Unable to locate package&quot;. CI now runs the Debian line too, and the note for Fedora and RHEL names the right packages there (<code>docker-compose</code> and <code>xz</code> on Fedora, <code>docker-compose-plugin</code> from Docker's repository on RHEL). Journey 2 says that a new app's one <code>WARN php-floor</code> line and few <code>INFO raw-oci</code> lines from <code>composer ci</code> are expected.</p>
+</li>
+<li>
 <p>Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.</p>
 </li>
 <li>
