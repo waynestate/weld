@@ -27,10 +27,13 @@ WELD's drift gate lists its own product files in `.sourdough/product-files.json:
 The stripping has to reach the tooling that points at the stripped files, or `composer ci` fails at `@test` or at the check steps:
 
 - Drop the three `ci` entries that run the docs and site checks: `@site:agent-ready-check`, `@docs:practices-check` and `@docs:check` (`composer.json:73-75`), with their script definitions (`composer.json:78-83`) and the standalone `regen-check` script (`composer.json:66`).
-- Drop the tests that exist only to guard the stripped files: `tests/Unit/FrontPageReleasesTest.php` reads `site/index.html`, `tests/Unit/PracticesCoverageTest.php` checks that `docs/guides/*.md` covers every practice in `BEST_PRACTICES.md`, `tests/Unit/RegenGateRulesTest.php` parses the `regen-gate` job out of `.gitlab-ci.yml`, and `tests/Unit/LocalStackTest.php` reads `bin/weld.ps1` and `bin/weld.sh`.
+- Drop the tests that exist only to guard the stripped files: `tests/Unit/FrontPageReleasesTest.php` reads `site/index.html`, `tests/Unit/PracticesCoverageTest.php` checks that `docs/guides/*.md` covers every practice in `BEST_PRACTICES.md`, `tests/Unit/RegenGateRulesTest.php` parses the `regen-gate` job out of `.gitlab-ci.yml`, `tests/Unit/LocalStackTest.php` reads `bin/weld.ps1` and `bin/weld.sh`, and `tests/Unit/FileMapTest.php` reads `docs/file-map.json` and the docs wiring (its class, `app/Support/FileMap.php`, goes with `bin/file-map.php`).
 - `pint.json` records two extra excludes, `deploy/` and `bin/docs-site.php` (`tests/Unit/PinstripeWiringTest.php:43-48` holds the pairing): drop the exclude for a file you drop.
 
 The rule under all of it: a test that reads a file fails when the file goes, so the test goes with the file.
+
+The [File map](../reference/file-map.md) lists every file the copy holds, by owner (Sourdough, your app, Squire,
+Preflight or WELD itself) with one line each, so you can see what each one is for before you strip it.
 
 ## Adopt with Sourdough so feed keeps working
 
@@ -56,6 +59,7 @@ One CI note: WELD's pipeline carries the regen gate, not the feed job (`.gitlab-
 
 ## Related
 
+- [File map](../reference/file-map.md)
 - [Quick start](quick-start.md)
 - [WELD and Sourdough](sourdough.md)
 - [Is WELD still Sourdough's shape?](regen-check.md)

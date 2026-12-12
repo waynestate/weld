@@ -108,6 +108,10 @@
           "path": "reference/configuration"
         },
         {
+          "title": "File map",
+          "path": "reference/file-map"
+        },
+        {
           "title": "Proof",
           "path": "reference/proof"
         }
