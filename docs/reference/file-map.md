@@ -53,7 +53,7 @@ each Preflight release, never by hand.
 ## WELD itself: the product files
 
 WELD's own front page, docs, tooling and repository files. A derived app strips most of them and keeps a few
-(`compose.yaml`, and the license if it suits you); [Making WELD yours](../guides/making-weld-yours.md#strip-welds-product-files)
+(`compose.yaml`, and the license if it suits you); [Making WELD yours](../guides/making-weld-yours.md#strip-weld-s-product-files)
 says which, and which checks and tests have to go with them.
 
 <!-- generated:file-map-weld -->
