@@ -86,7 +86,7 @@
             <a class="route__link" href="#first-app">
               <span class="route__tack" aria-hidden="true">2</span>
               <span class="route__name">Your first app</span>
-              <span class="route__time">15 minutes</span>
+              <span class="route__time">20 minutes</span>
             </a>
           </li>
           <li class="route__stop" style="--i:2">
@@ -171,7 +171,7 @@
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Install PHP, Composer, Git and a container engine</h3>
-          <p>PHP 8.3 or newer. The container engine is for Parity, which runs your app the way Citadel does; Podman is free and is what Parity recommends.</p>
+          <p>PHP 8.3 or newer. The container engine is for Parity, which runs your app the way Citadel does; Podman is free and is what Parity recommends. Git LFS comes along too, because Citadel's image is a large file Parity downloads with it: Git for Windows has it built in, and on a Mac or Linux it is the <code>git-lfs</code> package.</p>
 
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
@@ -185,14 +185,14 @@ Invoke-WebRequest https://getcomposer.org/Composer-Setup.exe -OutFile Composer-S
 
           <div class="cmd" data-os="macos">
             <p class="cmd__label"><b>macOS, with Homebrew</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install php composer git
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install php composer git git-lfs
 brew install --cask podman-desktop</code></pre>
           </div>
 
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux: Debian 13, Ubuntu 24.04 or newer</b></p>
 <pre class="cmd__code language-bash" data-ci="run"><code>sudo apt-get update
-sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git unzip curl xz-utils</code></pre>
+sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git git-lfs unzip curl xz-utils</code></pre>
             <p class="cmd__note">Composer comes from getcomposer.org, not apt: the distributions ship an older Composer than the stack's checks accept (2.11 or newer). The checksum line must say <code>OK</code>.</p>
 <pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar
 curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
@@ -247,6 +247,7 @@ Get-Content install.ps1
           <p>Every line should print a version. The same on every computer.</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>php -v
 composer -V
+git lfs version
 sourdough --version
 parity version</code></pre>
         </section>
@@ -268,7 +269,7 @@ parity version</code></pre>
       <header class="trip__head">
         <span class="trip__no" aria-hidden="true">2</span>
         <h2 class="trip__title" id="first-app-title">Your first app</h2>
-        <p class="eyebrow">Journey 2 · 15 minutes</p>
+        <p class="eyebrow">Journey 2 · about 20 minutes</p>
         <p class="trip__ends"><span class="trip__ends-label">Ends with<span class="wsu-sr-only">:</span></span> a Wayne State app in your browser, signed in, with its checks green, and the same app running on Citadel's own image.</p>
       </header>
 
@@ -307,10 +308,26 @@ composer install</code></pre>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">4.</span> Run it like Citadel</h3>
-          <p>Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. <code>parity init</code> asks nothing and writes <code>parity.json</code>; commit it. Then open <code>http://127.0.0.1:8080</code>.</p>
+          <p>Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. <code>parity init</code> asks nothing and writes <code>parity.json</code>; commit it.</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>parity init</code></pre>
-<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and the Citadel image, which the CI container does not have; the clean-room walks run it"><code>parity check
-parity up
+          <p>Then fetch Citadel's image, once per computer. Nothing is pulled from a registry: Parity downloads Citadel's own copy from git.wayne.edu with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. <code>parity check</code> goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.</p>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and a person's own git.wayne.edu sign-in, and downloads 379 MB; the clean-room walks run it"><code>parity check
+git lfs install
+git ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
+parity image get --https</code></pre>
+          <p class="trip-step__aside"><code>--https</code> signs in with what git kept in journey 1, step 3, and the <code>git ls-remote</code> line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.</p>
+          <p class="trip-step__aside">Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the line for your system, paste the token and press Enter, then run <code>parity image get</code> without <code>--https</code>. <a href="https://parity.apps.wayne.edu/docs/guides/images.html">Citadel's images</a>, in Parity's docs, has a third way, through your browser.</p>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="a person's own token"><code>$env:PARITY_GITLAB_TOKEN = Read-Host "Token"</code></pre>
+          </div>
+          <div class="cmd" data-os="linux macos">
+            <p class="cmd__label"><b>macOS and Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own token"><code>read -rs PARITY_GITLAB_TOKEN &amp;&amp; export PARITY_GITLAB_TOKEN</code></pre>
+            <p class="cmd__note">Nothing shows while you paste; that is on purpose.</p>
+          </div>
+          <p>Then run it. After <code>parity up</code> the app answers at <code>http://127.0.0.1:8080</code>; <code>parity down</code> stops it.</p>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and the Citadel image, which the CI container does not have; the clean-room walks run it"><code>parity up
 parity test
 parity down</code></pre>
           <p class="trip-step__aside">Citadel boots every app as production, and so does Parity, so the page there wants your CAS settings and shows nothing without them. That's expected: <code>parity test</code> proves the build and <code>/up</code>, and <code>composer serve</code> is where you click around signed in.</p>
