@@ -5,13 +5,13 @@
     "Pinstripe": "1.0.0",
     "Preflight": "0.15.0",
     "HELMET": "1.6.0",
-    "SESAME": "0.11.1",
+    "SESAME": "0.11.2",
     "Sourdough": "1.2.5",
-    "Squire": "0.13.5",
-    "Parity": "1.0.2",
-    "Booster": "1.23.0",
-    "Rollcall": "1.2.0",
+    "Squire": "0.13.6",
+    "Parity": "1.0.3",
+    "Booster": "1.24.1",
+    "Rollcall": "1.3.0",
     "Drawbridge": "0.7.2",
     "ADVISOR": "1.0.3",
-    "PEREGRINE": "0.1.3"
+    "PEREGRINE": "0.1.4"
 }

@@ -208,6 +208,10 @@ rm composer.phar composer.phar.sha256sum</code></pre>
 <pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>systemctl --user enable --now podman.socket</code></pre>
             <p class="cmd__note">Older releases ship a PHP older than 8.3. On Fedora, use <code>dnf</code> with Debian 13's names, but <code>xz</code> for <code>xz-utils</code>. On RHEL, get Compose from Docker's own repository, where it is <code>docker-compose-plugin</code>.</p>
           </div>
+
+          <p>Git also needs a name and an email before your first commit. Set them once, on every system:</p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own name and email"><code>git config --global user.name "Your Name"
+git config --global user.email "you@wayne.edu"</code></pre>
         </section>
 
         <section class="trip-step">
@@ -296,6 +300,10 @@ cd my-app
 curl.exe -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
 composer install</code></pre>
           </div>
+          <p>A new app is not under git yet. Put it there now, because Booster and the deploy both need it. <code>vendor/</code> and <code>.env</code> stay out of the commit.</p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs the git name and email from journey 1, which CI has not set; the clean-room walks run it"><code>git init -b main
+git add .
+git commit -m "Start the app"</code></pre>
           <p class="trip-step__aside">Want Laravel? <code>sourdough new my-app --laravel</code> for Blade, <code>--inertia</code> for Vue with Inertia, or start from <a href="../index.html#start">WELD</a>, the Inertia shape ready-made.</p>
         </section>
 
@@ -399,7 +407,7 @@ php ../booster.phar run --dry-run</code></pre>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">3.</span> When the plan looks right</h3>
-          <p>The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it.</p>
+          <p>The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted; an old app with no git gets the same three lines first (<code>git init -b main</code>, <code>git add .</code>, <code>git commit -m "Start the app"</code>).</p>
 <pre class="cmd__code language-shell" data-ci="hold" data-ci-why="edits the app and needs a container engine for its test gate; the clean-room walks run it on a real old app"><code>php ../booster.phar run</code></pre>
         </section>
         </div>

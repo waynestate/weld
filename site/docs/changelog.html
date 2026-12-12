@@ -44,6 +44,9 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Site: the weld log, the cast, the README and the bench name the latest tags (SESAME 0.11.2, Squire 0.13.6, Parity 1.0.3, Booster 1.24.1, Rollcall 1.3.0, TELLER 0.2.1, Rolodex 0.1.2 and PEREGRINE 0.1.4), and Start here now says how to put a fresh app under git: journey 1 sets the git name and email, journey 2 runs <code>git init -b main</code>, <code>git add .</code> and <code>git commit</code> right after <code>composer install</code>, and journey 3 says Booster only changes an app that is under git with nothing uncommitted. Content only.</p>
+</li>
+<li>
 <p>Fixed: Start here, journey 1, gives Debian 13 and Ubuntu their own line for Podman and Compose. Compose v2 is <code>docker-compose</code> on Debian 13 and <code>docker-compose-v2</code> on Ubuntu 24.04 and newer, and the one line the page had stopped on Debian with &quot;Unable to locate package&quot;. CI now runs the Debian line too, and the note for Fedora and RHEL names the right packages there (<code>docker-compose</code> and <code>xz</code> on Fedora, <code>docker-compose-plugin</code> from Docker's repository on RHEL). Journey 2 says that a new app's one <code>WARN php-floor</code> line and few <code>INFO raw-oci</code> lines from <code>composer ci</code> are expected.</p>
 </li>
 <li>

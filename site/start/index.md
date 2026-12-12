@@ -94,6 +94,13 @@ systemctl --user enable --now podman.socket
 
 Older releases ship a PHP older than 8.3. On Fedora, use `dnf` with Debian 13's names, but `xz` for `xz-utils`. On RHEL, get Compose from Docker's own repository, where it is `docker-compose-plugin`.
 
+Git also needs a name and an email before your first commit. Set them once, on every system:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@wayne.edu"
+```
+
 ### 3. Sign in to git.wayne.edu once
 
 Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.
@@ -184,6 +191,14 @@ sourdough new my-app
 cd my-app
 curl.exe -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
 composer install
+```
+
+A new app is not under git yet. Put it there now, because Booster and the deploy both need it. `vendor/` and `.env` stay out of the commit.
+
+```bash
+git init -b main
+git add .
+git commit -m "Start the app"
 ```
 
 Want Laravel? `sourdough new my-app --laravel` for Blade, `--inertia` for Vue with Inertia, or start from [WELD](https://weld.apps.wayne.edu/index.html#start), the Inertia shape ready-made.
@@ -307,7 +322,7 @@ php ../booster.phar run --dry-run
 
 ### 3. When the plan looks right
 
-The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it.
+The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted; an old app with no git gets the same three lines first (`git init -b main`, `git add .`, `git commit -m "Start the app"`).
 
 ```shell
 php ../booster.phar run

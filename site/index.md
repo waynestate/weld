@@ -163,7 +163,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### SESAME
    Sign-in
    CAS, OpenID Connect, an OAuth2 token or the Drawbridge gateway, and your app keeps its own session. Raw PHP, Blade and Inertia.
-   Release 0.11.1
+   Release 0.11.2
    Inspection: In use
    [Site of SESAME](https://sesame.apps.wayne.edu/) [Docs for SESAME](https://sesame.apps.wayne.edu/docs/)
 8. Joint 07
@@ -177,28 +177,28 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### Squire
    The deploy kit
    Citadel's build, release and health-check scripts from templates, `squire doctor`, and one portable image for other hosts. Local runs on Citadel's image move to Parity, next joint down.
-   Release 0.13.5
+   Release 0.13.6
    Inspection: In use
    [Site of Squire](https://squire.apps.wayne.edu/) [Docs for Squire](https://squire.apps.wayne.edu/docs/)
 10. Joint 09
     ### Parity
     Citadel, at home
     Runs any app on Citadel's own PHP image, behind Citadel's proxy, with MySQL 5.6. One program for Windows, macOS and Linux, on Podman or Docker; the desktop app follows.
-    Release 1.0.2
+    Release 1.0.3
     Inspection: Stable
     [Site of Parity](https://parity.apps.wayne.edu/) [Docs for Parity](https://parity.apps.wayne.edu/docs/)
 11. Joint 10
     ### Booster
     Upgrades
     Plans PHP and Laravel upgrades as hops on Rector and gates each hop with your tests on the target PHP. It never commits for you.
-    Release 1.23.0
+    Release 1.24.1
     Inspection: Stable
     [Site of Booster](https://booster.apps.wayne.edu/) [Docs for Booster](https://booster.apps.wayne.edu/docs/)
 12. Joint 11
     ### Rollcall
     The fleet report
     Scans the apps and reports each one's PHP, Laravel, sign-in package and PROCTOR result against CREED's dates, with an end-of-life burn-down. It only reports.
-    Release 1.2.0
+    Release 1.3.0
     Inspection: Stable
     [Site of Rollcall](https://rollcall.apps.wayne.edu/) [Docs for Rollcall](https://rollcall.apps.wayne.edu/docs/)
 13. Joint 12
@@ -226,7 +226,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
     ### PEREGRINE
     The press
     Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. Its code stays inside Wayne State for now.
-    Release 0.1.3
+    Release 0.1.4
     Inspection: Pilot
     [Site of PEREGRINE](https://peregrine.apps.wayne.edu/) [Docs for PEREGRINE](https://peregrine.apps.wayne.edu/docs/)
 
@@ -303,7 +303,7 @@ $
 
 ### [SESAME](https://sesame.apps.wayne.edu/)
 
-0.11.1 Says | Open
+0.11.2 Says | Open
 
 Sign-in through CAS, Entra ID or Drawbridge. Locally, a fake driver signs you in.
 
@@ -369,7 +369,7 @@ $
 
 ### [Booster](https://booster.apps.wayne.edu/)
 
-1.23.0 Sting | Mild
+1.24.1 Sting | Mild
 
 Plans an upgrade as hops, like Laravel 10 to 11, and runs them one at a time with Rector. Your tests have to pass on the new PHP before the next hop starts.
 
@@ -385,7 +385,7 @@ $
 
 ### [Rollcall](https://rollcall.apps.wayne.edu/)
 
-1.2.0 Attendance | Taken
+1.3.0 Attendance | Taken
 
 Every app answers “present”, with its PHP, Laravel and auth versions. Rollcall only reports. It never opens an issue or blocks a deploy.
 
@@ -417,7 +417,7 @@ $
 
 ### [Squire](https://squire.apps.wayne.edu/)
 
-0.13.5 Armor | Carried
+0.13.6 Armor | Carried
 
 The deploy kit for Citadel: `build.sh`, a release script and a health check, plus one portable image for other hosts. This page deploys with it too.
 
@@ -433,7 +433,7 @@ $
 
 ### [Parity](https://parity.apps.wayne.edu/)
 
-1.0.2 Bubble | Centered
+1.0.3 Bubble | Centered
 
 Citadel on your own computer: its PHP image, its proxy and MySQL 5.6, for any app. One program for Windows, macOS and Linux, on Podman or Docker. Squire's old local kit hands it the keys.
 
@@ -481,12 +481,12 @@ $
 
 ### Internal for now: three off the line
 
-- TELLER 0.1.0, internal
+- TELLER 0.2.1, internal
   Read-only Banner and Oracle data for your app, through named queries and an allow-list. A teller who will read you your balance all day and never once opens the vault.
-- Rolodex 0.1.0, internal
+- Rolodex 0.1.2, internal
   People lookup with typed person data, so nobody has to flip through cards by hand. Privacy rules keep confidential people hidden, from raw PHP, Laravel, a JSON endpoint or Vue.
 - ![PEREGRINE logo: a green P with a falcon's head in its counter](https://weld.apps.wayne.edu/assets/marks/peregrine.png)
-  [PEREGRINE](https://peregrine.apps.wayne.edu/) 0.1.0, internal
+  [PEREGRINE](https://peregrine.apps.wayne.edu/) 0.1.4, internal
   Turns plain Markdown into branded, accessible PDF documents (PDF/UA-1), set with Typst. The fastest bird there is, out of the nest.
 
 ## Pick your path
