@@ -199,8 +199,13 @@ curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar.sha256s
 sha256sum -c composer.phar.sha256sum
 sudo install -m 755 composer.phar /usr/local/bin/composer
 rm composer.phar composer.phar.sha256sum</code></pre>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>sudo apt-get install -y podman docker-compose-v2
-systemctl --user enable --now podman.socket</code></pre>
+            <p class="cmd__note">Podman and Compose do come from apt, but Compose's package has a different name on each. Run the line for yours.</p>
+            <p class="cmd__note"><b>Debian 13:</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>sudo apt-get install -y podman docker-compose</code></pre>
+            <p class="cmd__note"><b>Ubuntu 24.04 or newer:</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Ubuntu, and the CI container is Debian; it needs a container engine too"><code>sudo apt-get install -y podman docker-compose-v2</code></pre>
+            <p class="cmd__note"><b>Then, on both,</b> turn on Podman's socket, which Parity talks to:</p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>systemctl --user enable --now podman.socket</code></pre>
             <p class="cmd__note">Older releases ship a PHP older than 8.3; Fedora and RHEL use <code>dnf</code> with the same package names.</p>
           </div>
         </section>
@@ -304,6 +309,7 @@ composer install</code></pre>
           <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Run the checks</h3>
           <p>Tests, code style, PHPStan, the standards check and a security audit, in the one command CI runs on every push.</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>composer ci</code></pre>
+          <p class="trip-step__aside">On a new app, one <code>WARN php-floor</code> line (PHP 8.3 gets security fixes only, until 2027-12-31) and a few <code>INFO raw-oci</code> lines are expected; the checks are still green.</p>
         </section>
 
         <section class="trip-step">
