@@ -9,8 +9,10 @@
 # PDFs are bytes (the Start here PDF is checked by its sha256): never touch their line endings.
 *.pdf binary
 
-CHANGELOG.md export-ignore
-README.md export-ignore
+# Anchored to the root: without the slash, git drops every README.md in the
+# tree, and deploy/.squire/ needs the one it ships.
+/CHANGELOG.md export-ignore
+/README.md export-ignore
 
 # README art: generated images and their generator, not part of the package.
 /docs/readme export-ignore
