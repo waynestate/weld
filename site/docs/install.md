@@ -55,9 +55,9 @@ The copy ships safe for a server (production, no fake sign-in). To sign in on yo
 
 Note
 
-The `advisor install` line writes `.mcp.json`, the MCP config that points Claude Code at ADVISOR's server; the file is git-ignored, because a committed `.mcp.json` would run a program on whoever opens the project. Set `ADVISOR_ENABLED=1` in `.env` to switch the advisor on.
+The `advisor install` line writes `.mcp.json`, the MCP config that points Claude Code at ADVISOR's server; the file is git-ignored, because a committed `.mcp.json` would run a program on whoever opens the project. WELD has a `compose.yaml`, so ADVISOR writes the Docker form: Claude Code starts the server with `docker compose run --rm -T -e ADVISOR_ENABLED=1 app php vendor/bin/advisor mcp`, inside the app service's Composer image, and your computer needs no PHP of its own. With PHP 8.3 or later on your PATH, `--runner=php` writes the host form instead (`--force` replaces an entry already written). Either form sets `ADVISOR_ENABLED=1` for the server, so `.env` needs nothing for it.
 
-No PHP or Node on your computer? Step 2 of the [Quick start](https://weld.apps.wayne.edu/docs/guides/quick-start.html#run-it-like-citadel) runs the same install in the stock Composer and Node containers, and the ADVISOR line runs there too: `docker compose run --rm app php vendor/bin/advisor install --client=claude --write`.
+No PHP or Node on your computer? Step 2 of the [Quick start](https://weld.apps.wayne.edu/docs/guides/quick-start.html#run-it-like-citadel) runs the same install in the stock Composer and Node containers, and the ADVISOR line runs there too, writing the same Docker form: `docker compose run --rm app php vendor/bin/advisor install --client=claude --write`.
 
 ## Verify [#](https://weld.apps.wayne.edu/docs/install.html#verify)
 

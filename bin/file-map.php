@@ -32,7 +32,7 @@ use App\Support\FileMap;
 require dirname(__DIR__).'/vendor/autoload.php';
 
 $usage = "Usage: php bin/file-map.php [--check]\n"
-    ."       php bin/file-map.php --owner <".implode('|', FileMap::OWNERS).">\n";
+    .'       php bin/file-map.php --owner <'.implode('|', FileMap::OWNERS).">\n";
 
 $root = dirname(__DIR__);
 $owner = null;

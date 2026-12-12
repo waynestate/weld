@@ -113,6 +113,7 @@ Laravel's `expectsJson()` is true when the first type in `Accept` is JSON (`.../
 
 ## Related [#](https://weld.apps.wayne.edu/docs/guides/app-structure.html#related)
 
+- [File map](https://weld.apps.wayne.edu/docs/reference/file-map.html): every file in the app, by owner, one line each
 - [The container contract](https://weld.apps.wayne.edu/docs/guides/container-contract.html)
 - [Queues and scheduling](https://weld.apps.wayne.edu/docs/guides/queues-and-scheduling.html)
 - [Running WELD off Citadel](https://weld.apps.wayne.edu/docs/running-off-citadel.html)
