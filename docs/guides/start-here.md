@@ -13,8 +13,11 @@ new and just want to start, the page itself is the place: [Start here](../../sta
 
 Four journeys, each ending in something real:
 
-1. **Get in**: access to the `enterprise-apps` group, then PHP, Composer, Git, a container engine, Sourdough and Parity.
-2. **Your first app**: `sourdough new`, `composer serve` signed in as the fake user, `composer ci`, then Parity.
+1. **Get in**: access to the `enterprise-apps` group, then PHP, Composer, Git with Git LFS, a container engine,
+   Sourdough and Parity.
+2. **Your first app**: `sourdough new`, `composer serve` signed in as the fake user, `composer ci`, then Parity:
+   `parity init`, `parity image get --https` (Citadel's image, about 379 MB, once per computer, with the git sign-in
+   from journey 1), `parity up`.
 3. **Upgrade an old app**: the Booster PHAR, checked by its sha256, then `detect`, `plan` and `run --dry-run`.
 4. **Write it up**: PEREGRINE and Typst, then a Markdown file pressed into a branded PDF.
 
