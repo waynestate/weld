@@ -34,7 +34,7 @@ Off campus? HTTPS to git.wayne.edu, which every command here uses, works without
 
 ### 2. Install PHP, Composer, Git and a container engine
 
-PHP 8.3 or newer. The container engine is for Parity, which runs your app the way Citadel does; Podman is free and is what Parity recommends.
+PHP 8.3 or newer. The container engine is for Parity, which runs your app the way Citadel does; Podman is free and is what Parity recommends. Git LFS comes along too, because Citadel's image is a large file Parity downloads with it: Git for Windows has it built in, and on a Mac or Linux it is the `git-lfs` package.
 
 **Windows, in PowerShell**
 
@@ -51,7 +51,7 @@ Composer's installer finds the PHP you just installed and puts `composer` on you
 **macOS, with Homebrew**
 
 ```bash
-brew install php composer git
+brew install php composer git git-lfs
 brew install --cask podman-desktop
 ```
 
@@ -59,7 +59,7 @@ brew install --cask podman-desktop
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git unzip curl xz-utils
+sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git git-lfs unzip curl xz-utils
 ```
 
 Composer comes from getcomposer.org, not apt: the distributions ship an older Composer than the stack's checks accept (2.11 or newer). The checksum line must say `OK`.
@@ -132,6 +132,7 @@ Every line should print a version. The same on every computer.
 ```shell
 php -v
 composer -V
+git lfs version
 sourdough --version
 parity version
 ```
@@ -144,7 +145,7 @@ Who to ask: Enterprise Applications, for the group and for anything on this page
 
 ## Your first app
 
-Journey 2 · 15 minutes
+Journey 2 · about 20 minutes
 
 Ends with: a Wayne State app in your browser, signed in, with its checks green, and the same app running on Citadel's own image.
 
@@ -190,14 +191,42 @@ composer ci
 
 ### 4. Run it like Citadel
 
-Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. `parity init` asks nothing and writes `parity.json`; commit it. Then open `http://127.0.0.1:8080`.
+Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. `parity init` asks nothing and writes `parity.json`; commit it.
 
 ```shell
 parity init
 ```
 
+Then fetch Citadel's image, once per computer. Nothing is pulled from a registry: Parity downloads Citadel's own copy from git.wayne.edu with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. `parity check` goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.
+
 ```shell
 parity check
+git lfs install
+git ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
+parity image get --https
+```
+
+`--https` signs in with what git kept in journey 1, step 3, and the `git ls-remote` line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.
+
+Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the line for your system, paste the token and press Enter, then run `parity image get` without `--https`. [Citadel's images](https://parity.apps.wayne.edu/docs/guides/images.html), in Parity's docs, has a third way, through your browser.
+
+**Windows, in PowerShell**
+
+```powershell
+$env:PARITY_GITLAB_TOKEN = Read-Host "Token"
+```
+
+**macOS and Linux**
+
+```bash
+read -rs PARITY_GITLAB_TOKEN && export PARITY_GITLAB_TOKEN
+```
+
+Nothing shows while you paste; that is on purpose.
+
+Then run it. After `parity up` the app answers at `http://127.0.0.1:8080`; `parity down` stops it.
+
+```shell
 parity up
 parity test
 parity down
