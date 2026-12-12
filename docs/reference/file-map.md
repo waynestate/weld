@@ -10,7 +10,7 @@ labeled, nothing left to guess.
 
 The tables are generated. `bin/file-map.php` matches every file git tracks against `docs/file-map.json`, and
 `composer docs:check` fails when a file has no entry, when an entry covers no file, or when this page is stale. A
-folder row (it ends in `/`) covers every file under it that has no row of its own, and says how many. "Clone only"
+folder row (it ends in `/`) covers every file under it that has no row of its own. "Clone only"
 marks what `composer create-project` leaves out: Packagist's archive drops every path that `.gitattributes` marks
 `export-ignore`, so those files come only with `git clone`.
 

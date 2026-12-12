@@ -64,12 +64,12 @@ class FileMapTest extends TestCase
         $this->assertSame(
             [
                 ['path' => 'README.md', 'what' => 'The front door.'],
-                ['path' => 'site/', 'what' => 'The front page. 2 files.'],
-                ['path' => 'site/docs/', 'what' => 'The built docs. 1 file.'],
+                ['path' => 'site/', 'what' => 'The front page.'],
+                ['path' => 'site/docs/', 'what' => 'The built docs.'],
             ],
             $map['rows']['weld'],
         );
-        $this->assertSame([['path' => 'app/', 'what' => 'The rest of the app. 1 file.']], $map['rows']['app']);
+        $this->assertSame([['path' => 'app/', 'what' => 'The rest of the app.']], $map['rows']['app']);
         $this->assertSame([['path' => 'app/Models/User.php', 'what' => 'The user model.']], $map['rows']['sourdough']);
     }
 
@@ -100,8 +100,8 @@ class FileMapTest extends TestCase
         $rows = FileMap::build(FileMap::entries(self::MAP), $files, $leftOut)['rows']['weld'];
 
         $this->assertSame('The front door. Clone only: `composer create-project` leaves it out.', $rows[0]['what']);
-        $this->assertSame('The front page. 2 files. `composer create-project` leaves out 1 of them.', $rows[1]['what']);
-        $this->assertSame('The built docs. 2 files. Clone only: `composer create-project` leaves them out.', $rows[2]['what']);
+        $this->assertSame('The front page. `composer create-project` leaves out some of these files.', $rows[1]['what']);
+        $this->assertSame('The built docs. Clone only: `composer create-project` leaves them out.', $rows[2]['what']);
     }
 
     /**

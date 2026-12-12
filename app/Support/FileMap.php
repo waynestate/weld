@@ -135,8 +135,10 @@ final class FileMap
     }
 
     /**
-     * One row's text: the entry's line, the file count for a folder, and a
-     * note when `composer create-project` leaves some or all of it out.
+     * One row's text: the entry's line, and a note when `composer
+     * create-project` leaves some or all of it out. No file counts: a count
+     * would change with every new test or page, and so would the docs and the
+     * agent-ready files after it, for no news a reader needs.
      *
      * @param  array{path: string, owner: string, what: string}  $entry
      * @param  list<string>  $files
@@ -144,23 +146,17 @@ final class FileMap
      */
     private static function what(array $entry, array $files, array $leftOut): string
     {
-        $text = $entry['what'];
-        $count = count($files);
         $out = count(array_filter($files, fn (string $file): bool => isset($leftOut[$file])));
-        $folder = str_ends_with($entry['path'], '/');
-
-        if ($folder) {
-            $text .= ' '.($count === 1 ? '1 file.' : $count.' files.');
+        if ($out === 0) {
+            return $entry['what'];
         }
-        if ($out === $count) {
-            $text .= $folder
-                ? ' Clone only: `composer create-project` leaves them out.'
-                : ' Clone only: `composer create-project` leaves it out.';
-        } elseif ($out > 0) {
-            $text .= ' `composer create-project` leaves out '.$out.' of them.';
+        if ($out < count($files)) {
+            return $entry['what'].' `composer create-project` leaves out some of these files.';
         }
 
-        return $text;
+        return $entry['what'].(str_ends_with($entry['path'], '/')
+            ? ' Clone only: `composer create-project` leaves them out.'
+            : ' Clone only: `composer create-project` leaves it out.');
     }
 
     /** A relative path with forward slashes and no empty, . or .. part; a folder ends in /. */
