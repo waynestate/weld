@@ -165,7 +165,7 @@
       <div class="trip__steps">
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Ask for access</h3>
-          <p>Ask Enterprise Applications to add you to the <code>enterprise-apps</code> group on git.wayne.edu. Playbook (the shared Wayne State settings every new app reads) and the Citadel images are private, so without the group git answers "not found". That's the only step that needs a person, and you only do it once.</p>
+          <p>The stack's repos on git.wayne.edu are private, and access is per repo: you ask for the ones you need, a maintainer approves, and you get access to those repos only. This journey's is <a href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a>, the shared Wayne State settings every new app reads. Open its page and click <b>Request access</b>; journeys 2 and 4 name theirs at the step that needs them. One time per repo.</p>
           <p class="trip-step__aside">Off campus? HTTPS to git.wayne.edu, which every command here uses, works without the VPN. Only SSH (<code>git@git.wayne.edu:...</code>) needs GlobalProtect.</p>
         </section>
 
@@ -216,7 +216,7 @@ git config --global user.email "you@wayne.edu"</code></pre>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Sign in to git.wayne.edu once</h3>
-          <p>Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.</p>
+          <p>Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the request hasn't been approved yet.</p>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux</b></p>
 <pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own sign-in; CI asks the same question of its job token before journeys 2 and 3 (data-ci-needs)"><code>git config --global credential.helper 'cache --timeout=28800'
@@ -265,7 +265,7 @@ parity version</code></pre>
 
       <footer class="trip__foot">
         <p class="trip__more"><span class="trip__more-label">Read more<span class="wsu-sr-only">:</span></span> <a href="../docs/getting-access.html">Getting access</a>, including what you need when your app goes live; <a href="https://parity.apps.wayne.edu/docs/install.html">Installing Parity</a>; <a href="https://sourdough.apps.wayne.edu/docs/install.html">Installing Sourdough</a>.</p>
-        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications, for the group and for anything on this page.</p>
+        <p class="trip__ask"><span class="trip__more-label">Who to ask<span class="wsu-sr-only">:</span></span> Enterprise Applications, for anything on this page.</p>
         <p class="trip__stuck"><a class="stuck-link" href="https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day">This did not work<span class="wsu-sr-only"> (journey 1, Get in)</span></a></p>
       </footer>
     </div>
@@ -285,7 +285,7 @@ parity version</code></pre>
       <div class="trip__steps">
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Bake it</h3>
-          <p>Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The second-to-last line fetches WayneUI's file, the first step in the app's own README.</p>
+          <p>Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The last line, <code>composer install</code>, clones <a href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a> from git.wayne.edu, so the access from journey 1 covers it. The second-to-last line fetches WayneUI's file, the first step in the app's own README.</p>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
 <pre class="cmd__code language-bash" data-ci="run"><code>sourdough new my-app
@@ -324,7 +324,7 @@ git commit -m "Start the app"</code></pre>
           <h3 class="trip-step__title"><span class="trip-step__no">4.</span> Run it like Citadel</h3>
           <p>Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. <code>parity init</code> asks nothing and writes <code>parity.json</code>; commit it.</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>parity init</code></pre>
-          <p>Then fetch Citadel's image, once per computer. Nothing is pulled from a registry: Parity downloads Citadel's own copy from git.wayne.edu with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. <code>parity check</code> goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.</p>
+          <p>Then fetch Citadel's image, once per computer. It lives in the private <a href="https://git.wayne.edu/enterprise-apps/images">images</a> repo, so open its page and click <b>Request access</b> first; a maintainer approves it. Nothing is pulled from a registry: Parity downloads Citadel's own copy from that repo with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. <code>parity check</code> goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.</p>
 <pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and a person's own git.wayne.edu sign-in, and downloads 379 MB; the clean-room walks run it"><code>parity check
 git lfs install
 git ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
@@ -398,7 +398,7 @@ Get-Content ..\booster.phar.sha256</code></pre>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Read the plan</h3>
-          <p>Install the app's packages first, so Booster can see them. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.</p>
+          <p>Install the app's packages first, so Booster can see them. If the app's <code>composer.json</code> names <a href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a>, <code>composer install</code> clones it from git.wayne.edu, and journey 1's access covers it. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>composer install
 php ../booster.phar detect
 php ../booster.phar plan
@@ -460,7 +460,7 @@ git status</code></pre>
       <div class="trip__steps">
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Get PEREGRINE</h3>
-          <p>PEREGRINE stays inside Wayne State, on git.wayne.edu; the <code>enterprise-apps</code> group from journey 1 can read it. In a new folder:</p>
+          <p>PEREGRINE stays inside Wayne State, in the private <a href="https://git.wayne.edu/enterprise-apps/peregrine">peregrine</a> repo. Open its page and click <b>Request access</b>; a maintainer approves it before <code>composer require</code> can clone it. In a new folder:</p>
 <pre class="cmd__code language-shell" data-ci="run"><code>mkdir my-report
 cd my-report
 composer init --no-interaction --name my/report
