@@ -28,7 +28,7 @@ Ends with: git.wayne.edu answering you, and `php`, `composer`, `sourdough` and `
 
 ### 1. Ask for access
 
-Ask Enterprise Applications to add you to the `enterprise-apps` group on git.wayne.edu. Playbook (the shared Wayne State settings every new app reads) and the Citadel images are private, so without the group git answers "not found". That's the only step that needs a person, and you only do it once.
+The stack's repos on git.wayne.edu are private, and access is per repo: you ask for the ones you need, a maintainer approves, and you get access to those repos only. This journey's is [Playbook](https://git.wayne.edu/enterprise-apps/playbook), the shared Wayne State settings every new app reads. Open its page and click **Request access**; journeys 2 and 4 name theirs at the step that needs them. One time per repo.
 
 Off campus? HTTPS to git.wayne.edu, which every command here uses, works without the VPN. Only SSH (`git@git.wayne.edu:...`) needs GlobalProtect.
 
@@ -103,7 +103,7 @@ git config --global user.email "you@wayne.edu"
 
 ### 3. Sign in to git.wayne.edu once
 
-Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.
+Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the request hasn't been approved yet.
 
 **Linux**
 
@@ -161,7 +161,7 @@ parity version
 
 Read more: [Getting access](https://weld.apps.wayne.edu/docs/getting-access.html), including what you need when your app goes live; [Installing Parity](https://parity.apps.wayne.edu/docs/install.html); [Installing Sourdough](https://sourdough.apps.wayne.edu/docs/install.html).
 
-Who to ask: Enterprise Applications, for the group and for anything on this page.
+Who to ask: Enterprise Applications, for anything on this page.
 
 [This did not work (journey 1, Get in)](https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day)
 
@@ -173,7 +173,7 @@ Ends with: a Wayne State app in your browser, signed in, with its checks green, 
 
 ### 1. Bake it
 
-Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The second-to-last line fetches WayneUI's file, the first step in the app's own README.
+Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The last line, `composer install`, clones [Playbook](https://git.wayne.edu/enterprise-apps/playbook) from git.wayne.edu, so the access from journey 1 covers it. The second-to-last line fetches WayneUI's file, the first step in the app's own README.
 
 **macOS and Linux**
 
@@ -229,7 +229,7 @@ Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the 
 parity init
 ```
 
-Then fetch Citadel's image, once per computer. Nothing is pulled from a registry: Parity downloads Citadel's own copy from git.wayne.edu with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. `parity check` goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.
+Then fetch Citadel's image, once per computer. It lives in the private [images](https://git.wayne.edu/enterprise-apps/images) repo, so open its page and click **Request access** first; a maintainer approves it. Nothing is pulled from a registry: Parity downloads Citadel's own copy from that repo with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. `parity check` goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.
 
 ```shell
 parity check
@@ -240,18 +240,20 @@ parity image get --https
 
 `--https` signs in with what git kept in journey 1, step 3, and the `git ls-remote` line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.
 
-Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the line for your system, paste the token and press Enter, then run `parity image get` without `--https`. [Citadel's images](https://parity.apps.wayne.edu/docs/guides/images.html), in Parity's docs, has a third way, through your browser.
+Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the lines for your system and paste the token when asked: they run `parity image get` without `--https`. The token is set for that one command only, not left in your shell, because other tools can copy a shell's environment to disk. [Citadel's images](https://parity.apps.wayne.edu/docs/guides/images.html), in Parity's docs, has a third way, through your browser.
 
 **Windows, in PowerShell**
 
 ```powershell
 $env:PARITY_GITLAB_TOKEN = Read-Host "Token"
+parity image get
+Remove-Item Env:PARITY_GITLAB_TOKEN
 ```
 
 **macOS and Linux**
 
 ```bash
-read -rs PARITY_GITLAB_TOKEN && export PARITY_GITLAB_TOKEN
+read -rs T && PARITY_GITLAB_TOKEN="$T" parity image get; unset T
 ```
 
 Nothing shows while you paste; that is on purpose.
@@ -311,7 +313,7 @@ The two hashes must match.
 
 ### 2. Read the plan
 
-Install the app's packages first, so Booster can see them. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.
+Install the app's packages first, so Booster can see them. If the app's `composer.json` names [Playbook](https://git.wayne.edu/enterprise-apps/playbook), `composer install` clones it from git.wayne.edu, and journey 1's access covers it. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.
 
 ```shell
 composer install
@@ -377,7 +379,7 @@ Ends with: a branded, accessible PDF (PDF/UA-1) made from a Markdown file: the W
 
 ### 1. Get PEREGRINE
 
-PEREGRINE stays inside Wayne State, on git.wayne.edu; the `enterprise-apps` group from journey 1 can read it. In a new folder:
+PEREGRINE stays inside Wayne State, in the private [peregrine](https://git.wayne.edu/enterprise-apps/peregrine) repo. Open its page and click **Request access**; a maintainer approves it before `composer require` can clone it. In a new folder:
 
 ```shell
 mkdir my-report

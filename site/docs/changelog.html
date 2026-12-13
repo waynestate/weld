@@ -44,7 +44,13 @@
 <h2 id="unreleased"><span class="docs-heading-tail"><span>Unreleased</span><a class="docs-heading-link" aria-label="Link to this section" href="#unreleased">#</a></span></h2>
 <ul>
 <li>
+<p>Fixed: Start here, journey 2, no longer exports <code>PARITY_GITLAB_TOKEN</code> for the whole shell. The token is set for the one <code>parity image get</code> and then removed, with a line on why: a later tool such as PHPStan can copy the environment into a cache file on disk.</p>
+</li>
+<li>
 <p>Site: the weld log, the cast and the bench name Booster 1.24.4 and Sourdough 1.2.6, their latest tags (they said 1.24.1 and 1.2.5). Start here, journey 3, now puts an old app under git safely: the commands keep <code>.env</code>, <code>vendor/</code> and <code>node_modules/</code> out of git before the first <code>git add .</code>, keep the lines a <code>.gitignore</code> already has, and ask the reader to check <code>git status</code> first. Content only.</p>
+</li>
+<li>
+<p>Changed: Getting access and Start here now ask for access to the individual private repos instead of a group: open the repo's page on git.wayne.edu, click Request access, and a maintainer approves it, so you get access to the repos you asked for and only those. Start here names each repo where its journey first needs it (Playbook in journey 1, images in journey 2, PEREGRINE in journey 4), and Getting access lists the three.</p>
 </li>
 <li>
 <p>Site: the weld log, the cast, the README and the bench name the latest tags (SESAME 0.11.2, Squire 0.13.6, Parity 1.0.3, Booster 1.24.1, Rollcall 1.3.0, TELLER 0.2.1, Rolodex 0.1.2 and PEREGRINE 0.1.4), and Start here now says how to put a fresh app under git: journey 1 sets the git name and email, journey 2 runs <code>git init -b main</code>, <code>git add .</code> and <code>git commit</code> right after <code>composer install</code>, and journey 3 says Booster only changes an app that is under git with nothing uncommitted. Content only.</p>

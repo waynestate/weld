@@ -75,7 +75,7 @@ Five things stand between you and the first command. Three are one-time setup; t
 
 1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
 2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
-3. **The `enterprise-apps` group.** Ask Enterprise Applications to add you. Playbook (which `sourdough new` reads) and `images` (which `parity image get` reads) are private, so without it git answers "not found".
+3. **Access to the repos you need.** Every repo under `enterprise-apps` on git.wayne.edu is private, and access is per repo: open the repo's page, click **Request access**, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs [Playbook](https://git.wayne.edu/enterprise-apps/playbook), which the app's `composer install` clones, and [images](https://git.wayne.edu/enterprise-apps/images), which `parity image get` pulls Citadel's image from; writing it up adds [PEREGRINE](https://git.wayne.edu/enterprise-apps/peregrine). Without access, git answers "not found".
 4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
 5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
 
@@ -1132,7 +1132,9 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Fixed: Start here, journey 2, no longer exports `PARITY_GITLAB_TOKEN` for the whole shell. The token is set for the one `parity image get` and then removed, with a line on why: a later tool such as PHPStan can copy the environment into a cache file on disk.
 - Site: the weld log, the cast and the bench name Booster 1.24.4 and Sourdough 1.2.6, their latest tags (they said 1.24.1 and 1.2.5). Start here, journey 3, now puts an old app under git safely: the commands keep `.env`, `vendor/` and `node_modules/` out of git before the first `git add .`, keep the lines a `.gitignore` already has, and ask the reader to check `git status` first. Content only.
+- Changed: Getting access and Start here now ask for access to the individual private repos instead of a group: open the repo's page on git.wayne.edu, click Request access, and a maintainer approves it, so you get access to the repos you asked for and only those. Start here names each repo where its journey first needs it (Playbook in journey 1, images in journey 2, PEREGRINE in journey 4), and Getting access lists the three.
 - Site: the weld log, the cast, the README and the bench name the latest tags (SESAME 0.11.2, Squire 0.13.6, Parity 1.0.3, Booster 1.24.1, Rollcall 1.3.0, TELLER 0.2.1, Rolodex 0.1.2 and PEREGRINE 0.1.4), and Start here now says how to put a fresh app under git: journey 1 sets the git name and email, journey 2 runs `git init -b main`, `git add .` and `git commit` right after `composer install`, and journey 3 says Booster only changes an app that is under git with nothing uncommitted. Content only.
 - Fixed: Start here, journey 1, gives Debian 13 and Ubuntu their own line for Podman and Compose. Compose v2 is `docker-compose` on Debian 13 and `docker-compose-v2` on Ubuntu 24.04 and newer, and the one line the page had stopped on Debian with "Unable to locate package". CI now runs the Debian line too, and the note for Fedora and RHEL names the right packages there (`docker-compose` and `xz` on Fedora, `docker-compose-plugin` from Docker's repository on RHEL). Journey 2 says that a new app's one `WARN php-floor` line and few `INFO raw-oci` lines from `composer ci` are expected.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
@@ -1568,7 +1570,7 @@ Five things stand between you and the first command. Three are one-time setup; t
 
 1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
 2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
-3. **The `enterprise-apps` group.** Ask Enterprise Applications to add you. Playbook (which `sourdough new` reads) and `images` (which `parity image get` reads) are private, so without it git answers "not found".
+3. **Access to the repos you need.** Every repo under `enterprise-apps` on git.wayne.edu is private, and access is per repo: open the repo's page, click **Request access**, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs [Playbook](https://git.wayne.edu/enterprise-apps/playbook), which the app's `composer install` clones, and [images](https://git.wayne.edu/enterprise-apps/images), which `parity image get` pulls Citadel's image from; writing it up adds [PEREGRINE](https://git.wayne.edu/enterprise-apps/peregrine). Without access, git answers "not found".
 4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
 5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
 
@@ -2481,7 +2483,7 @@ This page is for whoever edits [Start here](https://weld.apps.wayne.edu/start/in
 
 Four journeys, each ending in something real:
 
-1. **Get in**: access to the `enterprise-apps` group, then PHP, Composer, Git with Git LFS, a container engine, Sourdough and Parity.
+1. **Get in**: access to the private repos the journeys need, one Request access per repo, then PHP, Composer, Git with Git LFS, a container engine, Sourdough and Parity.
 2. **Your first app**: `sourdough new`, `composer serve` signed in as the fake user, `composer ci`, then Parity: `parity init`, `parity image get --https` (Citadel's image, about 379 MB, once per computer, with the git sign-in from journey 1), `parity up`.
 3. **Upgrade an old app**: the Booster PHAR, checked by its sha256, then `detect`, `plan` and `run --dry-run`.
 4. **Write it up**: PEREGRINE and Typst, then a Markdown file pressed into a branded PDF.
@@ -3715,7 +3717,7 @@ Ends with: git.wayne.edu answering you, and `php`, `composer`, `sourdough` and `
 
 #### 1. Ask for access
 
-Ask Enterprise Applications to add you to the `enterprise-apps` group on git.wayne.edu. Playbook (the shared Wayne State settings every new app reads) and the Citadel images are private, so without the group git answers "not found". That's the only step that needs a person, and you only do it once.
+The stack's repos on git.wayne.edu are private, and access is per repo: you ask for the ones you need, a maintainer approves, and you get access to those repos only. This journey's is [Playbook](https://git.wayne.edu/enterprise-apps/playbook), the shared Wayne State settings every new app reads. Open its page and click **Request access**; journeys 2 and 4 name theirs at the step that needs them. One time per repo.
 
 Off campus? HTTPS to git.wayne.edu, which every command here uses, works without the VPN. Only SSH (`git@git.wayne.edu:...`) needs GlobalProtect.
 
@@ -3790,7 +3792,7 @@ git config --global user.email "you@wayne.edu"
 
 #### 3. Sign in to git.wayne.edu once
 
-Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the group hasn't been added yet.
+Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the request hasn't been approved yet.
 
 **Linux**
 
@@ -3848,7 +3850,7 @@ parity version
 
 Read more: [Getting access](https://weld.apps.wayne.edu/docs/getting-access.html), including what you need when your app goes live; [Installing Parity](https://parity.apps.wayne.edu/docs/install.html); [Installing Sourdough](https://sourdough.apps.wayne.edu/docs/install.html).
 
-Who to ask: Enterprise Applications, for the group and for anything on this page.
+Who to ask: Enterprise Applications, for anything on this page.
 
 [This did not work (journey 1, Get in)](https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day)
 
@@ -3860,7 +3862,7 @@ Ends with: a Wayne State app in your browser, signed in, with its checks green, 
 
 #### 1. Bake it
 
-Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The second-to-last line fetches WayneUI's file, the first step in the app's own README.
+Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The last line, `composer install`, clones [Playbook](https://git.wayne.edu/enterprise-apps/playbook) from git.wayne.edu, so the access from journey 1 covers it. The second-to-last line fetches WayneUI's file, the first step in the app's own README.
 
 **macOS and Linux**
 
@@ -3916,7 +3918,7 @@ Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the 
 parity init
 ```
 
-Then fetch Citadel's image, once per computer. Nothing is pulled from a registry: Parity downloads Citadel's own copy from git.wayne.edu with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. `parity check` goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.
+Then fetch Citadel's image, once per computer. It lives in the private [images](https://git.wayne.edu/enterprise-apps/images) repo, so open its page and click **Request access** first; a maintainer approves it. Nothing is pulled from a registry: Parity downloads Citadel's own copy from that repo with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. `parity check` goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.
 
 ```shell
 parity check
@@ -3927,18 +3929,20 @@ parity image get --https
 
 `--https` signs in with what git kept in journey 1, step 3, and the `git ls-remote` line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.
 
-Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the line for your system, paste the token and press Enter, then run `parity image get` without `--https`. [Citadel's images](https://parity.apps.wayne.edu/docs/guides/images.html), in Parity's docs, has a third way, through your browser.
+Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the lines for your system and paste the token when asked: they run `parity image get` without `--https`. The token is set for that one command only, not left in your shell, because other tools can copy a shell's environment to disk. [Citadel's images](https://parity.apps.wayne.edu/docs/guides/images.html), in Parity's docs, has a third way, through your browser.
 
 **Windows, in PowerShell**
 
 ```powershell
 $env:PARITY_GITLAB_TOKEN = Read-Host "Token"
+parity image get
+Remove-Item Env:PARITY_GITLAB_TOKEN
 ```
 
 **macOS and Linux**
 
 ```bash
-read -rs PARITY_GITLAB_TOKEN && export PARITY_GITLAB_TOKEN
+read -rs T && PARITY_GITLAB_TOKEN="$T" parity image get; unset T
 ```
 
 Nothing shows while you paste; that is on purpose.
@@ -3998,7 +4002,7 @@ The two hashes must match.
 
 #### 2. Read the plan
 
-Install the app's packages first, so Booster can see them. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.
+Install the app's packages first, so Booster can see them. If the app's `composer.json` names [Playbook](https://git.wayne.edu/enterprise-apps/playbook), `composer install` clones it from git.wayne.edu, and journey 1's access covers it. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.
 
 ```shell
 composer install
@@ -4064,7 +4068,7 @@ Ends with: a branded, accessible PDF (PDF/UA-1) made from a Markdown file: the W
 
 #### 1. Get PEREGRINE
 
-PEREGRINE stays inside Wayne State, on git.wayne.edu; the `enterprise-apps` group from journey 1 can read it. In a new folder:
+PEREGRINE stays inside Wayne State, in the private [peregrine](https://git.wayne.edu/enterprise-apps/peregrine) repo. Open its page and click **Request access**; a maintainer approves it before `composer require` can clone it. In a new folder:
 
 ```shell
 mkdir my-report
