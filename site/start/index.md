@@ -322,7 +322,42 @@ php ../booster.phar run --dry-run
 
 ### 3. When the plan looks right
 
-The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted; an old app with no git gets the same three lines first (`git init -b main`, `git add .`, `git commit -m "Start the app"`).
+The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted.
+
+Is your old app not under git yet? Do this first. It keeps `.env`, `vendor/` and `node_modules/` out of git before anything is added, and leaves the lines a `.gitignore` already has as they are.
+
+**macOS and Linux**
+
+```bash
+git init -b main
+touch .gitignore
+[ -n "$(tail -c1 .gitignore)" ] && echo >> .gitignore
+for p in /vendor/ /node_modules/ .env; do
+  grep -qxF "$p" .gitignore || echo "$p" >> .gitignore
+done
+git add .
+git status
+```
+
+**Windows, in PowerShell**
+
+```powershell
+git init -b main
+if (-not (Test-Path .gitignore)) { New-Item .gitignore -ItemType File | Out-Null }
+$lines = @(Get-Content .gitignore)
+foreach ($p in '/vendor/', '/node_modules/', '.env') { if ($lines -notcontains $p) { $lines += $p } }
+Set-Content .gitignore $lines
+git add .
+git status
+```
+
+Read what `git status` lists before you commit. If any other file holds a password, such as a config file, add its name to `.gitignore` and run `git rm --cached <file>` on it. Then commit:
+
+```bash
+git commit -m "Start the app"
+```
+
+With the working copy clean, run it:
 
 ```shell
 php ../booster.phar run

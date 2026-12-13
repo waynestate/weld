@@ -407,7 +407,32 @@ php ../booster.phar run --dry-run</code></pre>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">3.</span> When the plan looks right</h3>
-          <p>The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted; an old app with no git gets the same three lines first (<code>git init -b main</code>, <code>git add .</code>, <code>git commit -m "Start the app"</code>).</p>
+          <p>The real run edits your working copy one hop at a time and runs your tests on the target PHP after each. It needs git, a clean working copy and a container engine, and it never commits: you read the diff and merge it. Booster only changes an app that is under git with nothing uncommitted.</p>
+          <p>Is your old app not under git yet? Do this first. It keeps <code>.env</code>, <code>vendor/</code> and <code>node_modules/</code> out of git before anything is added, and leaves the lines a <code>.gitignore</code> already has as they are.</p>
+          <div class="cmd" data-os="linux macos">
+            <p class="cmd__label"><b>macOS and Linux</b></p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code>git init -b main
+touch .gitignore
+[ -n "$(tail -c1 .gitignore)" ] &amp;&amp; echo >> .gitignore
+for p in /vendor/ /node_modules/ .env; do
+  grep -qxF "$p" .gitignore || echo "$p" >> .gitignore
+done
+git add .
+git status</code></pre>
+          </div>
+          <div class="cmd" data-os="windows">
+            <p class="cmd__label"><b>Windows, in PowerShell</b></p>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>git init -b main
+if (-not (Test-Path .gitignore)) { New-Item .gitignore -ItemType File | Out-Null }
+$lines = @(Get-Content .gitignore)
+foreach ($p in '/vendor/', '/node_modules/', '.env') { if ($lines -notcontains $p) { $lines += $p } }
+Set-Content .gitignore $lines
+git add .
+git status</code></pre>
+          </div>
+          <p>Read what <code>git status</code> lists before you commit. If any other file holds a password, such as a config file, add its name to <code>.gitignore</code> and run <code>git rm --cached &lt;file&gt;</code> on it. Then commit:</p>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code>git commit -m "Start the app"</code></pre>
+          <p>With the working copy clean, run it:</p>
 <pre class="cmd__code language-shell" data-ci="hold" data-ci-why="edits the app and needs a container engine for its test gate; the clean-room walks run it on a real old app"><code>php ../booster.phar run</code></pre>
         </section>
         </div>
