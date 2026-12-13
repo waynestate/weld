@@ -330,14 +330,16 @@ git lfs install
 git ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
 parity image get --https</code></pre>
           <p class="trip-step__aside"><code>--https</code> signs in with what git kept in journey 1, step 3, and the <code>git ls-remote</code> line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.</p>
-          <p class="trip-step__aside">Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the line for your system, paste the token and press Enter, then run <code>parity image get</code> without <code>--https</code>. <a href="https://parity.apps.wayne.edu/docs/guides/images.html">Citadel's images</a>, in Parity's docs, has a third way, through your browser.</p>
+          <p class="trip-step__aside">Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the lines for your system and paste the token when asked: they run <code>parity image get</code> without <code>--https</code>. The token is set for that one command only, not left in your shell, because other tools can copy a shell's environment to disk. <a href="https://parity.apps.wayne.edu/docs/guides/images.html">Citadel's images</a>, in Parity's docs, has a third way, through your browser.</p>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
-<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="a person's own token"><code>$env:PARITY_GITLAB_TOKEN = Read-Host "Token"</code></pre>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="a person's own token"><code>$env:PARITY_GITLAB_TOKEN = Read-Host "Token"
+parity image get
+Remove-Item Env:PARITY_GITLAB_TOKEN</code></pre>
           </div>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own token"><code>read -rs PARITY_GITLAB_TOKEN &amp;&amp; export PARITY_GITLAB_TOKEN</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own token"><code>read -rs T &amp;&amp; PARITY_GITLAB_TOKEN="$T" parity image get; unset T</code></pre>
             <p class="cmd__note">Nothing shows while you paste; that is on purpose.</p>
           </div>
           <p>Then run it. After <code>parity up</code> the app answers at <code>http://127.0.0.1:8080</code>; <code>parity down</code> stops it.</p>
