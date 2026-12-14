@@ -641,7 +641,7 @@ Every project in the stack on one sheet: what it holds, its latest release, wher
    ### WayneUI
    The interface
    Wayne State's design system, one contract on four paths: static HTML, raw PHP, Blade and Vue. It draws every page of WELD.
-   Release 2.0.8
+   Release 2.1.0
    Inspection: Stable
    [Site of WayneUI](https://wayneui.apps.wayne.edu/) [Docs for WayneUI](https://wayneui.apps.wayne.edu/docs/)
 2. Joint 01
@@ -773,7 +773,7 @@ The same projects with a bit more detail. The first seven are part of WELD. The 
 
 #### [WayneUI](https://wayneui.apps.wayne.edu/)
 
-2.0.8 Contrast | AA
+2.1.0 Contrast | AA
 
 Wayne State's design system. It draws every page of WELD's Vue front end, light and dark, and nothing else is allowed to.
 
