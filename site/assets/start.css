@@ -807,6 +807,8 @@ html[data-os] .cmd__label {
 }
 
 .cmd__code {
+  /* A dark slab in either theme, so its syntax colors (assets/highlight.css) are the dark set. */
+  color-scheme: dark;
   margin: 0.75rem 0 0;
   padding: 0.875rem 1rem;
   font-family: var(--wsu-font-family-mono);
@@ -827,6 +829,7 @@ html[data-os] .cmd__label {
 
 /* A file to save, not a command to run: a paper edge instead of a prompt. */
 .cmd__code--file {
+  color-scheme: inherit; /* paper follows the page */
   color: var(--sh-sheet-ink);
   background-color: var(--sh-sheet-code);
   border: 1px dashed var(--sh-sheet-rule);

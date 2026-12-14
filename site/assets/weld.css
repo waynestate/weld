@@ -1115,6 +1115,8 @@ body {
 }
 
 .step__code {
+  /* A dark slab in either theme, so its syntax colors (assets/highlight.css) are the dark set. */
+  color-scheme: dark;
   margin: auto 0 0;
   padding: 0.75rem 1rem;
   background-color: var(--weld-ink);

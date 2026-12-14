@@ -19,7 +19,7 @@ Fill in one set of names in `.env` (the commented block in `.env.example`): `ORA
 
 Check the settings and the connection in plain language, one line per finding:
 
-```
+```sh
 php artisan oracle:check
 ```
 

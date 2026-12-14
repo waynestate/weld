@@ -17,13 +17,13 @@ Each entry follows the same shape: what you see, why it happens, how to fix it, 
 
 **Fix.** Take the current `compose.yaml` (its `vite` service runs `npm run dev` with `LARAVEL_SAIL: '1'`), restart Vite, and give the first load a moment:
 
-```
+```sh
 docker compose up -d vite
 ```
 
 **Check.** `public/hot` names an address your browser can open:
 
-```
+```sh
 docker compose exec vite cat public/hot
 ```
 
@@ -35,7 +35,7 @@ Expected: `http://localhost:5173`.
 
 **Fix.** Restart Vite after adding a page:
 
-```
+```sh
 docker compose restart vite
 ```
 
@@ -55,7 +55,7 @@ docker compose restart vite
 
 **Fix.** Rebuild the site from the source and commit the output. Do not edit `site/` by hand; the builder writes it, so the page you read is the page that ships.
 
-```
+```sh
 composer docs
 ```
 
@@ -63,7 +63,7 @@ composer docs
 
 **Check.** Run the same check that `composer ci` runs; it writes nothing:
 
-```
+```sh
 composer docs:check
 ```
 
@@ -73,7 +73,7 @@ composer docs:check
 
 **Fix.** Regenerate the files and commit the result:
 
-```
+```sh
 composer site:agent-ready
 ```
 
@@ -81,7 +81,7 @@ That rewrites the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitema
 
 **Check.**
 
-```
+```sh
 composer site:agent-ready-check
 ```
 
@@ -91,7 +91,7 @@ composer site:agent-ready-check
 
 **Fix.** Fix the drift here or upstream in Sourdough. If the drift is accepted as intended, record the current drift as accepted and commit `.sourdough/regen-baseline.json`:
 
-```
+```sh
 php bin/regen-check.php --generated <dir> --write-baseline
 ```
 
@@ -100,7 +100,7 @@ php bin/regen-check.php --generated <dir> --write-baseline
 
 **Check.** Re-run the check against your own generation; it passes once every path is IDENTICAL or already recorded in the baseline:
 
-```
+```sh
 php bin/regen-check.php --generated <dir>
 ```
 

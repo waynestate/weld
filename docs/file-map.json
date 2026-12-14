@@ -109,6 +109,7 @@
         { "path": "bin/file-map.php", "owner": "weld", "what": "Builds this page's tables from the files git tracks and `docs/file-map.json`, and fails when the two disagree." },
         { "path": "bin/getting-access.php", "owner": "weld", "what": "Keeps the README's Getting access block in step with its docs page (`composer getting-access`)." },
         { "path": "bin/regen-check.php", "owner": "weld", "what": "The regen gate: is WELD still Sourdough's Inertia shape? Fails only on new drift." },
+        { "path": "bin/site-highlight.php", "owner": "weld", "what": "Colors the code blocks on the front page and Start here with the docs builder's token spans, and cuts their CSS from the docs kit (`composer site:highlight`)." },
         { "path": "bin/start-here-pdf.php", "owner": "weld", "what": "Renders the Start here page as a PDF with PEREGRINE, and checks the PDF is current." },
         { "path": "bin/sync-practices.php", "owner": "weld", "what": "Rewrites the practice lines in the guides from `BEST_PRACTICES.md` (`composer docs:practices`)." },
         { "path": "bin/weld.ps1", "owner": "weld", "what": "Windows: `test` and `doctor` in the app container; `up`, `down` and `logs` print the Parity commands that replaced them." },

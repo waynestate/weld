@@ -41,7 +41,7 @@ Preflight or WELD itself) with one line each, so you can see what each one is fo
 
 Run adopt once, in the renamed copy, on a clean git tree:
 
-```
+```sh
 sourdough adopt --shape laravel-inertia --dry-run
 sourdough adopt --shape laravel-inertia --name your-app
 git add .sourdough && git commit -m "Adopt with Sourdough"

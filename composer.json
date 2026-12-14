@@ -36,6 +36,7 @@
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^4.0",
         "pestphp/pest-plugin-laravel": "^4.0",
+        "phiki/phiki": "^2.2",
         "phpstan/extension-installer": "^1.4",
         "phpunit/phpunit": "^12.0",
         "waynestate/advisor": "^0.4",
@@ -70,6 +71,7 @@
             "@test",
             "@lint",
             "@analyse",
+            "@site:highlight-check",
             "@site:agent-ready-check",
             "@docs:practices-check",
             "@docs:check",
@@ -77,6 +79,8 @@
             "@start-here:pdf-check",
             "@composer audit"
         ],
+        "site:highlight": "php bin/site-highlight.php",
+        "site:highlight-check": "php bin/site-highlight.php --check",
         "site:agent-ready": "php bin/agent-ready.php",
         "site:agent-ready-check": "php bin/agent-ready.php --check",
         "cast": "php bin/cast-versions.php",
@@ -115,6 +119,8 @@
     "scripts-descriptions": {
         "boost-update": "Refresh Laravel Boost's guidelines and skills (php artisan boost:update). Skipped when Boost is not set up here: no boost.json naming an agent yet, or a composer --no-dev install.",
         "regen-check": "Compare a freshly generated Sourdough Inertia app with WELD by SHA-256 and fail only on new drift versus .sourdough/regen-baseline.json. Pass --generated <dir> (and optionally --write-baseline) through.",
+        "site:highlight": "Color the code blocks on the front page and Start here with the docs builder's token spans, and cut site/assets/highlight.css from the docs kit.",
+        "site:highlight-check": "Fail when a hand-written page's code colors or site/assets/highlight.css are stale.",
         "site:agent-ready": "Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit).",
         "site:agent-ready-check": "Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here.",
         "cast": "Rewrite the latest-release labels in site/index.html (weld log and cast cards) and the README \"Current versions\" list from each part's latest git tag.",
