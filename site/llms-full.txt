@@ -552,14 +552,14 @@ Yes, this is a lot of packages. Most of you can ignore that. Install WELD, run i
 
 1. ### Install
    Composer makes a fresh copy, writes `.env`, sets the app key and runs the first migration. Then build the front end once, because Citadel serves built assets.
-   ```
+   ```shell
    composer create-project waynestate/weld my-app
    cd my-app
    npm ci && npm run build
    ```
 2. ### Run it with Parity
    [Parity](https://parity.apps.wayne.edu/) runs it on Citadel's own PHP image, proxy and MySQL 5.6. It needs Docker with the Compose v2 plugin (`docker compose version`). The first time, add the [Quick start's](https://weld.apps.wayne.edu/docs/guides/quick-start.html#run-it-like-citadel) health check line to `parity.json`. Then open `localhost:8080`.
-   ```
+   ```shell
    parity check
    parity init --mysql
    parity up
@@ -568,7 +568,7 @@ Yes, this is a lot of packages. Most of you can ignore that. Install WELD, run i
    ```
 3. ### Run the checks
    Runs the tests, Pint, PHPStan and `composer audit`, the same command CI runs. The standards check is separate: `composer proctor`.
-   ```
+   ```shell
    composer ci
    ```
 
@@ -1132,6 +1132,8 @@ Notable changes to WELD, newest first.
 
 ### Unreleased [#](https://weld.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 11 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
+- Site: the commands on the front page and on Start here are colored the same way, by `bin/site-highlight.php` (`composer site:highlight`, checked in `composer ci`), with their CSS cut from the docs kit, so the palette has one source. The text of each block is unchanged, so the start-here job runs exactly what it ran before.
 - Fixed: Start here, journey 2, no longer exports `PARITY_GITLAB_TOKEN` for the whole shell. The token is set for the one `parity image get` and then removed, with a line on why: a later tool such as PHPStan can copy the environment into a cache file on disk.
 - Site: the weld log, the cast and the bench name Booster 1.24.4 and Sourdough 1.2.6, their latest tags (they said 1.24.1 and 1.2.5). Start here, journey 3, now puts an old app under git safely: the commands keep `.env`, `vendor/` and `node_modules/` out of git before the first `git add .`, keep the lines a `.gitignore` already has, and ask the reader to check `git status` first. Content only.
 - Changed: Getting access and Start here now ask for access to the individual private repos instead of a group: open the repo's page on git.wayne.edu, click Request access, and a maintainer approves it, so you get access to the repos you asked for and only those. Start here names each repo where its journey first needs it (Playbook in journey 1, images in journey 2, PEREGRINE in journey 4), and Getting access lists the three.
@@ -2051,7 +2053,7 @@ The [File map](https://weld.apps.wayne.edu/docs/reference/file-map.html) lists e
 
 Run adopt once, in the renamed copy, on a clean git tree:
 
-```
+```sh
 sourdough adopt --shape laravel-inertia --dry-run
 sourdough adopt --shape laravel-inertia --name your-app
 git add .sourdough && git commit -m "Adopt with Sourdough"
@@ -2094,7 +2096,7 @@ Fill in one set of names in `.env` (the commented block in `.env.example`): `ORA
 
 Check the settings and the connection in plain language, one line per finding:
 
-```
+```sh
 php artisan oracle:check
 ```
 
@@ -3082,6 +3084,7 @@ WELD's own front page, docs, tooling and repository files. A derived app strips 
 | `bin/file-map.php` | Builds this page's tables from the files git tracks and `docs/file-map.json`, and fails when the two disagree. |
 | `bin/getting-access.php` | Keeps the README's Getting access block in step with its docs page (`composer getting-access`). |
 | `bin/regen-check.php` | The regen gate: is WELD still Sourdough's Inertia shape? Fails only on new drift. |
+| `bin/site-highlight.php` | Colors the code blocks on the front page and Start here with the docs builder's token spans, and cuts their CSS from the docs kit (`composer site:highlight`). |
 | `bin/start-here-pdf.php` | Renders the Start here page as a PDF with PEREGRINE, and checks the PDF is current. |
 | `bin/sync-practices.php` | Rewrites the practice lines in the guides from `BEST_PRACTICES.md` (`composer docs:practices`). |
 | `bin/weld.ps1` | Windows: `test` and `doctor` in the app container; `up`, `down` and `logs` print the Parity commands that replaced them. |
@@ -3508,13 +3511,13 @@ Each entry follows the same shape: what you see, why it happens, how to fix it, 
 
 **Fix.** Take the current `compose.yaml` (its `vite` service runs `npm run dev` with `LARAVEL_SAIL: '1'`), restart Vite, and give the first load a moment:
 
-```
+```sh
 docker compose up -d vite
 ```
 
 **Check.** `public/hot` names an address your browser can open:
 
-```
+```sh
 docker compose exec vite cat public/hot
 ```
 
@@ -3526,7 +3529,7 @@ Expected: `http://localhost:5173`.
 
 **Fix.** Restart Vite after adding a page:
 
-```
+```sh
 docker compose restart vite
 ```
 
@@ -3546,7 +3549,7 @@ docker compose restart vite
 
 **Fix.** Rebuild the site from the source and commit the output. Do not edit `site/` by hand; the builder writes it, so the page you read is the page that ships.
 
-```
+```sh
 composer docs
 ```
 
@@ -3554,7 +3557,7 @@ composer docs
 
 **Check.** Run the same check that `composer ci` runs; it writes nothing:
 
-```
+```sh
 composer docs:check
 ```
 
@@ -3564,7 +3567,7 @@ composer docs:check
 
 **Fix.** Regenerate the files and commit the result:
 
-```
+```sh
 composer site:agent-ready
 ```
 
@@ -3572,7 +3575,7 @@ That rewrites the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitema
 
 **Check.**
 
-```
+```sh
 composer site:agent-ready-check
 ```
 
@@ -3582,7 +3585,7 @@ composer site:agent-ready-check
 
 **Fix.** Fix the drift here or upstream in Sourdough. If the drift is accepted as intended, record the current drift as accepted and commit `.sourdough/regen-baseline.json`:
 
-```
+```sh
 php bin/regen-check.php --generated <dir> --write-baseline
 ```
 
@@ -3592,7 +3595,7 @@ The regen gate is not part of `composer ci`. CI runs it as a separate job: on Gi
 
 **Check.** Re-run the check against your own generation; it passes once every path is IDENTICAL or already recorded in the baseline:
 
-```
+```sh
 php bin/regen-check.php --generated <dir>
 ```
 

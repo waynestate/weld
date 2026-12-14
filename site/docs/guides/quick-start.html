@@ -8,8 +8,8 @@
 <meta name="description" content="Run a fresh copy of WELD locally with Parity, on Citadel&#039;s own PHP image, then check it with weld:doctor and composer ci.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="quick-start.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -53,35 +53,35 @@ spark; the containers do the welding.</p>
 <ol>
 <li>
 <p>Install Parity once from <a rel="noopener" href="https://parity.apps.wayne.edu/">its site</a>, with no administrator needed:</p>
-<div class="docs-tabs" data-tabs="powershell|macos / linux"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
-Get-Content install.ps1        # read it first
+<div class="docs-tabs" data-tabs="powershell|macos / linux"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell"><span class="hl-function">Invoke-WebRequest</span> https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+<span class="hl-function">Get-Content</span> install.ps1        <span class="hl-comment"># read it first</span>
 .\install.ps1
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh">curl -fsSLO https://parity.apps.wayne.edu/install.sh
-cat install.sh                 # read it first
-sh install.sh
+<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-fsSLO</span> https://parity.apps.wayne.edu/install.sh
+<span class="hl-function">cat</span> install.sh                 <span class="hl-comment"># read it first</span>
+<span class="hl-function">sh</span> install.sh
 </code></pre></div></div>
 </li>
 <li>
 <p>Prepare the folder once: a <code>.env</code>, the PHP and Node dependencies, the app key, and the front end built, because
 Citadel serves built assets. These run in the stock Composer and Node containers from <code>compose.yaml</code>:</p>
-<div class="docs-tabs" data-tabs="powershell|macos / linux"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">Copy-Item .env.example .env
+<div class="docs-tabs" data-tabs="powershell|macos / linux"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell"><span class="hl-function">Copy-Item</span> .env.example .env
 docker compose run --rm app composer install
 docker compose run --rm app php artisan key:generate
-docker compose run --rm vite sh -c 'npm ci &amp;&amp; npm run build'
+docker compose run --rm vite sh -c <span class="hl-string">'npm ci &amp;&amp; npm run build'</span>
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh">cp .env.example .env
-docker compose run --rm app composer install
-docker compose run --rm app php artisan key:generate
-docker compose run --rm vite sh -c 'npm ci &amp;&amp; npm run build'
+<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">cp</span> .env.example .env
+<span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> app composer install
+<span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> app php artisan key:generate
+<span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> vite sh <span class="hl-attribute">-c</span> <span class="hl-string">'npm ci &amp;&amp; npm run build'</span>
 </code></pre></div></div>
 <p>Skip the copy when the folder already has a <code>.env</code>.</p>
 <p>The copy ships safe for a server: signing in locally needs <code>APP_ENV=local</code>, <code>SESAME_DRIVER=fake</code> and <code>SESAME_FAKE_ALLOWED=true</code> in your <code>.env</code>; &quot;Run it locally&quot; in the README lists them.</p>
 </li>
 <li>
 <p>Check this computer, then write the app's Citadel settings:</p>
-<pre tabindex="0"><code class="language-sh">parity check
-parity init --mysql
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">parity</span> check
+<span class="hl-function">parity</span> init <span class="hl-attribute">--mysql</span>
 </code></pre>
 <p>Expected: <code>parity check</code> prints one line per finding, with the fix under each one that needs it. <code>parity init</code>
 writes <code>parity.json</code> and picks up <code>/up</code> itself: Parity 0.2.0 and later reads the health route the app declares
@@ -91,9 +91,9 @@ does on Citadel; <code>--mysql</code> is Citadel's &quot;MySQL: yes&quot;. <code
 </li>
 <li>
 <p>Bring it up, migrate as Citadel would, and test it:</p>
-<pre tabindex="0"><code class="language-sh">parity up
-parity shell --user citadel php artisan migrate
-parity test
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">parity</span> up
+<span class="hl-function">parity</span> shell <span class="hl-attribute">--user</span> citadel php artisan migrate
+<span class="hl-function">parity</span> test
 </code></pre>
 <p>Expected: <code>parity up</code> builds the app behind the proxy and prints its address (<a rel="noopener" href="http://localhost:8080">http://localhost:8080</a> unless you pick
 a port). On a fresh database the front page answers 500 until the migration runs, so the first <code>parity up</code> ends on
@@ -107,8 +107,8 @@ settings. <code>parity test</code> asks the running app what Citadel's users wou
 <div class="docs-tabs" data-tabs="powershell|macos / linux"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 doctor
 .\bin\weld.ps1 test
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh">bin/weld.sh doctor
-bin/weld.sh test
+<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> doctor
+<span class="hl-function">bin/weld.sh</span> test
 </code></pre></div></div>
 <p>Expected: the doctor prints one line per check, PASS or WARN or FAIL, with exit code 1 when anything FAILs. A good
 bead is a quiet one: all PASS and nothing to say. <code>test</code> runs <code>composer ci</code>: validate, tests, Pint, PHPStan level 8,

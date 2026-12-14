@@ -8,8 +8,8 @@
 <meta name="description" content="How to contribute to WELD: the canonical repository, the mirrors, the checks and the release path.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="contributing.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,12 +48,12 @@
 the folder in Docker, then <code>parity init --mysql</code> and <code>parity up</code>. <code>bin/weld.sh up</code> and <code>.\bin\weld.ps1 up</code> only print
 the Parity commands now (the stack's D-087).</p>
 <p>All checks run <code>composer ci</code> in the container:</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">bin/weld.sh test
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> test
 </code></pre></div>
 <div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 test
 </code></pre></div></div>
 <p>Check your setup:</p>
-<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">bin/weld.sh doctor
+<div class="docs-tabs" data-tabs="sh|powershell"><div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> doctor
 </code></pre></div>
 <div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 doctor
 </code></pre></div></div>

@@ -150,6 +150,7 @@ WELD's own front page, docs, tooling and repository files. A derived app strips 
 | `bin/file-map.php` | Builds this page's tables from the files git tracks and `docs/file-map.json`, and fails when the two disagree. |
 | `bin/getting-access.php` | Keeps the README's Getting access block in step with its docs page (`composer getting-access`). |
 | `bin/regen-check.php` | The regen gate: is WELD still Sourdough's Inertia shape? Fails only on new drift. |
+| `bin/site-highlight.php` | Colors the code blocks on the front page and Start here with the docs builder's token spans, and cuts their CSS from the docs kit (`composer site:highlight`). |
 | `bin/start-here-pdf.php` | Renders the Start here page as a PDF with PEREGRINE, and checks the PDF is current. |
 | `bin/sync-practices.php` | Rewrites the practice lines in the guides from `BEST_PRACTICES.md` (`composer docs:practices`). |
 | `bin/weld.ps1` | Windows: `test` and `doctor` in the app container; `up`, `down` and `logs` print the Parity commands that replaced them. |

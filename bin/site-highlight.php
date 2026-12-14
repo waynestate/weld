@@ -27,7 +27,6 @@ declare(strict_types=1);
  * A welder's bead is even because the torch moves at one speed; so is this.
  */
 
-require dirname(__DIR__).'/vendor/autoload.php';
 require_once dirname(__DIR__).'/bin/docs-site.php';
 
 const SH_PAGES = ['site/index.html', 'site/start/index.html'];
@@ -42,6 +41,7 @@ if ($args !== [] && $args !== ['--check']) {
 }
 $check = $args === ['--check'];
 $root = dirname(__DIR__);
+docs_site_require_commonmark($root); // the same autoloader the docs builder uses, so phiki/phiki loads alike
 
 $problems = [];
 $wanted = [];

@@ -43,7 +43,7 @@ The [File map](https://weld.apps.wayne.edu/docs/reference/file-map.html) lists e
 
 Run adopt once, in the renamed copy, on a clean git tree:
 
-```
+```sh
 sourdough adopt --shape laravel-inertia --dry-run
 sourdough adopt --shape laravel-inertia --name your-app
 git add .sourdough && git commit -m "Adopt with Sourdough"

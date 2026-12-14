@@ -8,8 +8,8 @@
 <meta name="description" content="How to get WELD: composer create-project or clone, then run it locally with Parity on Docker with the Compose v2 plugin.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="install.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -57,24 +57,24 @@ neither.</p></aside>
 <h2 id="get-it">Get <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#get-it">#</a></span></h2>
 <p>WELD is an app you start from, not a library you require. The Megazord ships in a repo, not a box. Composer makes you a
 fresh copy, writes <code>.env</code>, generates the app key and runs the first migration:</p>
-<pre tabindex="0"><code class="language-sh">composer create-project waynestate/weld my-app
-cd my-app
-npm ci
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> create-project waynestate/weld my-app
+<span class="hl-function">cd</span> my-app
+<span class="hl-function">npm</span> ci
 </code></pre>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p><code>create-project</code> installs the newest tagged release, and <code>main</code> can be ahead of it: the <a href="changelog.html">Changelog</a>
 lists what is unreleased. 0.1.3 (2026-11-06) is the first tag where WayneUI draws the app; 0.1.2 was from before it
 (see <a href="reference/proof.html">Proof</a>). Clone when you want <code>main</code>.</p></aside>
 <p>Or clone it, if you want the history too, and it is yours to rename:</p>
-<pre tabindex="0"><code class="language-sh">git clone https://github.com/waynestate/weld.git my-app
-cd my-app
-composer install
-php vendor/bin/advisor install --client=claude --write
-npm ci
-# Windows (PowerShell):
-Copy-Item .env.example .env
-# Linux/macOS:
-cp .env.example .env
-php artisan key:generate
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">git</span> clone https://github.com/waynestate/weld.git my-app
+<span class="hl-function">cd</span> my-app
+<span class="hl-function">composer</span> install
+<span class="hl-function">php</span> vendor/bin/advisor install <span class="hl-attribute">--client=claude --write</span>
+<span class="hl-function">npm</span> ci
+<span class="hl-comment"># Windows (PowerShell):</span>
+<span class="hl-function">Copy-Item</span> .env.example .env
+<span class="hl-comment"># Linux/macOS:</span>
+<span class="hl-function">cp</span> .env.example .env
+<span class="hl-function">php</span> artisan key:generate
 </code></pre>
 <p>The copy ships safe for a server (production, no fake sign-in). To sign in on your own computer, set <code>APP_ENV=local</code>, <code>SESAME_DRIVER=fake</code> and <code>SESAME_FAKE_ALLOWED=true</code> in the <code>.env</code> you just made; &quot;Run it locally&quot; in the README lists them.</p>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>The <code>advisor install</code> line writes <code>.mcp.json</code>, the MCP config that points Claude Code at ADVISOR's server; the file

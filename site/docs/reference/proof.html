@@ -8,8 +8,8 @@
 <meta name="description" content="WELD made into a new app from a clean folder on 2026-11-06, both documented ways, with every gate it ships run locally and timed, plus one small Wayne State app ported onto it: what held, what broke, what was fixed, and what it does not prove.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="proof.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -298,19 +298,19 @@
 </ul>
 <h2 id="run-it-yourself">Run it <span class="docs-heading-tail"><span>yourself</span><a class="docs-heading-link" aria-label="Link to this section" href="#run-it-yourself">#</a></span></h2>
 <p>The same bend test on your machine, from an empty folder:</p>
-<div class="docs-tabs" data-tabs="windows|macos / linux"><div class="docs-tabs__panel" data-tab-label="Windows"><p class="docs-tabs__label">Windows</p><pre tabindex="0"><code class="language-powershell">git clone https://github.com/waynestate/weld.git my-app
+<div class="docs-tabs" data-tabs="windows|macos / linux"><div class="docs-tabs__panel" data-tab-label="Windows"><p class="docs-tabs__label">Windows</p><pre tabindex="0"><code class="language-powershell">git clone https://<span class="hl-function">github.com</span>/waynestate/weld.git my-app
 cd my-app
 .\bin\weld.ps1 up
 .\bin\weld.ps1 doctor
 .\bin\weld.ps1 test
 docker compose run --rm app composer proctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh">git clone https://github.com/waynestate/weld.git my-app
-cd my-app
-bin/weld.sh up
-bin/weld.sh doctor
-bin/weld.sh test
-docker compose run --rm app composer proctor
+<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">git</span> clone https://github.com/waynestate/weld.git my-app
+<span class="hl-function">cd</span> my-app
+<span class="hl-function">bin/weld.sh</span> up
+<span class="hl-function">bin/weld.sh</span> doctor
+<span class="hl-function">bin/weld.sh</span> test
+<span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> app composer proctor
 </code></pre></div></div>
 <p>Then open <a rel="noopener" href="http://localhost:8000">http://localhost:8000</a>, sign in, and run <code>bin\weld.ps1 up</code> (or <code>bin/weld.sh up</code>) a second time: your data should still be there.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

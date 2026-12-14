@@ -8,8 +8,8 @@
 <meta name="description" content="weld:doctor strikes an arc across the local setup and reports every joint: PASS, WARN or FAIL, one line per check.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="check-your-setup.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -52,9 +52,9 @@
 <p>Run it through the OS scripts or straight to the container:</p>
 <div class="docs-tabs" data-tabs="powershell|macos / linux|container"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 doctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh">bin/weld.sh doctor
+<div class="docs-tabs__panel" data-tab-label="macOS / Linux"><p class="docs-tabs__label">macOS / Linux</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> doctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="Container"><p class="docs-tabs__label">Container</p><pre tabindex="0"><code class="language-sh">docker compose run --rm app php artisan weld:doctor
+<div class="docs-tabs__panel" data-tab-label="Container"><p class="docs-tabs__label">Container</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> app php artisan weld:doctor
 </code></pre></div></div>
 <h2 id="read-the-report">Read the <span class="docs-heading-tail"><span>report</span><a class="docs-heading-link" aria-label="Link to this section" href="#read-the-report">#</a></span></h2>
 <p>Each check prints one line: PASS, WARN or FAIL. The exit code is 1 when anything FAILs and 0 otherwise, so it works as a gate. Add <code>--json</code> to any of them for a machine-readable report. A good bead is a quiet one: all PASS and nothing to say.</p>

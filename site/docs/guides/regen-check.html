@@ -8,8 +8,8 @@
 <meta name="description" content="Whether WELD is still Sourdough&#039;s Inertia shape: the regen gate compares a fresh generation with WELD and fails only on new drift.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="regen-check.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -57,10 +57,10 @@ fix it here or upstream in Sourdough; if the drift is accepted as intended, reco
 <code>--write-baseline</code> and commit <code>.sourdough/regen-baseline.json</code>.</p>
 <h2 id="running-the-check">Running the <span class="docs-heading-tail"><span>check</span><a class="docs-heading-link" aria-label="Link to this section" href="#running-the-check">#</a></span></h2>
 <p>Run the check:</p>
-<pre tabindex="0"><code class="language-sh">php bin/regen-check.php --generated &lt;dir&gt;
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">php</span> bin/regen-check.php <span class="hl-attribute">--generated</span> &lt;dir&gt;
 </code></pre>
 <p>or through Composer:</p>
-<pre tabindex="0"><code class="language-sh">composer regen-check -- --generated &lt;dir&gt;
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> regen-check <span class="hl-attribute">-- --generated</span> &lt;dir&gt;
 </code></pre>
 <p>Record the current drift as accepted: add <code>--write-baseline</code>.</p>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>Exit codes: 0 no new drift (or the baseline was written), 1 new drift, listed on stderr, 2 usage error. The script

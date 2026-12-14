@@ -131,25 +131,25 @@
           <span class="step__num" aria-hidden="true">1</span>
           <h3 class="step__title">Install</h3>
           <p class="step__line">Composer makes a fresh copy, writes <code>.env</code>, sets the app key and runs the first migration. Then build the front end once, because Citadel serves built assets.</p>
-          <pre class="step__code language-shell"><code>composer create-project waynestate/weld my-app
-cd my-app
-npm ci &amp;&amp; npm run build</code></pre>
+          <pre class="step__code language-shell"><code><span class="hl-function">composer</span> create-project waynestate/weld my-app
+<span class="hl-function">cd</span> my-app
+<span class="hl-function">npm</span> ci &amp;&amp; <span class="hl-function">npm</span> run build</code></pre>
         </li>
         <li class="step step--key">
           <span class="step__num" aria-hidden="true">2</span>
           <h3 class="step__title">Run it with Parity</h3>
           <p class="step__line"><a href="https://parity.apps.wayne.edu/">Parity</a> runs it on Citadel's own PHP image, proxy and MySQL 5.6. It needs Docker with the Compose v2 plugin (<code>docker compose version</code>). The first time, add the <a href="docs/guides/quick-start.html#run-it-like-citadel">Quick start's</a> health check line to <code>parity.json</code>. Then open <code>localhost:8080</code>.</p>
-          <pre class="step__code language-shell"><code>parity check
-parity init --mysql
-parity up
-parity shell --user citadel php artisan migrate
-parity test</code></pre>
+          <pre class="step__code language-shell"><code><span class="hl-function">parity</span> check
+<span class="hl-function">parity</span> init <span class="hl-attribute">--mysql</span>
+<span class="hl-function">parity</span> up
+<span class="hl-function">parity</span> shell <span class="hl-attribute">--user</span> citadel php artisan migrate
+<span class="hl-function">parity</span> test</code></pre>
         </li>
         <li class="step">
           <span class="step__num" aria-hidden="true">3</span>
           <h3 class="step__title">Run the checks</h3>
           <p class="step__line">Runs the tests, Pint, PHPStan and <code>composer audit</code>, the same command CI runs. The standards check is separate: <code>composer proctor</code>.</p>
-          <pre class="step__code language-shell"><code>composer ci</code></pre>
+          <pre class="step__code language-shell"><code><span class="hl-function">composer</span> ci</code></pre>
         </li>
       </ol>
 

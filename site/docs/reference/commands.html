@@ -8,8 +8,8 @@
 <meta name="description" content="The commands a WELD app runs: the composer scripts, the artisan commands, and the bin/weld pointers to Parity.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="commands.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -79,18 +79,18 @@ replace them and exit 2, so a script cannot mistake the pointer for a running ap
 <p>Run the full check suite in the app container:</p>
 <div class="docs-tabs" data-tabs="powershell|sh"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 test
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">bin/weld.sh test
+<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> test
 </code></pre></div></div>
 <p>Check your setup:</p>
 <div class="docs-tabs" data-tabs="powershell|sh"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 doctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">bin/weld.sh doctor
+<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> doctor
 </code></pre></div></div>
 <p>The Parity commands, the same on every OS:</p>
-<pre tabindex="0"><code class="language-sh">parity up
-parity test
-parity logs -f
-parity down
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">parity</span> up
+<span class="hl-function">parity</span> test
+<span class="hl-function">parity</span> logs <span class="hl-attribute">-f</span>
+<span class="hl-function">parity</span> down
 </code></pre>
 <h2 id="composer-scripts">Composer <span class="docs-heading-tail"><span>scripts</span><a class="docs-heading-link" aria-label="Link to this section" href="#composer-scripts">#</a></span></h2>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
@@ -161,9 +161,9 @@ parity down
 <p>Add <code>--json</code> to any of these for a machine-readable report. Run it through the <code>doctor</code> subcommand above, or straight to the container:</p>
 <div class="docs-tabs" data-tabs="powershell|sh|docker"><div class="docs-tabs__panel" data-tab-label="PowerShell"><p class="docs-tabs__label">PowerShell</p><pre tabindex="0"><code class="language-powershell">.\bin\weld.ps1 doctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh">bin/weld.sh doctor
+<div class="docs-tabs__panel" data-tab-label="sh"><p class="docs-tabs__label">sh</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">bin/weld.sh</span> doctor
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="Docker"><p class="docs-tabs__label">Docker</p><pre tabindex="0"><code class="language-sh">docker compose run --rm app php artisan weld:doctor
+<div class="docs-tabs__panel" data-tab-label="Docker"><p class="docs-tabs__label">Docker</p><pre tabindex="0"><code class="language-sh"><span class="hl-function">docker</span> compose run <span class="hl-attribute">--rm</span> app php artisan weld:doctor
 </code></pre></div></div>
 <h3 id="php-bin-regen-check-php"><span class="docs-heading-tail"><code>php bin/regen-check.php</code><a class="docs-heading-link" aria-label="Link to this section" href="#php-bin-regen-check-php">#</a></span></h3>
 <p><code>bin/regen-check.php</code> compares a freshly generated Sourdough Inertia app (its <code>.sourdough/manifest.json</code>, each path with its SHA-256) with WELD file by file, skipping the product files listed in <code>.sourdough/product-files.json</code> and any <code>vendor</code> or <code>node_modules</code> path. Each remaining path is reported as IDENTICAL, DIFFERS, MISSING_IN_WELD or RELOCATED. The gate is a ratchet: <code>.sourdough/regen-baseline.json</code> records the drift already known and accepted, and the check fails only on new drift. It is not part of <code>composer ci</code>; CI runs it as a separate job that blocks on new drift.</p>

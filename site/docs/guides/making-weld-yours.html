@@ -8,8 +8,8 @@
 <meta name="description" content="Starting an app from WELD: renaming the parts that still say WELD, stripping WELD&#039;s product files so composer ci keeps passing, and adopting Sourdough so feed keeps working.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="making-weld-yours.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -90,10 +90,10 @@ Preflight or WELD itself) with one line each, so you can see what each one is fo
 <h2 id="adopt-with-sourdough-so-feed-keeps-working">Adopt with Sourdough so feed keeps <span class="docs-heading-tail"><span>working</span><a class="docs-heading-link" aria-label="Link to this section" href="#adopt-with-sourdough-so-feed-keeps-working">#</a></span></h2>
 <p><code>sourdough feed</code> only reaches an app that carries <code>.sourdough/manifest.json</code>, and <code>sourdough new</code> writes one only into the apps it bakes (Sourdough's <a rel="noopener" href="https://github.com/waynestate/sourdough/blob/main/docs/guides/adopt.md">adopt guide</a>, opening paragraph). WELD itself is not adopted: it was built by hand and checks its drift against a fresh Inertia bake with its own regen check (adopt guide, &quot;When to adopt&quot;), so a clone of WELD has no manifest, and <code>feed</code> answers exit <code>2</code> with the way in (Sourdough's <a rel="noopener" href="https://github.com/waynestate/sourdough/blob/main/docs/guides/keeping-current.md">keeping-current guide</a>, &quot;Apps Sourdough did not make, and WELD&quot;).</p>
 <p>Run adopt once, in the renamed copy, on a clean git tree:</p>
-<pre tabindex="0"><code>sourdough adopt --shape laravel-inertia --dry-run
-sourdough adopt --shape laravel-inertia --name your-app
-git add .sourdough &amp;&amp; git commit -m &quot;Adopt with Sourdough&quot;
-sourdough feed --dry-run
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">sourdough</span> adopt <span class="hl-attribute">--shape</span> laravel-inertia <span class="hl-attribute">--dry-run</span>
+<span class="hl-function">sourdough</span> adopt <span class="hl-attribute">--shape</span> laravel-inertia <span class="hl-attribute">--name</span> your-app
+<span class="hl-function">git</span> add .sourdough &amp;&amp; <span class="hl-function">git</span> commit <span class="hl-attribute">-m</span> <span class="hl-string">&quot;Adopt with Sourdough&quot;</span>
+<span class="hl-function">sourdough</span> feed <span class="hl-attribute">--dry-run</span>
 </code></pre>
 <p>The shape name is <code>laravel-inertia</code>; <code>--inertia</code> is the flag <code>sourdough new</code> takes, and adopt resolves the name against the five shapes. What adopt does and does not touch:</p>
 <ul>

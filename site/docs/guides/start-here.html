@@ -8,8 +8,8 @@
 <meta name="description" content="How the Start here page is built, how CI runs every command on it, and how its PEREGRINE PDF stays in step.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="start-here.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -105,8 +105,8 @@ twin's agent front matter for PEREGRINE's (title, subtitle, template, org), drop
 web, and moves the headings up a level, because the cover carries the title.</p>
 <p><code>resources/start-here-pdf.json</code> records the twin and the PDF it was rendered from, and <code>composer start-here:pdf-check</code>
 (part of <code>composer ci</code>) fails when the page has changed since. After you edit the page:</p>
-<pre tabindex="0"><code class="language-bash">composer site:agent-ready
-composer start-here:pdf
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> site:agent-ready
+<span class="hl-function">composer</span> start-here:pdf
 </code></pre>
 <p><code>composer start-here:pdf</code> needs PEREGRINE and Typst 0.14.2. PEREGRINE lives on git.wayne.edu only, so it is not a
 WELD dependency: clone it beside WELD (<code>../peregrine</code>, then <code>composer install</code> in it), or point <code>PEREGRINE_BIN</code> at the

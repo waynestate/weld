@@ -8,8 +8,8 @@
 <meta name="description" content="Where the code lives in a WELD app: the Laravel app, the Vue front end, the static site and the deploy layer.">
 <meta name="docs-version" content="0.5.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/weld.css?v=e801b43320">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/weld.css?v=de2b53ec55">
 <link rel="alternate" type="text/markdown" href="app-structure.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -114,9 +114,9 @@
 <ul>
 <li>
 <p>A bare <code>fetch('/api/answer')</code> sends <code>Accept: */*</code> and no XHR header, so it is not a JSON request and gets the redirect, not a 401. Send the JSON Accept header and handle the 401:</p>
-<pre tabindex="0"><code class="language-js">const res = await fetch('/api/answer', { headers: { Accept: 'application/json' } });
-if (res.status === 401) {
-  // signed out: send the browser to /login
+<pre tabindex="0"><code class="language-js"><span class="hl-keyword">const</span> <span class="hl-variable">res</span> = <span class="hl-keyword">await</span> <span class="hl-function">fetch</span>(<span class="hl-string">'/api/answer'</span>, { headers: { Accept: <span class="hl-string">'application/json'</span> } });
+<span class="hl-keyword">if</span> (<span class="hl-variable">res</span>.<span class="hl-variable">status</span> === <span class="hl-constant">401</span>) {
+  <span class="hl-comment">// signed out: send the browser to /login</span>
 }
 </code></pre>
 </li>

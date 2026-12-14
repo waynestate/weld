@@ -32,14 +32,14 @@ Yes, this is a lot of packages. Most of you can ignore that. Install WELD, run i
 
 1. ### Install
    Composer makes a fresh copy, writes `.env`, sets the app key and runs the first migration. Then build the front end once, because Citadel serves built assets.
-   ```
+   ```shell
    composer create-project waynestate/weld my-app
    cd my-app
    npm ci && npm run build
    ```
 2. ### Run it with Parity
    [Parity](https://parity.apps.wayne.edu/) runs it on Citadel's own PHP image, proxy and MySQL 5.6. It needs Docker with the Compose v2 plugin (`docker compose version`). The first time, add the [Quick start's](https://weld.apps.wayne.edu/docs/guides/quick-start.html#run-it-like-citadel) health check line to `parity.json`. Then open `localhost:8080`.
-   ```
+   ```shell
    parity check
    parity init --mysql
    parity up
@@ -48,7 +48,7 @@ Yes, this is a lot of packages. Most of you can ignore that. Install WELD, run i
    ```
 3. ### Run the checks
    Runs the tests, Pint, PHPStan and `composer audit`, the same command CI runs. The standards check is separate: `composer proctor`.
-   ```
+   ```shell
    composer ci
    ```
 

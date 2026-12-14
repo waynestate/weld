@@ -177,42 +177,42 @@
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
 <pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>winget install --id Git.Git -e
-winget install --id PHP.PHP.8.4 -e
+winget install --id PHP.PHP.<span class="hl-constant">8.4</span> -e
 winget install --id RedHat.Podman-Desktop -e
-Invoke-WebRequest https://getcomposer.org/Composer-Setup.exe -OutFile Composer-Setup.exe
-.\Composer-Setup.exe</code></pre>
+<span class="hl-function">Invoke-WebRequest</span> https://getcomposer.org/<span class="hl-function">Composer-Setup.exe</span> -OutFile <span class="hl-function">Composer-Setup.exe</span>
+.\<span class="hl-function">Composer-Setup.exe</span></code></pre>
             <p class="cmd__note">Composer's installer finds the PHP you just installed and puts <code>composer</code> on your PATH. Open a new PowerShell after it. If <code>php -m</code> is missing <code>curl</code>, <code>fileinfo</code>, <code>mbstring</code>, <code>openssl</code> or <code>zip</code>, open the <code>php.ini</code> that <code>php --ini</code> names and take the <code>;</code> off the front of each <code>extension=</code> line you need.</p>
           </div>
 
           <div class="cmd" data-os="macos">
             <p class="cmd__label"><b>macOS, with Homebrew</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install php composer git git-lfs
-brew install --cask podman-desktop</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code><span class="hl-function">brew</span> install php composer git git-lfs
+<span class="hl-function">brew</span> install <span class="hl-attribute">--cask</span> podman-desktop</code></pre>
           </div>
 
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux: Debian 13, Ubuntu 24.04 or newer</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>sudo apt-get update
-sudo apt-get install -y php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git git-lfs unzip curl xz-utils</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">sudo</span> apt-get update
+<span class="hl-function">sudo</span> apt-get install <span class="hl-attribute">-y</span> php-cli php-mbstring php-xml php-curl php-zip php-sqlite3 php-intl git git-lfs unzip curl xz-utils</code></pre>
             <p class="cmd__note">Composer comes from getcomposer.org, not apt: the distributions ship an older Composer than the stack's checks accept (2.11 or newer). The checksum line must say <code>OK</code>.</p>
-<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar
-curl -fsSLO https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
-sha256sum -c composer.phar.sha256sum
-sudo install -m 755 composer.phar /usr/local/bin/composer
-rm composer.phar composer.phar.sha256sum</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">curl</span> <span class="hl-attribute">-fsSLO</span> https://getcomposer.org/download/latest-stable/composer.phar
+<span class="hl-function">curl</span> <span class="hl-attribute">-fsSLO</span> https://getcomposer.org/download/latest-stable/composer.phar.sha256sum
+<span class="hl-function">sha256sum</span> <span class="hl-attribute">-c</span> composer.phar.sha256sum
+<span class="hl-function">sudo</span> install <span class="hl-attribute">-m</span> <span class="hl-constant">755</span> composer.phar /usr/local/bin/composer
+<span class="hl-function">rm</span> composer.phar composer.phar.sha256sum</code></pre>
             <p class="cmd__note">Podman and Compose do come from apt, but Compose's package has a different name on each. Run the line for yours.</p>
             <p class="cmd__note"><b>Debian 13:</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>sudo apt-get install -y podman docker-compose</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">sudo</span> apt-get install <span class="hl-attribute">-y</span> podman docker-compose</code></pre>
             <p class="cmd__note"><b>Ubuntu 24.04 or newer:</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Ubuntu, and the CI container is Debian"><code>sudo apt-get install -y podman docker-compose-v2</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Ubuntu, and the CI container is Debian"><code><span class="hl-function">sudo</span> apt-get install <span class="hl-attribute">-y</span> podman docker-compose-v2</code></pre>
             <p class="cmd__note"><b>Then, on both,</b> turn on Podman's socket, which Parity talks to:</p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code>systemctl --user enable --now podman.socket</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs a container engine, which the CI container does not have; the clean-room walks run it"><code><span class="hl-function">systemctl</span> <span class="hl-attribute">--user</span> enable <span class="hl-attribute">--now</span> podman.socket</code></pre>
             <p class="cmd__note">Older releases ship a PHP older than 8.3. On Fedora, use <code>dnf</code> with Debian 13's names, but <code>xz</code> for <code>xz-utils</code>. On RHEL, get Compose from Docker's own repository, where it is <code>docker-compose-plugin</code>.</p>
           </div>
 
           <p>Git also needs a name and an email before your first commit. Set them once, on every system:</p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own name and email"><code>git config --global user.name "Your Name"
-git config --global user.email "you@wayne.edu"</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own name and email"><code><span class="hl-function">git</span> config <span class="hl-attribute">--global</span> user.name <span class="hl-string">&quot;Your Name&quot;</span>
+<span class="hl-function">git</span> config <span class="hl-attribute">--global</span> user.email <span class="hl-string">&quot;you@wayne.edu&quot;</span></code></pre>
         </section>
 
         <section class="trip-step">
@@ -220,12 +220,12 @@ git config --global user.email "you@wayne.edu"</code></pre>
           <p>Composer fetches Playbook with your own git sign-in, so this is the proof that access worked. A list of refs means you're in; "not found" means the request hasn't been approved yet.</p>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own sign-in; CI asks the same question of its job token before journeys 2 and 3 (data-ci-needs)"><code>git config --global credential.helper 'cache --timeout=28800'
-git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own sign-in; CI asks the same question of its job token before journeys 2 and 3 (data-ci-needs)"><code><span class="hl-function">git</span> config <span class="hl-attribute">--global</span> credential.helper <span class="hl-string">'cache --timeout=28800'</span>
+<span class="hl-function">git</span> ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
           </div>
           <div class="cmd" data-os="windows macos">
             <p class="cmd__label"><b>Windows and macOS</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Windows and macOS"><code>git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="Windows and macOS"><code><span class="hl-function">git</span> ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pre>
           </div>
           <p class="trip-step__aside">If git asks for a password, give it a personal access token instead: on git.wayne.edu, your avatar, Preferences, Access tokens, with the <code>read_repository</code> scope. On Windows, Git Credential Manager remembers it; on macOS the keychain does; on Linux the line above keeps it for a working day.</p>
         </section>
@@ -235,18 +235,18 @@ git ls-remote https://git.wayne.edu/enterprise-apps/playbook.git HEAD</code></pr
           <p>Sourdough bakes new apps. Parity runs them on Citadel's own PHP image. Parity's installer is downloaded, read, then run: it checks the release's sha256 before it installs anything, and needs no administrator.</p>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>composer global require waynestate/sourdough
-export PATH="$(composer global config bin-dir --absolute 2>/dev/null):$HOME/.local/bin:$PATH"
-curl -fsSLO https://parity.apps.wayne.edu/install.sh
-cat install.sh
-sh install.sh</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">composer</span> global require waynestate/sourdough
+<span class="hl-keyword">export</span> <span class="hl-variable">PATH</span>=<span class="hl-string">&quot;$(</span><span class="hl-function">composer</span> global<span class="hl-string"> </span>config<span class="hl-string"> </span>bin-dir<span class="hl-string"> </span><span class="hl-attribute">--absolute</span> 2&gt;/dev/null<span class="hl-string">):</span><span class="hl-variable">$HOME</span><span class="hl-string">/.local/bin:</span><span class="hl-variable">$PATH</span><span class="hl-string">&quot;</span>
+<span class="hl-function">curl</span> <span class="hl-attribute">-fsSLO</span> https://parity.apps.wayne.edu/install.sh
+<span class="hl-function">cat</span> install.sh
+<span class="hl-function">sh</span> install.sh</code></pre>
             <p class="cmd__note">Put the <code>export</code> line in <code>~/.bashrc</code> (or <code>~/.zshrc</code> on a Mac) so new terminals have it too.</p>
           </div>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
 <pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>composer global require waynestate/sourdough
-Invoke-WebRequest https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
-Get-Content install.ps1
+<span class="hl-function">Invoke-WebRequest</span> https://parity.apps.wayne.edu/install.ps1 -OutFile install.ps1
+<span class="hl-function">Get-Content</span> install.ps1
 .\install.ps1</code></pre>
             <p class="cmd__note">If PowerShell says running scripts is disabled, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once; it changes nothing for anyone else. Then open a new PowerShell.</p>
           </div>
@@ -255,11 +255,11 @@ Get-Content install.ps1
         <section class="trip-step trip-step--check">
           <h3 class="trip-step__title"><span class="trip-step__no">5.</span> Check it</h3>
           <p>Every line should print a version. The same on every computer.</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>php -v
-composer -V
-git lfs version
-sourdough --version
-parity version</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">php</span> <span class="hl-attribute">-v</span>
+<span class="hl-function">composer</span> <span class="hl-attribute">-V</span>
+<span class="hl-function">git</span> lfs version
+<span class="hl-function">sourdough</span> <span class="hl-attribute">--version</span>
+<span class="hl-function">parity</span> version</code></pre>
         </section>
         </div>
       </div>
@@ -289,64 +289,64 @@ parity version</code></pre>
           <p>Sourdough makes a raw PHP app with sign-in, security headers, the standards check, CI and the deploy kit already in. The last line, <code>composer install</code>, clones <a href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a> from git.wayne.edu, so the access from journey 1 covers it. The second-to-last line fetches WayneUI's file, the first step in the app's own README.</p>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>sourdough new my-app
-cd my-app
-curl -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
-composer install</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">sourdough</span> new my-app
+<span class="hl-function">cd</span> my-app
+<span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
+<span class="hl-function">composer</span> install</code></pre>
           </div>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
 <pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>sourdough new my-app
 cd my-app
-curl.exe -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/2.0.8/wayne-ui.php
+<span class="hl-function">curl.exe</span> -fsSL -o public/wayne-ui.php https://wayneui.apps.wayne.edu/v2/releases/<span class="hl-constant">2.0</span>.<span class="hl-constant">8</span>/wayne-ui.php
 composer install</code></pre>
           </div>
           <p>A new app is not under git yet. Put it there now, because Booster and the deploy both need it. <code>vendor/</code> and <code>.env</code> stay out of the commit.</p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs the git name and email from journey 1, which CI has not set; the clean-room walks run it"><code>git init -b main
-git add .
-git commit -m "Start the app"</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="needs the git name and email from journey 1, which CI has not set; the clean-room walks run it"><code><span class="hl-function">git</span> init <span class="hl-attribute">-b</span> main
+<span class="hl-function">git</span> add .
+<span class="hl-function">git</span> commit <span class="hl-attribute">-m</span> <span class="hl-string">&quot;Start the app&quot;</span></code></pre>
           <p class="trip-step__aside">Want Laravel? <code>sourdough new my-app --laravel</code> for Blade, <code>--inertia</code> for Vue with Inertia, or start from <a href="../index.html#start">WELD</a>, the Inertia shape ready-made.</p>
         </section>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Run it and sign in</h3>
           <p>Open <code>http://localhost:8000</code>. You are signed in already, as <code>jdoe</code>: locally, SESAME's fake driver stands in for CAS, so there is nothing to register yet. Stop the server with Ctrl+C.</p>
-<pre class="cmd__code language-shell" data-ci="serve" data-ci-url="http://localhost:8000/" data-ci-expect="my-app is running|jdoe"><code>composer serve</code></pre>
+<pre class="cmd__code language-shell" data-ci="serve" data-ci-url="http://localhost:8000/" data-ci-expect="my-app is running|jdoe"><code><span class="hl-function">composer</span> serve</code></pre>
         </section>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">3.</span> Run the checks</h3>
           <p>Tests, code style, PHPStan, the standards check and a security audit, in the one command CI runs on every push.</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>composer ci</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">composer</span> ci</code></pre>
           <p class="trip-step__aside">On a new app, one <code>WARN php-floor</code> line (PHP 8.3 gets security fixes only, until 2027-12-31) and a few <code>INFO raw-oci</code> lines are expected; the checks are still green.</p>
         </section>
 
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">4.</span> Run it like Citadel</h3>
           <p>Parity runs the same folder on Citadel's PHP image, behind Citadel's proxy: the build, the deploy steps and the health check, as a deploy would. <code>parity init</code> asks nothing and writes <code>parity.json</code>; commit it.</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>parity init</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">parity</span> init</code></pre>
           <p>Then fetch Citadel's image, once per computer. It lives in the private <a href="https://git.wayne.edu/enterprise-apps/images">images</a> repo, so open its page and click <b>Request access</b> first; a maintainer approves it. Nothing is pulled from a registry: Parity downloads Citadel's own copy from that repo with your sign-in, about 379 MB, checks its sha256 and loads it into your container engine. <code>parity check</code> goes first, to be sure the engine is running; it warns that the image is not here yet, which the last line puts right.</p>
-<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and a person's own git.wayne.edu sign-in, and downloads 379 MB; the clean-room walks run it"><code>parity check
-git lfs install
-git ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
-parity image get --https</code></pre>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and a person's own git.wayne.edu sign-in, and downloads 379 MB; the clean-room walks run it"><code><span class="hl-function">parity</span> check
+<span class="hl-function">git</span> lfs install
+<span class="hl-function">git</span> ls-remote https://git.wayne.edu/enterprise-apps/images.git HEAD
+<span class="hl-function">parity</span> image get <span class="hl-attribute">--https</span></code></pre>
           <p class="trip-step__aside"><code>--https</code> signs in with what git kept in journey 1, step 3, and the <code>git ls-remote</code> line makes sure git still has it: on Linux it lasts a working day, so git may ask for the token again.</p>
           <p class="trip-step__aside">Or hand Parity the token itself, the same kind as in journey 1, step 3. Run the lines for your system and paste the token when asked: they run <code>parity image get</code> without <code>--https</code>. The token is set for that one command only, not left in your shell, because other tools can copy a shell's environment to disk. <a href="https://parity.apps.wayne.edu/docs/guides/images.html">Citadel's images</a>, in Parity's docs, has a third way, through your browser.</p>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
-<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="a person's own token"><code>$env:PARITY_GITLAB_TOKEN = Read-Host "Token"
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="a person's own token"><code><span class="hl-variable">$env:PARITY_GITLAB_TOKEN</span> = <span class="hl-function">Read-Host</span> <span class="hl-string">&quot;Token&quot;</span>
 parity image get
-Remove-Item Env:PARITY_GITLAB_TOKEN</code></pre>
+<span class="hl-function">Remove-Item</span> Env:PARITY_GITLAB_TOKEN</code></pre>
           </div>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own token"><code>read -rs T &amp;&amp; PARITY_GITLAB_TOKEN="$T" parity image get; unset T</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="a person's own token"><code><span class="hl-function">read</span> <span class="hl-attribute">-rs</span> T &amp;&amp; <span class="hl-variable">PARITY_GITLAB_TOKEN</span>=<span class="hl-string">&quot;</span><span class="hl-variable">$T</span><span class="hl-string">&quot;</span> <span class="hl-function">parity</span> image get; <span class="hl-function">unset</span> T</code></pre>
             <p class="cmd__note">Nothing shows while you paste; that is on purpose.</p>
           </div>
           <p>Then run it. After <code>parity up</code> the app answers at <code>http://127.0.0.1:8080</code>; <code>parity down</code> stops it.</p>
-<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and the Citadel image, which the CI container does not have; the clean-room walks run it"><code>parity up
-parity test
-parity down</code></pre>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="needs a container engine and the Citadel image, which the CI container does not have; the clean-room walks run it"><code><span class="hl-function">parity</span> up
+<span class="hl-function">parity</span> test
+<span class="hl-function">parity</span> down</code></pre>
           <p class="trip-step__aside">Citadel boots every app as production, and so does Parity, so the page there wants your CAS settings and shows nothing without them. That's expected: <code>parity test</code> proves the build and <code>/up</code>, and <code>composer serve</code> is where you click around signed in.</p>
         </section>
         </div>
@@ -379,22 +379,22 @@ parity down</code></pre>
           <p>Booster is one file. From your app's folder, this puts it one folder up, outside your app's git, and checks its sha256.</p>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSL -o ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
-curl -fsSL -o ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
-(cd .. &amp;&amp; sha256sum -c booster.phar.sha256)</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+<span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(<span class="hl-function">cd</span> .. &amp;&amp; <span class="hl-function">sha256sum</span> <span class="hl-attribute">-c</span> booster.phar.sha256)</code></pre>
           </div>
           <div class="cmd" data-os="macos">
             <p class="cmd__label"><b>macOS</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>curl -fsSL -o ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
-curl -fsSL -o ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
-(cd .. &amp;&amp; shasum -a 256 -c booster.phar.sha256)</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code><span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> ../booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
+<span class="hl-function">curl</span> <span class="hl-attribute">-fsSL -o</span> ../booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
+(<span class="hl-function">cd</span> .. &amp;&amp; <span class="hl-function">shasum</span> <span class="hl-attribute">-a</span> <span class="hl-constant">256</span> <span class="hl-attribute">-c</span> booster.phar.sha256)</code></pre>
           </div>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
-<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>curl.exe -fsSL -o ..\booster.phar https://github.com/waynestate/booster/releases/latest/download/booster.phar
-curl.exe -fsSL -o ..\booster.phar.sha256 https://github.com/waynestate/booster/releases/latest/download/booster.phar.sha256
-(Get-FileHash ..\booster.phar -Algorithm SHA256).Hash.ToLower()
-Get-Content ..\booster.phar.sha256</code></pre>
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code><span class="hl-function">curl.exe</span> -fsSL -o ..\booster.phar https://<span class="hl-function">github.com</span>/waynestate/booster/releases/latest/download/booster.phar
+<span class="hl-function">curl.exe</span> -fsSL -o ..\booster.phar.sha256 https://<span class="hl-function">github.com</span>/waynestate/booster/releases/latest/download/booster.phar.sha256
+(<span class="hl-function">Get-FileHash</span> ..\booster.phar -Algorithm SHA256).Hash.ToLower()
+<span class="hl-function">Get-Content</span> ..\booster.phar.sha256</code></pre>
             <p class="cmd__note">The two hashes must match.</p>
           </div>
         </section>
@@ -402,10 +402,10 @@ Get-Content ..\booster.phar.sha256</code></pre>
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">2.</span> Read the plan</h3>
           <p>Install the app's packages first, so Booster can see them. If the app's <code>composer.json</code> names <a href="https://git.wayne.edu/enterprise-apps/playbook">Playbook</a>, <code>composer install</code> clones it from git.wayne.edu, and journey 1's access covers it. These three change nothing: what Booster found, the hops it would make, and a preview of every edit.</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>composer install
-php ../booster.phar detect
-php ../booster.phar plan
-php ../booster.phar run --dry-run</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">composer</span> install
+<span class="hl-function">php</span> ../booster.phar detect
+<span class="hl-function">php</span> ../booster.phar plan
+<span class="hl-function">php</span> ../booster.phar run <span class="hl-attribute">--dry-run</span></code></pre>
         </section>
 
         <section class="trip-step">
@@ -414,29 +414,29 @@ php ../booster.phar run --dry-run</code></pre>
           <p>Is your old app not under git yet? Do this first. It keeps <code>.env</code>, <code>vendor/</code> and <code>node_modules/</code> out of git before anything is added, and leaves the lines a <code>.gitignore</code> already has as they are.</p>
           <div class="cmd" data-os="linux macos">
             <p class="cmd__label"><b>macOS and Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code>git init -b main
-touch .gitignore
-[ -n "$(tail -c1 .gitignore)" ] &amp;&amp; echo >> .gitignore
-for p in /vendor/ /node_modules/ .env; do
-  grep -qxF "$p" .gitignore || echo "$p" >> .gitignore
-done
-git add .
-git status</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code><span class="hl-function">git</span> init <span class="hl-attribute">-b</span> main
+<span class="hl-function">touch</span> .gitignore
+[ -n <span class="hl-string">&quot;$(</span><span class="hl-function">tail</span> <span class="hl-attribute">-c1</span> .gitignore<span class="hl-string">)&quot;</span> ] &amp;&amp; <span class="hl-function">echo</span> &gt;&gt; .gitignore
+<span class="hl-keyword">for</span> <span class="hl-variable">p</span> <span class="hl-keyword">in</span> <span class="hl-string">/vendor/ /node_modules/ .env</span>; <span class="hl-keyword">do</span>
+  <span class="hl-function">grep</span> <span class="hl-attribute">-qxF</span> <span class="hl-string">&quot;</span><span class="hl-variable">$p</span><span class="hl-string">&quot;</span> .gitignore || <span class="hl-function">echo</span> <span class="hl-string">&quot;</span><span class="hl-variable">$p</span><span class="hl-string">&quot;</span> &gt;&gt; .gitignore
+<span class="hl-keyword">done</span>
+<span class="hl-function">git</span> add .
+<span class="hl-function">git</span> status</code></pre>
           </div>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
 <pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>git init -b main
-if (-not (Test-Path .gitignore)) { New-Item .gitignore -ItemType File | Out-Null }
-$lines = @(Get-Content .gitignore)
-foreach ($p in '/vendor/', '/node_modules/', '.env') { if ($lines -notcontains $p) { $lines += $p } }
-Set-Content .gitignore $lines
+<span class="hl-keyword">if</span> (-not (<span class="hl-function">Test-Path</span> .gitignore)) { <span class="hl-function">New-Item</span> .gitignore -ItemType File | <span class="hl-function">Out-Null</span> }
+<span class="hl-variable">$lines</span> = <span class="hl-keyword">@</span>(<span class="hl-function">Get-Content</span> .gitignore)
+<span class="hl-keyword">foreach</span> (<span class="hl-variable">$p</span> <span class="hl-keyword">in</span> <span class="hl-string">'/vendor/'</span>, <span class="hl-string">'/node_modules/'</span>, <span class="hl-string">'.env'</span>) { <span class="hl-keyword">if</span> (<span class="hl-variable">$lines</span> -notcontains <span class="hl-variable">$p</span>) { <span class="hl-variable">$lines</span> += <span class="hl-variable">$p</span> } }
+<span class="hl-function">Set-Content</span> .gitignore <span class="hl-variable">$lines</span>
 git add .
 git status</code></pre>
           </div>
           <p>Read what <code>git status</code> lists before you commit. If any other file holds a password, such as a config file, add its name to <code>.gitignore</code> and run <code>git rm --cached &lt;file&gt;</code> on it. Then commit:</p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code>git commit -m "Start the app"</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="edits the app's own git history; the clean-room walks run it on a real old app"><code><span class="hl-function">git</span> commit <span class="hl-attribute">-m</span> <span class="hl-string">&quot;Start the app&quot;</span></code></pre>
           <p>With the working copy clean, run it:</p>
-<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="edits the app and needs a container engine for its test gate; the clean-room walks run it on a real old app"><code>php ../booster.phar run</code></pre>
+<pre class="cmd__code language-shell" data-ci="hold" data-ci-why="edits the app and needs a container engine for its test gate; the clean-room walks run it on a real old app"><code><span class="hl-function">php</span> ../booster.phar run</code></pre>
         </section>
         </div>
       </div>
@@ -464,11 +464,11 @@ git status</code></pre>
         <section class="trip-step">
           <h3 class="trip-step__title"><span class="trip-step__no">1.</span> Get PEREGRINE</h3>
           <p>PEREGRINE stays inside Wayne State, in the private <a href="https://git.wayne.edu/enterprise-apps/peregrine">peregrine</a> repo. Open its page and click <b>Request access</b>; a maintainer approves it before <code>composer require</code> can clone it. In a new folder:</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>mkdir my-report
-cd my-report
-composer init --no-interaction --name my/report
-composer config repositories.peregrine git https://git.wayne.edu/enterprise-apps/peregrine.git
-composer require waynestate/peregrine --dev</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">mkdir</span> my-report
+<span class="hl-function">cd</span> my-report
+<span class="hl-function">composer</span> init <span class="hl-attribute">--no-interaction --name</span> my/report
+<span class="hl-function">composer</span> config repositories.peregrine git https://git.wayne.edu/enterprise-apps/peregrine.git
+<span class="hl-function">composer</span> require waynestate/peregrine <span class="hl-attribute">--dev</span></code></pre>
         </section>
 
         <section class="trip-step">
@@ -476,21 +476,21 @@ composer require waynestate/peregrine --dev</code></pre>
           <p>PEREGRINE sets type with Typst 0.14.2, the version it is tested with.</p>
           <div class="cmd" data-os="linux">
             <p class="cmd__label"><b>Linux</b></p>
-<pre class="cmd__code language-bash" data-ci="run"><code>curl -fsSLO https://github.com/typst/typst/releases/download/v0.14.2/typst-$(uname -m)-unknown-linux-musl.tar.xz
-tar -xf typst-$(uname -m)-unknown-linux-musl.tar.xz
-mkdir -p ~/.local/bin
-mv typst-$(uname -m)-unknown-linux-musl/typst ~/.local/bin/
-typst --version</code></pre>
+<pre class="cmd__code language-bash" data-ci="run"><code><span class="hl-function">curl</span> <span class="hl-attribute">-fsSLO</span> https://github.com/typst/typst/releases/download/v0.14.2/typst-$(<span class="hl-function">uname</span> <span class="hl-attribute">-m</span>)-unknown-linux-musl.tar.xz
+<span class="hl-function">tar</span> <span class="hl-attribute">-xf</span> typst-$(<span class="hl-function">uname</span> <span class="hl-attribute">-m</span>)-unknown-linux-musl.tar.xz
+<span class="hl-function">mkdir</span> <span class="hl-attribute">-p</span> ~/.local/bin
+<span class="hl-function">mv</span> typst-$(<span class="hl-function">uname</span> <span class="hl-attribute">-m</span>)-unknown-linux-musl/typst ~/.local/bin/
+<span class="hl-function">typst</span> <span class="hl-attribute">--version</span></code></pre>
           </div>
           <div class="cmd" data-os="macos">
             <p class="cmd__label"><b>macOS</b></p>
-<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code>brew install typst
-typst --version</code></pre>
+<pre class="cmd__code language-bash" data-ci="hold" data-ci-why="macOS"><code><span class="hl-function">brew</span> install typst
+<span class="hl-function">typst</span> <span class="hl-attribute">--version</span></code></pre>
             <p class="cmd__note">Homebrew installs the newest Typst, which PEREGRINE is not tested with yet. If a render fails, take 0.14.2 from the <a href="https://github.com/typst/typst/releases/tag/v0.14.2">Typst releases</a>.</p>
           </div>
           <div class="cmd" data-os="windows">
             <p class="cmd__label"><b>Windows, in PowerShell</b></p>
-<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>winget install --id Typst.Typst -e --version 0.14.2
+<pre class="cmd__code language-powershell" data-ci="hold" data-ci-why="Windows"><code>winget install --id Typst.Typst -e --version <span class="hl-constant">0.14</span>.<span class="hl-constant">2</span>
 typst --version</code></pre>
             <p class="cmd__note">Open a new PowerShell first, so it finds <code>typst</code>.</p>
           </div>
@@ -502,20 +502,20 @@ typst --version</code></pre>
 <pre class="cmd__code cmd__code--file language-markdown" data-ci="file" data-ci-file="report.md"><code>---
 title: My first report
 author: Your Name
----
+<span class="hl-keyword">---</span>
 
-# Summary
+<span class="hl-keyword">#</span> <span class="hl-type">Summary</span>
 
 Three things happened this quarter, and all of them were on time.
 
-## Uptime
+<span class="hl-keyword">##</span> <span class="hl-type">Uptime</span>
 
 | Service | Uptime |
 |---|---|
 | Sign-in | 99.98% |
 | Registration | 99.95% |</code></pre>
           <p>Then render it. <code>report.pdf</code> lands next to it.</p>
-<pre class="cmd__code language-shell" data-ci="run"><code>php vendor/bin/peregrine render report.md</code></pre>
+<pre class="cmd__code language-shell" data-ci="run"><code><span class="hl-function">php</span> vendor/bin/peregrine render report.md</code></pre>
         </section>
         </div>
       </div>
