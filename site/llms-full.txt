@@ -71,13 +71,14 @@ The weld is made on git.wayne.edu; the mirrors only get the polished bead.
 
 ### Getting access
 
-Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.
+Four things stand between you and the first command. Three are one-time setup; one only matters when you deploy.
 
 1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
 2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
 3. **Access to the repos you need.** Every repo under `enterprise-apps` on git.wayne.edu is private, and access is per repo: open the repo's page, click **Request access**, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs [Playbook](https://git.wayne.edu/enterprise-apps/playbook), which the app's `composer install` clones, and [images](https://git.wayne.edu/enterprise-apps/images), which `parity image get` pulls Citadel's image from; writing it up adds [PEREGRINE](https://git.wayne.edu/enterprise-apps/peregrine). Without access, git answers "not found".
-4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
-5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+4. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+
+CAS sign-in needs nothing from you or anyone else: Playbook tells SESAME where WSU's CAS lives, and CAS accepts any wayne.edu address, so a deployed app signs in with no registration. Local work signs in with SESAME's fake driver.
 
 Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.
 
@@ -1134,6 +1135,7 @@ Notable changes to WELD, newest first.
 
 - Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 11 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Site: the commands on the front page and on Start here are colored the same way, by `bin/site-highlight.php` (`composer site:highlight`, checked in `composer ci`), with their CSS cut from the docs kit, so the palette has one source. The text of each block is unchanged, so the start-here job runs exactly what it ran before.
+- Docs: Getting access no longer lists a registered CAS service URL. WSU's CAS needs no per-app registration (D-136): any wayne.edu address works, so the list is four items and a line says CAS sign-in needs nothing from anyone (Start here says the same).
 - Fixed: Start here, journey 2, no longer exports `PARITY_GITLAB_TOKEN` for the whole shell. The token is set for the one `parity image get` and then removed, with a line on why: a later tool such as PHPStan can copy the environment into a cache file on disk.
 - Site: the weld log, the cast and the bench name Booster 1.24.4 and Sourdough 1.2.6, their latest tags (they said 1.24.1 and 1.2.5). Start here, journey 3, now puts an old app under git safely: the commands keep `.env`, `vendor/` and `node_modules/` out of git before the first `git add .`, keep the lines a `.gitignore` already has, and ask the reader to check `git status` first. Content only.
 - Changed: Getting access and Start here now ask for access to the individual private repos instead of a group: open the repo's page on git.wayne.edu, click Request access, and a maintainer approves it, so you get access to the repos you asked for and only those. Start here names each repo where its journey first needs it (Playbook in journey 1, images in journey 2, PEREGRINE in journey 4), and Getting access lists the three.
@@ -1568,13 +1570,14 @@ Source: https://weld.apps.wayne.edu/docs/getting-access.html
 
 ### Getting access [#](https://weld.apps.wayne.edu/docs/getting-access.html#getting-access)
 
-Five things stand between you and the first command. Three are one-time setup; two only matter when your app goes live.
+Four things stand between you and the first command. Three are one-time setup; one only matters when you deploy.
 
 1. **The VPN.** Off campus, git.wayne.edu over SSH works only while GlobalProtect (the WSU VPN) is connected. A "connection timed out" on port 22 means the VPN is down.
 2. **A git.wayne.edu sign-in.** Either an SSH key added to your git.wayne.edu profile, or HTTPS with Git's credential manager (it asks once, then remembers).
 3. **Access to the repos you need.** Every repo under `enterprise-apps` on git.wayne.edu is private, and access is per repo: open the repo's page, click **Request access**, and a maintainer approves it. You get access to the repos you asked for, and only those. A first day needs [Playbook](https://git.wayne.edu/enterprise-apps/playbook), which the app's `composer install` clones, and [images](https://git.wayne.edu/enterprise-apps/images), which `parity image get` pulls Citadel's image from; writing it up adds [PEREGRINE](https://git.wayne.edu/enterprise-apps/peregrine). Without access, git answers "not found".
-4. **A registered CAS service URL**, only for a deployed app (local work signs in with the fake driver). The CAS administrators register it: send them your app's public URL.
-5. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+4. **A Citadel app**, only when you deploy. The Citadel administrators create it.
+
+CAS sign-in needs nothing from you or anyone else: Playbook tells SESAME where WSU's CAS lives, and CAS accepts any wayne.edu address, so a deployed app signs in with no registration. Local work signs in with SESAME's fake driver.
 
 Not live yet: DRAWBRIDGE (the sign-in gateway in front of Citadel apps) and the Entra roles that come with it. Apps sign in with CAS today.
 
@@ -3962,7 +3965,7 @@ Citadel boots every app as production, and so does Parity, so the page there wan
 
 Read more: [Sourdough's quick start](https://sourdough.apps.wayne.edu/docs/guides/quick-start.html) and its five shapes; [SESAME](https://sesame.apps.wayne.edu/docs/) for sign-in; [Parity](https://parity.apps.wayne.edu/docs/); your app's own `README.md`.
 
-Who to ask: Enterprise Applications. For a deployed app, the CAS administrators register its address and the Citadel administrators create its Citadel app.
+Who to ask: Enterprise Applications. For a deployed app, the Citadel administrators create its Citadel app.
 
 [This did not work (journey 2, Your first app)](https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day)
 
@@ -4151,7 +4154,7 @@ Who to ask: Enterprise Applications.
 
 #### When your app goes live
 
-Send your app's public address to the CAS administrators, who register it, and ask the Citadel administrators for a Citadel app. [Squire](https://squire.apps.wayne.edu/docs/) already wrote the build and release scripts Citadel runs.
+Ask the Citadel administrators for a Citadel app. CAS sign-in needs no registration: any wayne.edu address works. [Squire](https://squire.apps.wayne.edu/docs/) already wrote the build and release scripts Citadel runs.
 
 #### Not live yet
 

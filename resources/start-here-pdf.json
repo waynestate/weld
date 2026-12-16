@@ -1,6 +1,6 @@
 {
     "twin": "site/start/index.md",
-    "twin_sha256": "a8f3ed8e11a6fc402a04b1c67bd9478a7289890d5068a72a07ed6591964a88bb",
+    "twin_sha256": "4138b61de5f4624568bd66757b2f5f318580c3d538057b99fc9cf83f4aae8a5d",
     "pdf": "site/start/weld-start-here.pdf",
-    "pdf_sha256": "a0d56e6b307eb1d0a8bf7fa22c5af9f6cffb7c6bd540abd8188f10dc7a7a29b3"
+    "pdf_sha256": "5bd81390903249634c076c4d88b9a0a623c336a95eb4e1596eb2ef04461fa9fe"
 }

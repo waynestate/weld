@@ -50,6 +50,9 @@
 <p>Site: the commands on the front page and on Start here are colored the same way, by <code>bin/site-highlight.php</code> (<code>composer site:highlight</code>, checked in <code>composer ci</code>), with their CSS cut from the docs kit, so the palette has one source. The text of each block is unchanged, so the start-here job runs exactly what it ran before.</p>
 </li>
 <li>
+<p>Docs: Getting access no longer lists a registered CAS service URL. WSU's CAS needs no per-app registration (D-136): any wayne.edu address works, so the list is four items and a line says CAS sign-in needs nothing from anyone (Start here says the same).</p>
+</li>
+<li>
 <p>Fixed: Start here, journey 2, no longer exports <code>PARITY_GITLAB_TOKEN</code> for the whole shell. The token is set for the one <code>parity image get</code> and then removed, with a line on why: a later tool such as PHPStan can copy the environment into a cache file on disk.</p>
 </li>
 <li>

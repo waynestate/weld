@@ -270,7 +270,7 @@ Citadel boots every app as production, and so does Parity, so the page there wan
 
 Read more: [Sourdough's quick start](https://sourdough.apps.wayne.edu/docs/guides/quick-start.html) and its five shapes; [SESAME](https://sesame.apps.wayne.edu/docs/) for sign-in; [Parity](https://parity.apps.wayne.edu/docs/); your app's own `README.md`.
 
-Who to ask: Enterprise Applications. For a deployed app, the CAS administrators register its address and the Citadel administrators create its Citadel app.
+Who to ask: Enterprise Applications. For a deployed app, the Citadel administrators create its Citadel app.
 
 [This did not work (journey 2, Your first app)](https://git.wayne.edu/enterprise-apps/weld/-/issues/new?issuable_template=first-day)
 
@@ -459,7 +459,7 @@ Who to ask: Enterprise Applications.
 
 ### When your app goes live
 
-Send your app's public address to the CAS administrators, who register it, and ask the Citadel administrators for a Citadel app. [Squire](https://squire.apps.wayne.edu/docs/) already wrote the build and release scripts Citadel runs.
+Ask the Citadel administrators for a Citadel app. CAS sign-in needs no registration: any wayne.edu address works. [Squire](https://squire.apps.wayne.edu/docs/) already wrote the build and release scripts Citadel runs.
 
 ### Not live yet
 
